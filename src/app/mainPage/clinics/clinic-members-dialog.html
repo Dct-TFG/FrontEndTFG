@@ -1,0 +1,161 @@
+<div class="cl-backdrop" (click)="close()">
+  <div
+    class="cl-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="members-title"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="cl-dialog-header">
+      <div>
+        <h2 id="members-title" class="cl-title">{{ 'dashboard.clinics.manageTitle' | translate: { name: centerName() } }}</h2>
+        <p class="cl-subtitle">{{ 'dashboard.clinics.manageHelp' | translate }}</p>
+      </div>
+      <button type="button" class="cl-close" (click)="close()" [attr.aria-label]="'dashboard.access.close' | translate">×</button>
+    </header>
+
+    @if (feedback(); as fb) {
+      <p class="cl-feedback" [class.is-error]="fb.type === 'error'" role="status">{{ fb.key | translate: fb.params }}</p>
+    }
+
+    <section aria-labelledby="invite-title">
+      <h3 id="invite-title" class="cl-section-title">{{ 'dashboard.clinics.inviteTitle' | translate }}</h3>
+      <form class="cl-form" (ngSubmit)="invite()">
+        <div class="cl-inline">
+          <input
+            type="email"
+            name="inviteEmail"
+            class="cl-input"
+            [(ngModel)]="inviteEmail"
+            [placeholder]="'dashboard.clinics.invitePlaceholder' | translate"
+            [attr.aria-label]="'dashboard.clinics.invitePlaceholder' | translate"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="cl-btn primary" [disabled]="busyId() !== null || !inviteEmail.trim()">
+            {{ 'dashboard.clinics.invite' | translate }}
+          </button>
+        </div>
+        <p class="cl-help">{{ 'dashboard.clinics.inviteHelp' | translate }}</p>
+      </form>
+
+      @if (lastInvitation(); as invitation) {
+        <div class="cl-invite-link">
+          <span class="cl-label">{{ 'dashboard.clinics.inviteLinkLabel' | translate: { email: invitation.invitedEmail } }}</span>
+          <code>{{ inviteLink(invitation) }}</code>
+          <div>
+            <button type="button" class="cl-btn" (click)="copyLink()">
+              {{ (copied() ? 'dashboard.clinics.copied' : 'dashboard.clinics.copyLink') | translate }}
+            </button>
+          </div>
+        </div>
+      }
+    </section>
+
+    @if (loading()) {
+      <p class="cl-muted">{{ 'dashboard.state.loading' | translate }}</p>
+    } @else if (loadError()) {
+      <p class="cl-error" role="alert">
+        {{ 'dashboard.clinics.loadError' | translate }}
+        <button type="button" class="cl-link" (click)="load()">{{ 'dashboard.state.retry' | translate }}</button>
+      </p>
+    } @else {
+      @if (requests().length > 0) {
+        <section aria-labelledby="requests-title">
+          <h3 id="requests-title" class="cl-section-title">{{ 'dashboard.clinics.requestsTitle' | translate }}</h3>
+          <ul class="cl-list">
+            @for (m of requests(); track m.id) {
+              <li class="cl-row is-highlight">
+                <div class="cl-who">
+                  <span class="cl-name">{{ m.veterinarian?.fullName }}</span>
+                  <span class="cl-detail">
+                    {{ m.veterinarian?.email }} · {{ 'dashboard.clinics.license' | translate }} {{ m.veterinarian?.licenseNumber }} · {{ m.veterinarian?.specialty }}
+                  </span>
+                </div>
+                <div class="cl-actions">
+                  <button type="button" class="cl-btn" (click)="reject(m)" [disabled]="busyId() !== null">
+                    {{ 'dashboard.clinics.reject' | translate }}
+                  </button>
+                  <button type="button" class="cl-btn primary" (click)="accept(m)" [disabled]="busyId() !== null">
+                    {{ 'dashboard.clinics.accept' | translate }}
+                  </button>
+                </div>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      <section aria-labelledby="members-list-title">
+        <h3 id="members-list-title" class="cl-section-title">{{ 'dashboard.clinics.membersTitle' | translate }}</h3>
+        <ul class="cl-list">
+          @for (m of active(); track m.id) {
+            <li class="cl-row">
+              <div class="cl-who">
+                <span class="cl-name">
+                  {{ m.veterinarian?.fullName }}
+                  @if (isMe(m)) {
+                    <span class="cl-muted">({{ 'dashboard.clinics.you' | translate }})</span>
+                  }
+                </span>
+                <span class="cl-detail">{{ m.veterinarian?.email }} · {{ m.veterinarian?.specialty }}</span>
+              </div>
+              <span class="cl-badge" [class.is-admin]="m.role === 'ADMIN'">
+                {{ (m.role === 'ADMIN' ? 'dashboard.clinics.roleAdmin' : 'dashboard.clinics.roleMember') | translate }}
+              </span>
+
+              @if (confirmingRemove() === m.id) {
+                <div class="cl-actions" role="group">
+                  <span class="cl-muted">{{ 'dashboard.clinics.confirmRemove' | translate }}</span>
+                  <button type="button" class="cl-btn danger" (click)="remove(m)" [disabled]="busyId() !== null">
+                    {{ 'dashboard.clinics.yesRemove' | translate }}
+                  </button>
+                  <button type="button" class="cl-btn" (click)="confirmingRemove.set(null)">
+                    {{ 'dashboard.petForm.cancel' | translate }}
+                  </button>
+                </div>
+              } @else if (!isMe(m)) {
+                <div class="cl-actions">
+                  @if (m.role === 'MEMBER') {
+                    <button type="button" class="cl-btn" (click)="setRole(m, 'ADMIN')" [disabled]="busyId() !== null">
+                      {{ 'dashboard.clinics.makeAdmin' | translate }}
+                    </button>
+                  } @else {
+                    <button type="button" class="cl-btn" (click)="setRole(m, 'MEMBER')" [disabled]="busyId() !== null">
+                      {{ 'dashboard.clinics.makeMember' | translate }}
+                    </button>
+                  }
+                  <button type="button" class="cl-btn" (click)="confirmingRemove.set(m.id)" [disabled]="busyId() !== null">
+                    {{ 'dashboard.clinics.remove' | translate }}
+                  </button>
+                </div>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+
+      @if (invitations().length > 0) {
+        <section aria-labelledby="invitations-title">
+          <h3 id="invitations-title" class="cl-section-title">{{ 'dashboard.clinics.invitationsTitle' | translate }}</h3>
+          <ul class="cl-list">
+            @for (m of invitations(); track m.id) {
+              <li class="cl-row">
+                <div class="cl-who">
+                  <span class="cl-name">{{ m.veterinarian?.fullName ?? m.invitedEmail }}</span>
+                  <span class="cl-detail">{{ m.invitedEmail }}</span>
+                </div>
+                <span class="cl-badge is-pending">{{ 'dashboard.clinics.statusPending' | translate }}</span>
+                <div class="cl-actions">
+                  <button type="button" class="cl-btn" (click)="remove(m)" [disabled]="busyId() !== null">
+                    {{ 'dashboard.clinics.cancelInvitation' | translate }}
+                  </button>
+                </div>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    }
+  </div>
+</div>

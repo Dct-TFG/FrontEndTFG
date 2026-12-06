@@ -1,0 +1,64 @@
+<section class="cl-card" aria-labelledby="admin-claims-title">
+  <div class="cl-card-header">
+    <div>
+      <h2 id="admin-claims-title" class="cl-title">{{ 'dashboard.adminClaims.title' | translate }}</h2>
+      <p class="cl-subtitle">{{ 'dashboard.adminClaims.subtitle' | translate }}</p>
+    </div>
+  </div>
+
+  @if (feedback(); as fb) {
+    <p class="cl-feedback" [class.is-error]="fb.type === 'error'" role="status">{{ fb.key | translate: fb.params }}</p>
+  }
+
+  @if (loading()) {
+    <p class="cl-muted">{{ 'dashboard.state.loading' | translate }}</p>
+  } @else if (loadError()) {
+    <p class="cl-error" role="alert">
+      {{ 'dashboard.clinics.loadError' | translate }}
+      <button type="button" class="cl-link" (click)="load()">{{ 'dashboard.state.retry' | translate }}</button>
+    </p>
+  } @else if (claims().length === 0) {
+    <p class="cl-muted">{{ 'dashboard.adminClaims.empty' | translate }}</p>
+  } @else {
+    @for (claim of claims(); track claim.id) {
+      <article class="cl-claim">
+        <div>
+          <h3 class="cl-section-title">{{ claim.center.name }}</h3>
+          <p class="cl-help">{{ claim.center.address }}</p>
+        </div>
+
+        <dl class="cl-claim-meta">
+          <dt>{{ 'dashboard.adminClaims.vet' | translate }}</dt>
+          <dd>{{ claim.veterinarian.fullName }} · {{ claim.veterinarian.email }}</dd>
+          <dt>{{ 'dashboard.clinics.license' | translate }}</dt>
+          <dd>{{ claim.veterinarian.licenseNumber }} · {{ claim.veterinarian.specialty }}</dd>
+          <dt>{{ 'dashboard.clinics.taxIdLabel' | translate }}</dt>
+          <dd>{{ claim.taxId }}</dd>
+          <dt>{{ 'dashboard.clinics.phoneLabel' | translate }}</dt>
+          <dd>{{ claim.phone }}</dd>
+          @if (claim.center.phone) {
+            <dt>{{ 'dashboard.adminClaims.publicPhone' | translate }}</dt>
+            <dd>{{ claim.center.phone }}</dd>
+          }
+          @if (claim.center.website) {
+            <dt>{{ 'dashboard.adminClaims.website' | translate }}</dt>
+            <dd><a [href]="claim.center.website" target="_blank" rel="noopener">{{ claim.center.website }}</a></dd>
+          }
+          <dt>{{ 'dashboard.clinics.messageLabel' | translate }}</dt>
+          <dd>{{ claim.message }}</dd>
+          <dt>{{ 'dashboard.adminClaims.sentAt' | translate }}</dt>
+          <dd>{{ claim.createdAt | date: 'short' }}</dd>
+        </dl>
+
+        <div class="cl-form-actions">
+          <button type="button" class="cl-btn" (click)="reject(claim)" [disabled]="busyId() !== null">
+            {{ 'dashboard.clinics.reject' | translate }}
+          </button>
+          <button type="button" class="cl-btn primary" (click)="approve(claim)" [disabled]="busyId() !== null">
+            {{ 'dashboard.adminClaims.approve' | translate }}
+          </button>
+        </div>
+      </article>
+    }
+  }
+</section>

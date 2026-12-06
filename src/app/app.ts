@@ -5,6 +5,7 @@ import { RouterOutlet } from '@angular/router';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { AuthService, UserRole } from './services/auth.service';
 import { MainPage } from './mainPage/mainPage';
+import { PENDING_INVITE_KEY } from './services/clinics.service';
 
 export type AuthMode = 'login' | 'register' | 'forgot';
 
@@ -65,6 +66,7 @@ export class App {
     const initial = saved && this.languages.some((l) => l.code === saved) ? saved : 'es';
     this.currentLang = initial;
     this.translate.use(initial);
+    this.capturePendingInvite();
 
     // Mantiene el selector sincronizado (también si se cambia desde el panel) y recuerda la elección
     this.translate.onLangChange.subscribe((event) => {
@@ -72,6 +74,27 @@ export class App {
       if (typeof localStorage !== 'undefined') {
         localStorage.setItem('app_lang', event.lang);
       }
+    });
+  }
+
+  private capturePendingInvite(): void {
+    if (typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    const token = url.searchParams.get('invite');
+    if (!token) return;
+
+    try {
+      sessionStorage.setItem(PENDING_INVITE_KEY, token);
+    } catch {
+      return;
+    }
+    url.searchParams.delete('invite');
+    window.history.replaceState(null, '', url.toString());
+    this.authService.setRole('professional');
+    this.translate.get('auth.invitePending').subscribe((text: string) => {
+      if (this.currentUser) return;
+      this.statusMessage = { type: 'success', text };
+      this.cdr.markForCheck();
     });
   }
 

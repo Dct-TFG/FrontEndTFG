@@ -1,0 +1,113 @@
+<div class="cl-backdrop" (click)="close()">
+  <div
+    class="cl-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="find-clinic-title"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="cl-dialog-header">
+      <div>
+        <h2 id="find-clinic-title" class="cl-title">{{ 'dashboard.clinics.findTitle' | translate }}</h2>
+        <p class="cl-subtitle">{{ 'dashboard.clinics.findHelp' | translate }}</p>
+      </div>
+      <button type="button" class="cl-close" (click)="close()" [attr.aria-label]="'dashboard.access.close' | translate">×</button>
+    </header>
+
+    @if (feedback(); as fb) {
+      <p class="cl-feedback" [class.is-error]="fb.type === 'error'" role="status">{{ fb.key | translate }}</p>
+    }
+
+    @if (claimingCenter(); as center) {
+      <form class="cl-form" (ngSubmit)="submitClaim()">
+        <div>
+          <h3 class="cl-section-title">{{ 'dashboard.clinics.claimTitle' | translate: { name: center.name } }}</h3>
+          <p class="cl-help">{{ 'dashboard.clinics.claimHelp' | translate }}</p>
+        </div>
+
+        <div class="cl-field">
+          <label class="cl-label" for="claimTaxId">{{ 'dashboard.clinics.taxIdLabel' | translate }}</label>
+          <input id="claimTaxId" name="taxId" class="cl-input" [(ngModel)]="claimForm.taxId" maxlength="12" autocomplete="off" required />
+        </div>
+        <div class="cl-field">
+          <label class="cl-label" for="claimPhone">{{ 'dashboard.clinics.phoneLabel' | translate }}</label>
+          <input id="claimPhone" name="phone" type="tel" class="cl-input" [(ngModel)]="claimForm.phone" maxlength="16" autocomplete="tel" required />
+        </div>
+        <div class="cl-field">
+          <label class="cl-label" for="claimMessage">{{ 'dashboard.clinics.messageLabel' | translate }}</label>
+          <textarea
+            id="claimMessage"
+            name="message"
+            class="cl-textarea"
+            [(ngModel)]="claimForm.message"
+            maxlength="1000"
+            [placeholder]="'dashboard.clinics.messagePlaceholder' | translate"
+            required
+          ></textarea>
+        </div>
+
+        <div class="cl-form-actions">
+          <button type="button" class="cl-btn" (click)="claimingCenter.set(null)" [disabled]="busy()">
+            {{ 'dashboard.clinics.back' | translate }}
+          </button>
+          <button type="submit" class="cl-btn primary" [disabled]="busy()">
+            {{ 'dashboard.clinics.sendClaim' | translate }}
+          </button>
+        </div>
+      </form>
+    } @else {
+      <input
+        type="search"
+        class="cl-input"
+        [ngModel]="query()"
+        (ngModelChange)="query.set($event)"
+        [placeholder]="'dashboard.clinics.searchPlaceholder' | translate"
+        [attr.aria-label]="'dashboard.clinics.searchPlaceholder' | translate"
+        autocomplete="off"
+      />
+
+      @if (loading()) {
+        <p class="cl-muted">{{ 'dashboard.state.loading' | translate }}</p>
+      } @else if (loadError()) {
+        <p class="cl-error" role="alert">
+          {{ 'dashboard.workplace.centersError' | translate }}
+          <button type="button" class="cl-link" (click)="load()">{{ 'dashboard.state.retry' | translate }}</button>
+        </p>
+      } @else if (filtered().length === 0) {
+        <p class="cl-muted">{{ 'dashboard.access.noResults' | translate }}</p>
+      } @else {
+        <ul class="cl-list cl-results">
+          @for (center of filtered(); track center.id) {
+            <li class="cl-row">
+              <div class="cl-who">
+                <span class="cl-name">{{ center.name }}</span>
+                <span class="cl-detail">{{ center.address }}</span>
+              </div>
+              @if (center.claimed) {
+                <span class="cl-badge is-member">{{ 'dashboard.clinics.onPetKeepers' | translate }}</span>
+              }
+              <div class="cl-actions">
+                @if (openCenterIds().has(center.id)) {
+                  <span class="cl-muted">{{ 'dashboard.clinics.alreadyLinked' | translate }}</span>
+                } @else if (center.claimed) {
+                  <button type="button" class="cl-btn primary" (click)="requestToJoin(center)" [disabled]="busy()">
+                    {{ 'dashboard.clinics.requestJoin' | translate }}
+                  </button>
+                } @else {
+                  <button type="button" class="cl-btn" (click)="startClaim(center)" [disabled]="busy()">
+                    {{ 'dashboard.clinics.claim' | translate }}
+                  </button>
+                }
+              </div>
+            </li>
+          }
+        </ul>
+      }
+
+      <p class="cl-attribution">
+        {{ 'dashboard.clinics.osmAttribution' | translate }}
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+      </p>
+    }
+  </div>
+</div>

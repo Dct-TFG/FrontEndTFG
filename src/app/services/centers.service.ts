@@ -7,6 +7,7 @@ export interface CenterSummary {
   id: string;
   name: string;
   address: string;
+  claimed: boolean;
 }
 
 @Injectable({
@@ -15,6 +16,10 @@ export interface CenterSummary {
 export class CentersService {
   private readonly http = inject(HttpClient);
   private cache: Promise<CenterSummary[]> | null = null;
+
+  invalidate(): void {
+    this.cache = null;
+  }
 
   list(): Promise<CenterSummary[]> {
     if (!this.cache) {

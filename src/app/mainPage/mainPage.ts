@@ -14,15 +14,17 @@ import {
   PHOTO_TYPES,
   MAX_PHOTO_BYTES
 } from '../services/pets.service';
-import { CentersService, CenterSummary } from '../services/centers.service';
+import { ClinicsService } from '../services/clinics.service';
 import { PetAccessDialog } from './pet-access/pet-access-dialog';
 import { PetPage } from './pet-page/pet-page';
+import { VetClinics } from './clinics/vet-clinics';
+import { AdminClaims } from './clinics/admin-claims';
 import { formatLongDate, localIsoDate, localeFor, petAge, speciesIcon } from '../shared/pet-utils';
 
 @Component({
   selector: 'app-main-page',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe, PetAccessDialog, PetPage],
+  imports: [CommonModule, FormsModule, TranslatePipe, PetAccessDialog, PetPage, VetClinics, AdminClaims],
   templateUrl: './mainPage.html',
   styleUrl: './mainPage.css'
 })
@@ -30,7 +32,7 @@ export class MainPage implements OnInit, OnDestroy {
   readonly authService = inject(AuthService);
   readonly translate = inject(TranslateService);
   private readonly petsService = inject(PetsService);
-  private readonly centersService = inject(CentersService);
+  readonly clinicsService = inject(ClinicsService);
   private readonly elementRef = inject(ElementRef);
 
   @Output() logout = new EventEmitter<void>();
@@ -70,8 +72,7 @@ export class MainPage implements OnInit, OnDestroy {
   readonly sharedPets = signal<SharedPet[]>([]);
 
   readonly workplace = computed(() => this.authService.profile()?.centers?.[0] ?? null);
-  readonly centers = signal<CenterSummary[]>([]);
-  readonly centersError = signal(false);
+  readonly isPlatformAdmin = computed(() => this.authService.profile()?.isPlatformAdmin === true);
   readonly editingWorkplace = signal(false);
   readonly savingWorkplace = signal(false);
   readonly workplaceMessage = signal<{ type: 'success' | 'error'; key: string } | null>(null);
@@ -93,20 +94,19 @@ export class MainPage implements OnInit, OnDestroy {
     }
   }
 
-  async startEditingWorkplace(): Promise<void> {
+  startEditingWorkplace(): void {
     this.workplaceMessage.set(null);
     this.workplaceSelection = this.workplace()?.id ?? '';
     this.editingWorkplace.set(true);
-    await this.loadCenters();
   }
 
-  async loadCenters(): Promise<void> {
-    this.centersError.set(false);
+  async onClinicsChanged(): Promise<void> {
     try {
-      this.centers.set(await this.centersService.list());
+      await this.authService.refreshProfile();
     } catch {
-      this.centersError.set(true);
+      return;
     }
+    void this.loadSharedPets();
   }
 
   cancelEditingWorkplace(): void {
@@ -126,6 +126,7 @@ export class MainPage implements OnInit, OnDestroy {
       await this.authService.setWorkplace(centerId);
       this.editingWorkplace.set(false);
       this.workplaceMessage.set({ type: 'success', key: 'dashboard.workplace.saved' });
+      void this.loadSharedPets();
     } catch (e) {
       const offline = e instanceof HttpErrorResponse && e.status === 0;
       this.workplaceMessage.set({

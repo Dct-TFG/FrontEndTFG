@@ -23,6 +23,7 @@ export interface Profile {
   email: string;
   role: 'OWNER' | 'VETERINARIAN';
   centers: { id: string; name: string }[];
+  isPlatformAdmin: boolean;
 }
 
 export interface ProfessionalData {
@@ -126,6 +127,12 @@ export class AuthService {
   private applyProfile(profile: Profile): void {
     this.profile.set(profile);
     this.setRole(profile.role === 'OWNER' ? 'owner' : 'professional');
+  }
+
+  async refreshProfile(): Promise<Profile> {
+    const profile = await firstValueFrom(this.http.get<Profile>(`${API_URL}/auth/me`));
+    this.applyProfile(profile);
+    return profile;
   }
 
   private async loadProfile(): Promise<void> {

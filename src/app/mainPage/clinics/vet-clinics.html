@@ -1,0 +1,142 @@
+<section class="cl-card" aria-labelledby="vet-clinics-title">
+  <div class="cl-card-header">
+    <div>
+      <h2 id="vet-clinics-title" class="cl-title">{{ 'dashboard.clinics.title' | translate }}</h2>
+      <p class="cl-subtitle">{{ 'dashboard.clinics.subtitle' | translate }}</p>
+    </div>
+    <div class="cl-header-actions">
+      <button type="button" class="cl-btn primary" (click)="findOpen.set(true)">
+        {{ 'dashboard.clinics.findButton' | translate }}
+      </button>
+    </div>
+  </div>
+
+  @if (feedback(); as fb) {
+    <p class="cl-feedback" [class.is-error]="fb.type === 'error'" role="status">{{ fb.key | translate }}</p>
+  }
+
+  @if (loading()) {
+    <p class="cl-muted">{{ 'dashboard.state.loading' | translate }}</p>
+  } @else if (loadError()) {
+    <p class="cl-error" role="alert">
+      {{ 'dashboard.clinics.loadError' | translate }}
+      <button type="button" class="cl-link" (click)="load()">{{ 'dashboard.state.retry' | translate }}</button>
+    </p>
+  } @else if (isEmpty()) {
+    <p class="cl-muted">{{ 'dashboard.clinics.empty' | translate }}</p>
+  } @else {
+    @if (invitations().length > 0) {
+      <div>
+        <h3 class="cl-section-title">{{ 'dashboard.clinics.myInvitationsTitle' | translate }}</h3>
+        <ul class="cl-list">
+          @for (m of invitations(); track m.id) {
+            <li class="cl-row is-highlight">
+              <div class="cl-who">
+                <span class="cl-name">{{ m.center.name }}</span>
+                <span class="cl-detail">{{ m.center.address }}</span>
+              </div>
+              <div class="cl-actions">
+                <button type="button" class="cl-btn" (click)="reject(m)" [disabled]="busyId() !== null">
+                  {{ 'dashboard.clinics.decline' | translate }}
+                </button>
+                <button type="button" class="cl-btn primary" (click)="accept(m)" [disabled]="busyId() !== null">
+                  {{ 'dashboard.clinics.accept' | translate }}
+                </button>
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+
+    @if (active().length > 0) {
+      <div>
+        <h3 class="cl-section-title">{{ 'dashboard.clinics.myClinicsTitle' | translate }}</h3>
+        <ul class="cl-list">
+          @for (m of active(); track m.id) {
+            <li class="cl-row">
+              <div class="cl-who">
+                <span class="cl-name">{{ m.center.name }}</span>
+                <span class="cl-detail">{{ m.center.address }}</span>
+              </div>
+              <span class="cl-badge" [class.is-admin]="m.role === 'ADMIN'" [class.is-member]="m.role === 'MEMBER'">
+                {{ (m.role === 'ADMIN' ? 'dashboard.clinics.roleAdmin' : 'dashboard.clinics.roleMember') | translate }}
+              </span>
+
+              @if (confirmingLeave() === m.id) {
+                <div class="cl-actions" role="group">
+                  <span class="cl-muted">{{ 'dashboard.clinics.confirmLeave' | translate }}</span>
+                  <button type="button" class="cl-btn danger" (click)="leave(m)" [disabled]="busyId() !== null">
+                    {{ 'dashboard.clinics.yesLeave' | translate }}
+                  </button>
+                  <button type="button" class="cl-btn" (click)="confirmingLeave.set(null)">
+                    {{ 'dashboard.petForm.cancel' | translate }}
+                  </button>
+                </div>
+              } @else {
+                <div class="cl-actions">
+                  @if (m.role === 'ADMIN') {
+                    <button type="button" class="cl-btn primary" (click)="managing.set(m)">
+                      {{ 'dashboard.clinics.manage' | translate }}
+                    </button>
+                  }
+                  <button type="button" class="cl-btn" (click)="confirmingLeave.set(m.id)" [disabled]="busyId() !== null">
+                    {{ 'dashboard.clinics.leave' | translate }}
+                  </button>
+                </div>
+              }
+            </li>
+          }
+        </ul>
+      </div>
+    }
+
+    @if (requests().length > 0 || claims().length > 0) {
+      <div>
+        <h3 class="cl-section-title">{{ 'dashboard.clinics.pendingTitle' | translate }}</h3>
+        <ul class="cl-list">
+          @for (m of requests(); track m.id) {
+            <li class="cl-row">
+              <div class="cl-who">
+                <span class="cl-name">{{ m.center.name }}</span>
+                <span class="cl-detail">{{ 'dashboard.clinics.requestPendingDetail' | translate }}</span>
+              </div>
+              <span class="cl-badge is-pending">{{ 'dashboard.clinics.statusPending' | translate }}</span>
+              <div class="cl-actions">
+                <button type="button" class="cl-btn" (click)="leave(m)" [disabled]="busyId() !== null">
+                  {{ 'dashboard.clinics.cancelRequest' | translate }}
+                </button>
+              </div>
+            </li>
+          }
+          @for (c of claims(); track c.id) {
+            <li class="cl-row">
+              <div class="cl-who">
+                <span class="cl-name">{{ c.center.name }}</span>
+                <span class="cl-detail">
+                  {{ (c.status === 'PENDING' ? 'dashboard.clinics.claimPendingDetail' : 'dashboard.clinics.claimRejectedDetail') | translate }}
+                </span>
+              </div>
+              <span class="cl-badge" [class.is-pending]="c.status === 'PENDING'" [class.is-rejected]="c.status === 'REJECTED'">
+                {{ (c.status === 'PENDING' ? 'dashboard.clinics.statusInReview' : 'dashboard.clinics.statusRejected') | translate }}
+              </span>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  }
+</section>
+
+@if (findOpen()) {
+  <app-find-clinic-dialog (closed)="findOpen.set(false)" (changed)="onFound($event)"></app-find-clinic-dialog>
+}
+
+@if (managing(); as m) {
+  <app-clinic-members-dialog
+    [centerId]="m.center.id"
+    [centerName]="m.center.name"
+    (closed)="managing.set(null)"
+    (changed)="onMembersChanged()"
+  ></app-clinic-members-dialog>
+}

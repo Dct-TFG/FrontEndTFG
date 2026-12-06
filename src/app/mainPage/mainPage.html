@@ -458,16 +458,13 @@
                   [disabled]="savingWorkplace()"
                 >
                   <option value="">{{ 'dashboard.workplace.optionIndependent' | translate }}</option>
-                  @for (center of centers(); track center.id) {
-                    <option [value]="center.id">{{ center.name }} · {{ center.address }}</option>
+                  @for (m of clinicsService.activeMemberships(); track m.id) {
+                    <option [value]="m.center.id">{{ m.center.name }} · {{ m.center.address }}</option>
                   }
                 </select>
               </div>
-              @if (centersError()) {
-                <p class="workplace-error" role="alert">
-                  {{ 'dashboard.workplace.centersError' | translate }}
-                  <button type="button" class="link-btn" (click)="loadCenters()">{{ 'dashboard.state.retry' | translate }}</button>
-                </p>
+              @if (clinicsService.activeMemberships().length === 0) {
+                <p class="workplace-hint">{{ 'dashboard.workplace.noClinics' | translate }}</p>
               }
             }
 
@@ -494,6 +491,12 @@
             }
           </div>
         </section>
+
+        <app-vet-clinics (changed)="onClinicsChanged()"></app-vet-clinics>
+      }
+
+      @if (isPlatformAdmin()) {
+        <app-admin-claims></app-admin-claims>
       }
       }
 
