@@ -1,0 +1,313 @@
+<div class="cd">
+  <a class="cd-back" routerLink="/directory">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+    {{ 'dashboard.clinicDetail.back' | translate }}
+  </a>
+
+  @if (loading()) {
+    <div class="state-card loading-state">
+      <div class="spinner"></div>
+      <p>{{ 'dashboard.state.loading' | translate }}</p>
+    </div>
+  } @else if (loadError(); as err) {
+    <div class="state-card error-state" role="alert">
+      @if (err === 'notFound') {
+        <span>{{ 'dashboard.clinicDetail.notFound' | translate }}</span>
+      } @else {
+        <span>{{ (err === 'offline' ? 'dashboard.state.offline' : 'dashboard.clinicDetail.loadError') | translate }}</span>
+        <button class="btn btn-secondary" type="button" (click)="load()">{{ 'dashboard.state.retry' | translate }}</button>
+      }
+    </div>
+  } @else if (center(); as c) {
+    <section class="cd-card cd-hero" aria-labelledby="clinic-name">
+      <div class="cd-hero-main">
+        <div class="dir-card-title-row">
+          <h1 id="clinic-name" class="cd-name">{{ c.name }}</h1>
+          @if (c.claimed) {
+            <span class="dir-badge">{{ 'dashboard.directory.onPetKeepers' | translate }}</span>
+          }
+        </div>
+        <p class="cd-address">{{ c.address }}</p>
+        <app-rating-stars [average]="c.rating.average" [count]="c.rating.count"></app-rating-stars>
+      </div>
+
+      <ul class="cd-contact">
+        @if (c.phone) {
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <a [href]="'tel:' + c.phone">{{ c.phone }}</a>
+          </li>
+        }
+        @if (c.website) {
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <a [href]="c.website" target="_blank" rel="noopener noreferrer">{{ websiteLabel(c.website) }}</a>
+          </li>
+        }
+        @if (c.email) {
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <a [href]="'mailto:' + c.email">{{ c.email }}</a>
+          </li>
+        }
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <a [href]="mapUrl(c)" target="_blank" rel="noopener noreferrer">{{ 'dashboard.clinicDetail.viewMap' | translate }}</a>
+        </li>
+      </ul>
+    </section>
+
+    @if (editFeedback(); as fb) {
+      <p class="cd-feedback" [class.is-error]="fb.type === 'error'" role="status">{{ fb.key | translate }}</p>
+    }
+
+    @if (isClinicAdmin()) {
+      <section class="cd-card cd-admin" aria-labelledby="clinic-edit-title">
+        <div class="cd-card-header">
+          <div>
+            <h2 id="clinic-edit-title" class="cd-title">{{ 'dashboard.clinicDetail.editTitle' | translate }}</h2>
+            <p class="cd-help">{{ 'dashboard.clinicDetail.editHelp' | translate }}</p>
+          </div>
+          @if (!editing()) {
+            <button type="button" class="btn btn-secondary" (click)="startEditing()">{{ 'dashboard.clinicDetail.edit' | translate }}</button>
+          }
+        </div>
+
+        @if (editing()) {
+          <form class="cd-form" (submit)="saveEdit($event)">
+            <fieldset class="cd-fieldset">
+              <legend class="cd-label">{{ 'dashboard.clinicDetail.specialtiesLabel' | translate }}</legend>
+              <div class="cd-specialty-grid">
+                @for (s of specialties; track s) {
+                  <label class="dir-check">
+                    <input type="checkbox" [checked]="editForm.specialties.has(s)" (change)="toggleSpecialty(s)" [disabled]="savingEdit()" />
+                    <span>{{ 'dashboard.specialties.' + s | translate }}</span>
+                  </label>
+                }
+              </div>
+            </fieldset>
+
+            <div class="cd-form-row">
+              <label class="cd-field">
+                <span class="cd-label">{{ 'dashboard.clinicDetail.phone' | translate }}</span>
+                <input type="tel" name="phone" [(ngModel)]="editForm.phone" [disabled]="savingEdit()" maxlength="20" placeholder="+34 931 234 567" />
+              </label>
+              <label class="cd-field">
+                <span class="cd-label">{{ 'dashboard.clinicDetail.website' | translate }}</span>
+                <input type="url" name="website" [(ngModel)]="editForm.website" [disabled]="savingEdit()" maxlength="300" placeholder="https://" />
+              </label>
+              <label class="cd-field">
+                <span class="cd-label">{{ 'dashboard.clinicDetail.email' | translate }}</span>
+                <input type="email" name="email" [(ngModel)]="editForm.email" [disabled]="savingEdit()" maxlength="200" />
+              </label>
+            </div>
+
+            <div class="cd-actions">
+              <button type="button" class="btn btn-secondary" (click)="editing.set(false)" [disabled]="savingEdit()">
+                {{ 'dashboard.petForm.cancel' | translate }}
+              </button>
+              <button type="submit" class="btn btn-primary" [disabled]="savingEdit()">
+                @if (savingEdit()) {
+                  <span class="btn-spinner"></span>
+                }
+                {{ 'dashboard.clinicDetail.save' | translate }}
+              </button>
+            </div>
+          </form>
+        }
+      </section>
+    }
+
+    <div class="cd-columns">
+      <section class="cd-card" aria-labelledby="clinic-specialties-title">
+        <h2 id="clinic-specialties-title" class="cd-title">{{ 'dashboard.clinicDetail.specialtiesTitle' | translate }}</h2>
+        @if (c.specialties.length > 0) {
+          <ul class="dir-chips">
+            @for (s of c.specialties; track s) {
+              <li class="dir-chip">{{ 'dashboard.specialties.' + s | translate }}</li>
+            }
+          </ul>
+        } @else {
+          <p class="cd-help">{{ 'dashboard.clinicDetail.noSpecialties' | translate }}</p>
+        }
+      </section>
+
+      <section class="cd-card" aria-labelledby="clinic-team-title">
+        <h2 id="clinic-team-title" class="cd-title">{{ 'dashboard.clinicDetail.teamTitle' | translate }}</h2>
+        @if (!c.claimed) {
+          <p class="cd-help">{{ 'dashboard.clinicDetail.notOnPetKeepers' | translate }}</p>
+        } @else if (c.veterinarians.length === 0) {
+          <p class="cd-help">{{ 'dashboard.clinicDetail.noTeam' | translate }}</p>
+        } @else {
+          <ul class="cd-team">
+            @for (v of c.veterinarians; track $index) {
+              <li>
+                <span class="cd-team-name">{{ v.fullName }}</span>
+                <span class="cd-team-detail">
+                  {{ v.specialty }}
+                  @if (v.isAdmin) {
+                    · {{ 'dashboard.clinics.roleAdmin' | translate }}
+                  }
+                </span>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+
+    @if (isOwner()) {
+      <section class="cd-card" aria-labelledby="clinic-access-title">
+        <h2 id="clinic-access-title" class="cd-title">{{ 'dashboard.clinicDetail.accessTitle' | translate }}</h2>
+        @if (!c.claimed) {
+          <p class="cd-help">{{ 'dashboard.clinicDetail.accessUnavailable' | translate }}</p>
+        } @else if (pets().length === 0) {
+          <p class="cd-help">{{ 'dashboard.clinicDetail.accessNoPets' | translate }}</p>
+        } @else {
+          <p class="cd-help">{{ 'dashboard.clinicDetail.accessHelp' | translate }}</p>
+          <form class="cd-form-row cd-access-form" (submit)="grantAccess($event)">
+            <label class="cd-field">
+              <span class="cd-label">{{ 'dashboard.clinicDetail.accessPet' | translate }}</span>
+              <select name="petId" [(ngModel)]="accessForm.petId" [disabled]="granting()">
+                @for (p of pets(); track p.id) {
+                  <option [value]="p.id">{{ p.name }}</option>
+                }
+              </select>
+            </label>
+            <label class="cd-field">
+              <span class="cd-label">{{ 'dashboard.clinicDetail.accessLevel' | translate }}</span>
+              <select name="level" [(ngModel)]="accessForm.level" [disabled]="granting()">
+                <option value="VIEW">{{ 'dashboard.access.levelView' | translate }}</option>
+                <option value="EDIT">{{ 'dashboard.access.levelEdit' | translate }}</option>
+              </select>
+            </label>
+            <button type="submit" class="btn btn-primary" [disabled]="granting()">
+              @if (granting()) {
+                <span class="btn-spinner"></span>
+              }
+              {{ 'dashboard.clinicDetail.accessGrant' | translate }}
+            </button>
+          </form>
+        }
+        @if (accessFeedback(); as fb) {
+          <p class="cd-feedback" [class.is-error]="fb.type === 'error'" role="status">{{ fb.key | translate }}</p>
+        }
+      </section>
+    }
+
+    <section class="cd-card" aria-labelledby="clinic-reviews-title">
+      <div class="cd-card-header">
+        <div>
+          <h2 id="clinic-reviews-title" class="cd-title">{{ 'dashboard.clinicDetail.reviewsTitle' | translate }}</h2>
+          @if (c.rating.count > 0) {
+            <app-rating-stars [average]="c.rating.average" [count]="c.rating.count"></app-rating-stars>
+          }
+        </div>
+        @if (isOwner() && canReview() && !reviewOpen()) {
+          <button type="button" class="btn btn-primary" (click)="openReview()">
+            {{ (myReview() ? 'dashboard.clinicDetail.editReview' : 'dashboard.clinicDetail.writeReview') | translate }}
+          </button>
+        }
+      </div>
+
+      @if (isOwner() && !canReview()) {
+        <p class="cd-help">{{ 'dashboard.clinicDetail.reviewOnlyClients' | translate }}</p>
+      }
+
+      @if (reviewFeedback(); as fb) {
+        <p class="cd-feedback" [class.is-error]="fb.type === 'error'" role="status">{{ fb.key | translate }}</p>
+      }
+
+      @if (reviewOpen()) {
+        <form class="cd-review-form" (submit)="saveReview($event)">
+          <fieldset class="cd-fieldset">
+            <legend class="cd-label">{{ 'dashboard.clinicDetail.yourRating' | translate }}</legend>
+            <div class="cd-star-input">
+              @for (n of stars; track n) {
+                <label class="cd-star" [class.is-on]="n <= reviewForm.rating">
+                  <input
+                    type="radio"
+                    name="rating"
+                    [value]="n"
+                    [checked]="reviewForm.rating === n"
+                    (change)="reviewForm.rating = n"
+                    [disabled]="savingReview()"
+                  />
+                  <span aria-hidden="true">★</span>
+                  <span class="visually-hidden">{{ (n === 1 ? 'dashboard.clinicDetail.starsLabelOne' : 'dashboard.clinicDetail.starsLabel') | translate: { count: n } }}</span>
+                </label>
+              }
+            </div>
+          </fieldset>
+          <label class="cd-field">
+            <span class="cd-label">{{ 'dashboard.clinicDetail.comment' | translate }}</span>
+            <textarea
+              name="comment"
+              rows="4"
+              [(ngModel)]="reviewForm.comment"
+              [maxlength]="maxComment"
+              [disabled]="savingReview()"
+              [placeholder]="'dashboard.clinicDetail.commentPlaceholder' | translate"
+            ></textarea>
+            <span class="cd-counter">{{ reviewForm.comment.length }}/{{ maxComment }}</span>
+          </label>
+          <p class="cd-help">{{ 'dashboard.clinicDetail.reviewPublicNote' | translate }}</p>
+          <div class="cd-actions">
+            @if (myReview()) {
+              <button type="button" class="btn btn-danger" (click)="deleteReview()" [disabled]="savingReview()">
+                {{ 'dashboard.clinicDetail.deleteReview' | translate }}
+              </button>
+            }
+            <button type="button" class="btn btn-secondary" (click)="reviewOpen.set(false)" [disabled]="savingReview()">
+              {{ 'dashboard.petForm.cancel' | translate }}
+            </button>
+            <button type="submit" class="btn btn-primary" [disabled]="savingReview()">
+              @if (savingReview()) {
+                <span class="btn-spinner"></span>
+              }
+              {{ 'dashboard.clinicDetail.publishReview' | translate }}
+            </button>
+          </div>
+        </form>
+      }
+
+      @if (c.reviews.length === 0) {
+        <p class="cd-help">{{ 'dashboard.clinicDetail.noReviews' | translate }}</p>
+      } @else {
+        <ul class="cd-reviews">
+          @for (r of c.reviews; track $index) {
+            <li class="cd-review">
+              <div class="cd-review-head">
+                <span class="cd-review-author">{{ r.author }}</span>
+                <app-rating-stars [average]="r.rating" [count]="1" [showCount]="false"></app-rating-stars>
+                <time class="cd-review-date" [attr.datetime]="r.date">{{ formatDate(r.date) }}</time>
+              </div>
+              @if (r.comment) {
+                <p class="cd-review-text">{{ r.comment }}</p>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </section>
+
+    <p class="dir-attribution">
+      {{ 'dashboard.directory.dataSource' | translate }}
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+    </p>
+  }
+</div>

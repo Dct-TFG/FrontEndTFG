@@ -1,0 +1,67 @@
+<section class="workplace-card" aria-labelledby="workplace-title">
+  <div class="workplace-icon" aria-hidden="true">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 21h18"></path>
+      <path d="M5 21V7l7-4 7 4v14"></path>
+      <path d="M10 21v-5h4v5"></path>
+      <path d="M12 8v4M10 10h4"></path>
+    </svg>
+  </div>
+
+  <div class="workplace-body">
+    <h2 id="workplace-title" class="workplace-title">{{ 'dashboard.workplace.title' | translate }}</h2>
+
+    @if (!editingWorkplace()) {
+      <p class="workplace-current">
+        @if (workplace(); as center) {
+          {{ 'dashboard.workplace.atCenter' | translate }} <strong>{{ center.name }}</strong>
+        } @else {
+          {{ 'dashboard.workplace.independent' | translate }}
+        }
+      </p>
+      <p class="workplace-hint">{{ 'dashboard.workplace.hint' | translate }}</p>
+    } @else {
+      <label for="workplaceSelect" class="form-label">{{ 'dashboard.workplace.selectLabel' | translate }}</label>
+      <div class="input-wrapper">
+        <select
+          id="workplaceSelect"
+          class="form-control-select"
+          [(ngModel)]="workplaceSelection"
+          [disabled]="savingWorkplace()"
+        >
+          <option value="">{{ 'dashboard.workplace.optionIndependent' | translate }}</option>
+          @for (m of clinicsService.activeMemberships(); track m.id) {
+            <option [value]="m.center.id">{{ m.center.name }} · {{ m.center.address }}</option>
+          }
+        </select>
+      </div>
+      @if (clinicsService.activeMemberships().length === 0) {
+        <p class="workplace-hint">{{ 'dashboard.workplace.noClinics' | translate }}</p>
+      }
+    }
+
+    @if (workplaceMessage(); as msg) {
+      <p class="workplace-message" [class.is-error]="msg.type === 'error'" role="status">{{ msg.key | translate }}</p>
+    }
+  </div>
+
+  <div class="workplace-actions">
+    @if (!editingWorkplace()) {
+      <button class="btn btn-secondary" type="button" (click)="startEditingWorkplace()">
+        {{ 'dashboard.workplace.change' | translate }}
+      </button>
+    } @else {
+      <button class="btn btn-secondary" type="button" (click)="cancelEditingWorkplace()" [disabled]="savingWorkplace()">
+        {{ 'dashboard.petForm.cancel' | translate }}
+      </button>
+      <button class="btn btn-primary" type="button" (click)="saveWorkplace()" [disabled]="savingWorkplace()">
+        @if (savingWorkplace()) {
+          <span class="btn-spinner"></span>
+        }
+        {{ 'dashboard.workplace.save' | translate }}
+      </button>
+    }
+  </div>
+</section>
+
+<app-vet-clinics (changed)="onClinicsChanged()"></app-vet-clinics>

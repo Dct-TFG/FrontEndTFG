@@ -1,7 +1,6 @@
 import { ChangeDetectorRef, Component, HostListener, effect, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterOutlet } from '@angular/router';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { AuthService, UserRole } from './services/auth.service';
 import { MainPage } from './mainPage/mainPage';
@@ -12,7 +11,7 @@ export type AuthMode = 'login' | 'register' | 'forgot';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe, RouterOutlet, MainPage],
+  imports: [CommonModule, FormsModule, TranslatePipe, MainPage],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

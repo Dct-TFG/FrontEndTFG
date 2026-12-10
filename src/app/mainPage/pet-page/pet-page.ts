@@ -1,6 +1,7 @@
-import { Component, OnDestroy, OnInit, computed, inject, input, output, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, input, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import {
   ATTACHMENT_TYPES,
@@ -21,7 +22,7 @@ type Feedback = { type: 'success' | 'error'; text: string };
 @Component({
   selector: 'app-pet-page',
   standalone: true,
-  imports: [FormsModule, TranslatePipe, PetAccessDialog],
+  imports: [FormsModule, RouterLink, TranslatePipe, PetAccessDialog],
   templateUrl: './pet-page.html',
   styleUrl: './pet-page.css'
 })
@@ -30,7 +31,6 @@ export class PetPage implements OnInit, OnDestroy {
   private readonly translate = inject(TranslateService);
 
   readonly petId = input.required<string>();
-  readonly back = output<void>();
 
   readonly pet = signal<PetDetail | null>(null);
   readonly photoUrl = signal<string | null>(null);

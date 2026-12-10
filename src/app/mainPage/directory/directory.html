@@ -1,0 +1,163 @@
+<section class="dir" aria-labelledby="directory-title">
+  <header class="dir-header">
+    <h1 id="directory-title" class="section-title">{{ 'dashboard.directory.title' | translate }}</h1>
+    <p class="dir-subtitle">{{ 'dashboard.directory.subtitle' | translate }}</p>
+  </header>
+
+  @let f = filters();
+  <div class="dir-filters" role="search">
+    <label class="dir-search">
+      <span class="visually-hidden">{{ 'dashboard.directory.searchLabel' | translate }}</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        type="search"
+        [value]="f.q"
+        (input)="onQueryInput($event)"
+        [placeholder]="'dashboard.directory.searchPlaceholder' | translate"
+        maxlength="100"
+        autocomplete="off"
+      />
+    </label>
+
+    <div class="dir-filter-row">
+      <label class="dir-field">
+        <span>{{ 'dashboard.directory.specialty' | translate }}</span>
+        <select (change)="onSpecialty($event)">
+          <option value="" [selected]="f.specialty === ''">{{ 'dashboard.directory.anySpecialty' | translate }}</option>
+          @for (s of specialties; track s) {
+            <option [value]="s" [selected]="f.specialty === s">{{ 'dashboard.specialties.' + s | translate }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="dir-field">
+        <span>{{ 'dashboard.directory.minRating' | translate }}</span>
+        <select (change)="onMinRating($event)">
+          <option value="0" [selected]="f.minRating === 0">{{ 'dashboard.directory.anyRating' | translate }}</option>
+          @for (r of ratingOptions; track r) {
+            <option [value]="r" [selected]="f.minRating === r">{{ 'dashboard.directory.ratingAtLeast' | translate: { rating: r } }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="dir-field">
+        <span>{{ 'dashboard.directory.sortBy' | translate }}</span>
+        <select (change)="onSort($event)">
+          <option value="name" [selected]="f.sort === 'name'">{{ 'dashboard.directory.sortName' | translate }}</option>
+          <option value="rating" [selected]="f.sort === 'rating'">{{ 'dashboard.directory.sortRating' | translate }}</option>
+          @if (f.origin) {
+            <option value="distance" [selected]="f.sort === 'distance'">{{ 'dashboard.directory.sortDistance' | translate }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="dir-check">
+        <input type="checkbox" [checked]="f.onlyMembers" (change)="onOnlyMembers($event)" />
+        <span>{{ 'dashboard.directory.onlyMembers' | translate }}</span>
+      </label>
+    </div>
+
+    <div class="dir-location">
+      @if (f.origin) {
+        <span class="dir-location-on">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          {{ 'dashboard.directory.nearYou' | translate }}
+        </span>
+        <label class="dir-field dir-field-inline">
+          <span>{{ 'dashboard.directory.radius' | translate }}</span>
+          <select (change)="onRadius($event)">
+            @for (r of radiusOptions; track r) {
+              <option [value]="r" [selected]="f.radiusKm === r">{{ r }} km</option>
+            }
+          </select>
+        </label>
+        <button type="button" class="cl-link" (click)="clearLocation()">{{ 'dashboard.directory.clearLocation' | translate }}</button>
+      } @else {
+        <button type="button" class="btn btn-secondary dir-locate" (click)="useMyLocation()" [disabled]="locating()">
+          @if (locating()) {
+            <span class="btn-spinner"></span>
+          } @else {
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+            </svg>
+          }
+          {{ (locating() ? 'dashboard.directory.locating' : 'dashboard.directory.useLocation') | translate }}
+        </button>
+      }
+      @if (hasActiveFilters) {
+        <button type="button" class="cl-link dir-reset" (click)="resetFilters()">{{ 'dashboard.directory.resetFilters' | translate }}</button>
+      }
+    </div>
+    @if (geoError(); as err) {
+      <p class="dir-geo-error" role="alert">{{ 'dashboard.directory.geoError.' + err | translate }}</p>
+    }
+  </div>
+
+  @if (loadError(); as err) {
+    <div class="state-card error-state" role="alert">
+      <span>{{ (err === 'offline' ? 'dashboard.state.offline' : 'dashboard.directory.loadError') | translate }}</span>
+      <button class="btn btn-secondary" type="button" (click)="load()">{{ 'dashboard.state.retry' | translate }}</button>
+    </div>
+  } @else {
+    <p class="dir-count" aria-live="polite">
+      @if (loading()) {
+        {{ 'dashboard.state.loading' | translate }}
+      } @else {
+        {{ 'dashboard.directory.resultsCount' | translate: { count: results().length } }}
+      }
+    </p>
+
+    @if (!loading() && results().length === 0) {
+      <div class="empty-pets-card">
+        <h2 class="empty-pets-title">{{ 'dashboard.directory.emptyTitle' | translate }}</h2>
+        <p class="empty-pets-desc">{{ 'dashboard.directory.emptyText' | translate }}</p>
+        @if (hasActiveFilters) {
+          <button class="btn btn-secondary" type="button" (click)="resetFilters()">{{ 'dashboard.directory.resetFilters' | translate }}</button>
+        }
+      </div>
+    } @else {
+      <ul class="dir-results" [class.is-stale]="loading()">
+        @for (c of results(); track c.id) {
+          <li>
+            <a class="dir-card" [routerLink]="['/directory', c.id]">
+              <div class="dir-card-main">
+                <div class="dir-card-title-row">
+                  <h2 class="dir-card-name">{{ c.name }}</h2>
+                  @if (c.claimed) {
+                    <span class="dir-badge">{{ 'dashboard.directory.onPetKeepers' | translate }}</span>
+                  }
+                </div>
+                <p class="dir-card-address">{{ c.address }}</p>
+                <div class="dir-card-meta">
+                  <app-rating-stars [average]="c.rating.average" [count]="c.rating.count" [compact]="true"></app-rating-stars>
+                  @if (c.distanceKm !== null) {
+                    <span class="dir-distance">{{ formatDistance(c.distanceKm) }}</span>
+                  }
+                </div>
+                <ul class="dir-chips" [attr.aria-label]="'dashboard.directory.specialty' | translate">
+                  @for (s of c.specialties; track s) {
+                    <li class="dir-chip">{{ 'dashboard.specialties.' + s | translate }}</li>
+                  }
+                </ul>
+              </div>
+              <svg class="dir-card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  }
+
+  <p class="dir-attribution">
+    {{ 'dashboard.directory.dataSource' | translate }}
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+  </p>
+</section>

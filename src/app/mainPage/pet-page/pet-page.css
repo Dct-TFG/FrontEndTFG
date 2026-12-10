@@ -30,6 +30,7 @@
   font-weight: 700;
   color: var(--green);
   cursor: pointer;
+  text-decoration: none;
 }
 
 .back-link:hover {

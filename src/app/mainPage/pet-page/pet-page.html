@@ -1,10 +1,10 @@
 <section class="pet-page">
-  <button type="button" class="back-link" (click)="back.emit()">
+  <a class="back-link" routerLink="/home">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <polyline points="15 18 9 12 15 6"></polyline>
     </svg>
     {{ 'dashboard.petPage.back' | translate }}
-  </button>
+  </a>
 
   @if (loading()) {
     <div class="pp-card pp-state">{{ 'dashboard.state.loading' | translate }}</div>
