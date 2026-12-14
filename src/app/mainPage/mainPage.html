@@ -180,8 +180,8 @@
       </svg>
     </span>
     <span class="side-nav-label">{{ item.label | translate }}</span>
-    @if (item.soon) {
-      <span class="side-nav-soon">{{ 'dashboard.nav.soon' | translate }}</span>
+    @if (item.badge) {
+      <span class="side-nav-badge"><span aria-hidden="true">{{ item.badge }}</span><span class="side-nav-sr">{{ 'dashboard.nav.unread' | translate: { count: item.badge } }}</span></span>
     }
   </a>
 </ng-template>

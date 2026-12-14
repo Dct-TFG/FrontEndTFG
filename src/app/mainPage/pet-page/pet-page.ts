@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit, computed, inject, input, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import {
   ATTACHMENT_TYPES,
@@ -14,6 +14,7 @@ import {
   PetDetail,
   PetsService
 } from '../../services/pets.service';
+import { ChatService } from '../../services/chat.service';
 import { formatLongDate, localIsoDate, petAge, speciesIcon } from '../../shared/pet-utils';
 import { PetAccessDialog } from '../pet-access/pet-access-dialog';
 
@@ -29,6 +30,8 @@ type Feedback = { type: 'success' | 'error'; text: string };
 export class PetPage implements OnInit, OnDestroy {
   private readonly petsService = inject(PetsService);
   private readonly translate = inject(TranslateService);
+  private readonly chatService = inject(ChatService);
+  private readonly router = inject(Router);
 
   readonly petId = input.required<string>();
 
@@ -44,6 +47,7 @@ export class PetPage implements OnInit, OnDestroy {
   readonly isOwner = computed(() => this.pet()?.accessLevel === 'OWNER');
   readonly canWrite = computed(() => this.pet()?.accessLevel === 'EDIT');
   readonly accessOpen = signal(false);
+  readonly openingChat = signal(false);
 
   readonly entryTypes = ENTRY_TYPES;
   readonly acceptedFiles = ATTACHMENT_TYPES.join(',');
@@ -68,6 +72,19 @@ export class PetPage implements OnInit, OnDestroy {
 
   get lang(): string {
     return this.translate.getCurrentLang() || 'es';
+  }
+
+  async writeToOwner(pet: PetDetail): Promise<void> {
+    this.openingChat.set(true);
+    this.feedback.set(null);
+    try {
+      const chat = await this.chatService.open(pet.ownerId);
+      await this.router.navigate(['/messages'], { queryParams: { chat } });
+    } catch {
+      this.feedback.set({ type: 'error', text: this.translate.instant('dashboard.messages.openError') });
+    } finally {
+      this.openingChat.set(false);
+    }
   }
 
   async load(): Promise<void> {

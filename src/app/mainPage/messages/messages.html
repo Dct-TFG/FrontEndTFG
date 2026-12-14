@@ -1,0 +1,172 @@
+<section class="ms" aria-labelledby="messages-title">
+  <h1 id="messages-title" class="ms-title">{{ 'dashboard.messages.title' | translate }}</h1>
+
+  <div class="ms-card" [class.has-active]="chat()">
+    <div class="ms-list">
+      @if (openError(); as key) {
+        <p class="ms-alert" role="alert">{{ key | translate }}</p>
+      }
+
+      @if (status() === 'error') {
+        <p class="ms-alert" role="alert">
+          {{ 'dashboard.messages.loadError' | translate }}
+          <button type="button" class="ms-link" (click)="retryChats()">{{ 'dashboard.state.retry' | translate }}</button>
+        </p>
+      } @else if (status() === 'loading') {
+        <p class="ms-note">{{ 'dashboard.state.loading' | translate }}</p>
+      } @else if (conversations().length > 0) {
+        <ul class="ms-items">
+          @for (c of conversations(); track c.id) {
+            <li>
+              <a
+                class="ms-item"
+                routerLink="/messages"
+                [queryParams]="{ chat: c.id }"
+                [class.is-active]="c.id === chat()"
+                [class.is-unread]="c.unread"
+                [attr.aria-current]="c.id === chat() ? 'true' : null"
+              >
+                <span class="ms-avatar" aria-hidden="true">{{ initials(c.name) }}</span>
+                <span class="ms-item-body">
+                  <span class="ms-item-top">
+                    <span class="ms-name">{{ c.name }}</span>
+                    <span class="ms-time">{{ listTime(c) }}</span>
+                  </span>
+                  <span class="ms-item-bottom">
+                    <span class="ms-preview">
+                      @if (c.lastMessageMine) {
+                        {{ 'dashboard.messages.you' | translate }}
+                      }
+                      {{ c.lastMessage }}
+                    </span>
+                    @if (c.unread) {
+                      <span class="ms-dot"><span class="ms-sr">{{ 'dashboard.messages.unread' | translate }}</span></span>
+                    }
+                  </span>
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+      }
+
+      @if (contactsError()) {
+        <p class="ms-alert" role="alert">
+          {{ 'dashboard.messages.contactsError' | translate }}
+          <button type="button" class="ms-link" (click)="loadContacts()">{{ 'dashboard.state.retry' | translate }}</button>
+        </p>
+      } @else if (newContacts().length > 0) {
+        <h2 class="ms-group">{{ 'dashboard.messages.newTitle' | translate }}</h2>
+        <ul class="ms-items">
+          @for (c of newContacts(); track c.id) {
+            <li>
+              <button type="button" class="ms-item" (click)="openContact(c)" [disabled]="opening() !== null">
+                <span class="ms-avatar" aria-hidden="true">{{ initials(c.name) }}</span>
+                <span class="ms-item-body">
+                  <span class="ms-name">{{ c.name }}</span>
+                  @if (c.detail) {
+                    <span class="ms-preview">{{ c.detail }}</span>
+                  }
+                  <span class="ms-preview">{{ c.pets.join(', ') }}</span>
+                </span>
+              </button>
+            </li>
+          }
+        </ul>
+      } @else if (contactsLoaded() && status() === 'ready' && conversations().length === 0) {
+        <p class="ms-note">
+          {{ (isOwner() ? 'dashboard.messages.emptyOwner' : 'dashboard.messages.emptyVet') | translate }}
+        </p>
+      }
+    </div>
+
+    <div class="ms-chat">
+      @if (active(); as c) {
+        <header class="ms-header">
+          <a class="ms-back" routerLink="/messages" [attr.aria-label]="'dashboard.messages.back' | translate">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </a>
+          <span class="ms-avatar" aria-hidden="true">{{ initials(c.name) }}</span>
+          <div class="ms-header-text">
+            <h2 class="ms-name">{{ c.name }}</h2>
+            @if (activeContact(); as contact) {
+              <p class="ms-preview">{{ 'dashboard.messages.sharedPets' | translate }} {{ contact.pets.join(', ') }}</p>
+            } @else if (contactsLoaded() && !contactsError()) {
+              <p class="ms-preview">{{ 'dashboard.messages.noSharedPets' | translate }}</p>
+            }
+          </div>
+        </header>
+
+        <div class="ms-scroll" #scroller tabindex="0" role="log" [attr.aria-label]="c.name">
+          @if (messagesError()) {
+            <p class="ms-alert" role="alert">
+              {{ 'dashboard.messages.messagesError' | translate }}
+              <button type="button" class="ms-link" (click)="retryMessages()">{{ 'dashboard.state.retry' | translate }}</button>
+            </p>
+          } @else if (messages().length === 0) {
+            <p class="ms-note ms-center">
+              {{ (messagesLoading() ? 'dashboard.state.loading' : 'dashboard.messages.firstMessage') | translate }}
+            </p>
+          }
+          @if (hasOlder()) {
+            <button type="button" class="ms-link ms-older" (click)="loadOlder()" [disabled]="messagesLoading()">
+              {{ 'dashboard.messages.loadOlder' | translate }}
+            </button>
+          }
+          @for (day of days(); track day.key) {
+            <p class="ms-day">{{ day.label }}</p>
+            @for (m of day.messages; track m.id) {
+              <div class="ms-bubble" [class.is-mine]="m.mine" [class.is-pending]="m.pending">
+                <p class="ms-text">{{ m.text }}</p>
+                <span class="ms-bubble-time">
+                  {{ m.pending ? ('dashboard.messages.sending' | translate) : time(m.createdAt) }}
+                </span>
+              </div>
+            }
+          }
+        </div>
+
+        @if (sendError()) {
+          <p class="ms-alert" role="alert">{{ 'dashboard.messages.sendError' | translate }}</p>
+        }
+        <form class="ms-form" (submit)="send($event)">
+          <label class="ms-sr" for="message-text">{{ 'dashboard.messages.placeholder' | translate }}</label>
+          <textarea
+            id="message-text"
+            rows="1"
+            [value]="draft()"
+            (input)="onDraft($event)"
+            (keydown.enter)="onKeydown($event)"
+            [attr.maxlength]="maxLength"
+            [placeholder]="'dashboard.messages.placeholder' | translate"
+          ></textarea>
+          <button type="submit" class="ms-send" [disabled]="!canSend()" [attr.aria-label]="'dashboard.messages.send' | translate">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+      } @else {
+        <div class="ms-empty">
+          @if (chat() && status() === 'error') {
+            <p class="ms-note">{{ 'dashboard.messages.loadError' | translate }}</p>
+            <button type="button" class="ms-link" (click)="retryChats()">{{ 'dashboard.state.retry' | translate }}</button>
+          } @else if (chat() && status() === 'loading') {
+            <p class="ms-note">{{ 'dashboard.state.loading' | translate }}</p>
+          } @else if (chat()) {
+            <p class="ms-note">{{ 'dashboard.messages.notFound' | translate }}</p>
+            <a class="ms-link" routerLink="/messages">{{ 'dashboard.messages.back' | translate }}</a>
+          } @else {
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <p class="ms-note">{{ 'dashboard.messages.pick' | translate }}</p>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>

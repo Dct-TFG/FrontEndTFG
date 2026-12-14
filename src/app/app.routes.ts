@@ -43,7 +43,7 @@ export const routes: Routes = [
   },
   {
     path: 'messages',
-    loadComponent: () => import('./mainPage/sections/messages').then((m) => m.MessagesSection)
+    loadComponent: () => import('./mainPage/messages/messages').then((m) => m.MessagesSection)
   },
   {
     path: 'admin',

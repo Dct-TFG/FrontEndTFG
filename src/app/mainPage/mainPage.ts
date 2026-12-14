@@ -3,6 +3,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { AuthService, UserRole } from '../services/auth.service';
+import { ChatService } from '../services/chat.service';
 
 type NavIcon = 'home' | 'patients' | 'clinic' | 'directory' | 'messages' | 'admin';
 
@@ -10,7 +11,7 @@ interface NavItem {
   path: string;
   label: string;
   icon: NavIcon;
-  soon?: boolean;
+  badge?: number;
 }
 
 @Component({
@@ -25,6 +26,7 @@ export class MainPage implements OnInit, OnDestroy {
   readonly translate = inject(TranslateService);
   private readonly elementRef = inject(ElementRef);
   private readonly router = inject(Router);
+  private readonly chatService = inject(ChatService);
 
   @Output() logout = new EventEmitter<void>();
   @Output() backToLanding = new EventEmitter<void>();
@@ -46,7 +48,7 @@ export class MainPage implements OnInit, OnDestroy {
         ];
     items.push(
       { path: '/directory', label: 'dashboard.nav.directory', icon: 'directory' },
-      { path: '/messages', label: 'dashboard.nav.messages', icon: 'messages', soon: true }
+      { path: '/messages', label: 'dashboard.nav.messages', icon: 'messages', badge: this.chatService.unreadCount() }
     );
     return items;
   });

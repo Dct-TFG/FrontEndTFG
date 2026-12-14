@@ -470,14 +470,34 @@
       "myClinic": "Mi clínica",
       "directory": "Directorio",
       "messages": "Mensajes",
-      "soon": "Pronto",
       "platform": "Plataforma",
-      "clinicClaims": "Solicitudes de clínicas"
+      "clinicClaims": "Solicitudes de clínicas",
+      "unread": "Conversaciones sin leer: {{count}}"
     },
     "messages": {
       "title": "Mensajes",
-      "soonTitle": "Muy pronto podrás chatear aquí",
-      "soonText": "Hablarás con tu clínica o con los dueños de tus pacientes sin salir de PetKeepers."
+      "newTitle": "Puedes escribir a",
+      "you": "Tú:",
+      "unread": "Sin leer",
+      "back": "Volver a los mensajes",
+      "pick": "Elige una conversación para verla aquí.",
+      "notFound": "No encontramos esta conversación.",
+      "sharedPets": "Mascotas compartidas:",
+      "noSharedPets": "Ahora mismo no hay mascotas compartidas entre vosotros.",
+      "firstMessage": "Todavía no hay mensajes. Escribe el primero.",
+      "placeholder": "Escribe un mensaje",
+      "send": "Enviar mensaje",
+      "sending": "Enviando…",
+      "loadOlder": "Ver mensajes anteriores",
+      "writeOwner": "Escribir al propietario",
+      "emptyOwner": "Para chatear con un veterinario, primero dale acceso a una de tus mascotas, a él o a su clínica.",
+      "emptyVet": "Cuando un propietario comparta una mascota contigo o con tu clínica, podrás escribirle aquí.",
+      "loadError": "No se han podido cargar tus mensajes.",
+      "contactsError": "No se han podido cargar tus contactos.",
+      "messagesError": "No se ha podido cargar la conversación.",
+      "openError": "No se ha podido abrir el chat. Inténtalo de nuevo.",
+      "openForbidden": "Solo puedes escribir a alguien con quien compartes una mascota.",
+      "sendError": "No se ha podido enviar el mensaje. Inténtalo de nuevo."
     },
     "specialties": {
       "GENERAL_MEDICINE": "Medicina general",

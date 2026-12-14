@@ -470,14 +470,34 @@
       "myClinic": "My clinic",
       "directory": "Directory",
       "messages": "Messages",
-      "soon": "Soon",
       "platform": "Platform",
-      "clinicClaims": "Clinic requests"
+      "clinicClaims": "Clinic requests",
+      "unread": "Unread conversations: {{count}}"
     },
     "messages": {
       "title": "Messages",
-      "soonTitle": "Chat is coming soon",
-      "soonText": "You will be able to talk to your clinic or to your patients’ owners without leaving PetKeepers."
+      "newTitle": "You can write to",
+      "you": "You:",
+      "unread": "Unread",
+      "back": "Back to messages",
+      "pick": "Choose a conversation to see it here.",
+      "notFound": "We could not find this conversation.",
+      "sharedPets": "Shared pets:",
+      "noSharedPets": "You do not share any pets at the moment.",
+      "firstMessage": "No messages yet. Write the first one.",
+      "placeholder": "Write a message",
+      "send": "Send message",
+      "sending": "Sending…",
+      "loadOlder": "See earlier messages",
+      "writeOwner": "Message the owner",
+      "emptyOwner": "To chat with a vet, first give them or their clinic access to one of your pets.",
+      "emptyVet": "When an owner shares a pet with you or your clinic, you will be able to write to them here.",
+      "loadError": "Your messages could not be loaded.",
+      "contactsError": "Your contacts could not be loaded.",
+      "messagesError": "The conversation could not be loaded.",
+      "openError": "The chat could not be opened. Please try again.",
+      "openForbidden": "You can only write to someone you share a pet with.",
+      "sendError": "The message could not be sent. Please try again."
     },
     "specialties": {
       "GENERAL_MEDICINE": "General medicine",

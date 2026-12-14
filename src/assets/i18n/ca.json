@@ -470,14 +470,34 @@
       "myClinic": "La meva clínica",
       "directory": "Directori",
       "messages": "Missatges",
-      "soon": "Aviat",
       "platform": "Plataforma",
-      "clinicClaims": "Sol·licituds de clíniques"
+      "clinicClaims": "Sol·licituds de clíniques",
+      "unread": "Converses sense llegir: {{count}}"
     },
     "messages": {
       "title": "Missatges",
-      "soonTitle": "Molt aviat podràs xatejar aquí",
-      "soonText": "Parlaràs amb la teva clínica o amb els propietaris dels teus pacients sense sortir de PetKeepers."
+      "newTitle": "Pots escriure a",
+      "you": "Tu:",
+      "unread": "Sense llegir",
+      "back": "Tornar als missatges",
+      "pick": "Tria una conversa per veure-la aquí.",
+      "notFound": "No trobem aquesta conversa.",
+      "sharedPets": "Mascotes compartides:",
+      "noSharedPets": "Ara mateix no hi ha mascotes compartides entre vosaltres.",
+      "firstMessage": "Encara no hi ha missatges. Escriu el primer.",
+      "placeholder": "Escriu un missatge",
+      "send": "Enviar missatge",
+      "sending": "Enviant…",
+      "loadOlder": "Veure missatges anteriors",
+      "writeOwner": "Escriure al propietari",
+      "emptyOwner": "Per xatejar amb un veterinari, primer dona accés a una de les teves mascotes, a ell o a la seva clínica.",
+      "emptyVet": "Quan un propietari comparteixi una mascota amb tu o amb la teva clínica, li podràs escriure aquí.",
+      "loadError": "No s'han pogut carregar els teus missatges.",
+      "contactsError": "No s'han pogut carregar els teus contactes.",
+      "messagesError": "No s'ha pogut carregar la conversa.",
+      "openError": "No s'ha pogut obrir el xat. Torna-ho a provar.",
+      "openForbidden": "Només pots escriure a algú amb qui comparteixes una mascota.",
+      "sendError": "No s'ha pogut enviar el missatge. Torna-ho a provar."
     },
     "specialties": {
       "GENERAL_MEDICINE": "Medicina general",
