@@ -127,13 +127,15 @@ export class ChatService {
   }
 
   private subscribe(
-    start: (firestore: ChatFirestore, fail: () => void) => () => void,
+    start: (firestore: ChatFirestore, fail: (e: unknown) => void) => () => void,
     error: () => void
   ): () => void {
     let stopped = false;
     let stop: (() => void) | undefined;
-    const fail = () => {
-      if (!stopped) error();
+    const fail = (e: unknown) => {
+      if (stopped) return;
+      console.error('Chat:', e);
+      error();
     };
     loadFirestore().then((firestore) => {
       if (!stopped) stop = start(firestore, fail);

@@ -39,7 +39,7 @@ const byMostRecent = (a: Chat, b: Chat): number =>
   (b.lastMessageAt ?? Number.MAX_SAFE_INTEGER) - (a.lastMessageAt ?? Number.MAX_SAFE_INTEGER) ||
   a.name.localeCompare(b.name);
 
-export function watchChats(uid: string, next: (chats: Chat[]) => void, error: () => void): () => void {
+export function watchChats(uid: string, next: (chats: Chat[]) => void, error: (e: unknown) => void): () => void {
   return onSnapshot(
     query(collection(db, 'chats'), where('participants', 'array-contains', uid)),
     (snapshot) => next(snapshot.docs.map((d) => toChat(d, uid)).sort(byMostRecent)),
@@ -52,7 +52,7 @@ export function watchMessages(
   uid: string,
   max: number,
   next: (messages: ChatMessage[]) => void,
-  error: () => void
+  error: (e: unknown) => void
 ): () => void {
   return onSnapshot(
     query(collection(db, 'chats', chatId, 'messages'), orderBy('createdAt'), limitToLast(max)),

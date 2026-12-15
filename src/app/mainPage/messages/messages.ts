@@ -193,7 +193,8 @@ export class MessagesSection implements OnInit {
     this.sendError.set(false);
     try {
       await this.chatService.send(chatId, text);
-    } catch {
+    } catch (e) {
+      console.error('Chat:', e);
       if (this.activeId() !== chatId) return;
       this.sendError.set(true);
       if (!this.draft()) this.draft.set(text);
