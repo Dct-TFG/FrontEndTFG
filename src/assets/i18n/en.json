@@ -355,7 +355,19 @@
       "errorForbidden": "You do not have edit permission for this pet.",
       "saved": "Entry added to the record.",
       "savedPartially": "The entry was saved, but {{count}} file(s) could not be uploaded.",
-      "errorAttachment": "The file could not be opened."
+      "errorAttachment": "The file could not be opened.",
+      "edit": "Edit",
+      "editEntry": "Edit the entry “{{title}}”",
+      "saveChanges": "Save changes",
+      "updated": "Changes saved. The previous version is kept.",
+      "modifiedBy": "Modified by",
+      "addedBy": "Added by",
+      "showVersions": "See previous versions ({{count}})",
+      "hideVersions": "Hide previous versions",
+      "versionBy": "Version by",
+      "versionsError": "The previous versions could not be loaded.",
+      "errorForbiddenEdit": "Only its author or a vet from the same clinic, with edit permission, can modify this entry.",
+      "errorConflict": "Someone modified this entry while you were editing it. The current version is shown above; check your changes and save again."
     },
     "shared": {
       "title": "Pets in your care",

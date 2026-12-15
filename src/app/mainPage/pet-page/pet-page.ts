@@ -1,4 +1,16 @@
-import { Component, OnDestroy, OnInit, computed, inject, input, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  Injector,
+  OnDestroy,
+  OnInit,
+  afterNextRender,
+  computed,
+  inject,
+  input,
+  signal
+} from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -9,21 +21,22 @@ import {
   ENTRY_TYPES,
   EntryAttachment,
   EntryType,
+  EntryVersion,
   MAX_ATTACHMENTS_PER_ENTRY,
   MAX_ATTACHMENT_BYTES,
   PetDetail,
   PetsService
 } from '../../services/pets.service';
 import { ChatService } from '../../services/chat.service';
-import { formatLongDate, localIsoDate, petAge, speciesIcon } from '../../shared/pet-utils';
+import { formatDateTime, formatLongDate, localIsoDate, petAge, speciesIcon } from '../../shared/pet-utils';
 import { PetAccessDialog } from '../pet-access/pet-access-dialog';
 
-type Feedback = { type: 'success' | 'error'; text: string };
+type Feedback = { type: 'success' | 'error'; text: string; entryId?: string };
 
 @Component({
   selector: 'app-pet-page',
   standalone: true,
-  imports: [FormsModule, RouterLink, TranslatePipe, PetAccessDialog],
+  imports: [FormsModule, NgTemplateOutlet, RouterLink, TranslatePipe, PetAccessDialog],
   templateUrl: './pet-page.html',
   styleUrl: './pet-page.css'
 })
@@ -32,6 +45,8 @@ export class PetPage implements OnInit, OnDestroy {
   private readonly translate = inject(TranslateService);
   private readonly chatService = inject(ChatService);
   private readonly router = inject(Router);
+  private readonly injector = inject(Injector);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly petId = input.required<string>();
 
@@ -51,13 +66,19 @@ export class PetPage implements OnInit, OnDestroy {
 
   readonly entryTypes = ENTRY_TYPES;
   readonly acceptedFiles = ATTACHMENT_TYPES.join(',');
-  readonly maxFiles = MAX_ATTACHMENTS_PER_ENTRY;
+  readonly maxTotal = MAX_ATTACHMENTS_PER_ENTRY;
   readonly formOpen = signal(false);
+  readonly editing = signal<ClinicalEntry | null>(null);
+  readonly conflict = signal(false);
+  readonly maxFiles = computed(() => MAX_ATTACHMENTS_PER_ENTRY - (this.editing()?.attachments.length ?? 0));
   readonly saving = signal(false);
   readonly formError = signal<string | null>(null);
   readonly files = signal<File[]>([]);
   readonly feedback = signal<Feedback | null>(null);
   readonly openingAttachment = signal<string | null>(null);
+  readonly versionsOf = signal<string | null>(null);
+  readonly versions = signal<EntryVersion[] | null>(null);
+  readonly versionsError = signal(false);
   form = { type: 'VISIT' as EntryType, date: '', title: '', description: '' };
   maxDate = '';
 
@@ -102,8 +123,8 @@ export class PetPage implements OnInit, OnDestroy {
     }
   }
 
-  async loadEntries(): Promise<void> {
-    this.entriesLoading.set(true);
+  async loadEntries(silent = false): Promise<void> {
+    this.entriesLoading.set(!silent);
     this.entriesError.set(false);
     try {
       this.entries.set(await this.petsService.entries(this.petId()));
@@ -135,6 +156,10 @@ export class PetPage implements OnInit, OnDestroy {
     return formatLongDate(iso, this.lang);
   }
 
+  dateTime(iso: string): string {
+    return formatDateTime(iso, this.lang);
+  }
+
   fileSize(bytes: number): string {
     if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
@@ -145,17 +170,60 @@ export class PetPage implements OnInit, OnDestroy {
   }
 
   openForm(): void {
-    this.maxDate = localIsoDate(new Date());
+    this.resetForm();
     this.form = { type: 'VISIT', date: this.maxDate, title: '', description: '' };
+    this.formOpen.set(true);
+  }
+
+  openEdit(entry: ClinicalEntry): void {
+    this.resetForm();
+    this.form = {
+      type: entry.type,
+      date: entry.date.slice(0, 10),
+      title: entry.title,
+      description: entry.description
+    };
+    this.closeVersions();
+    this.editing.set(entry);
+    afterNextRender(
+      () => this.host.nativeElement.querySelector<HTMLInputElement>('#entryTitle')?.focus(),
+      { injector: this.injector }
+    );
+  }
+
+  private resetForm(): void {
+    this.maxDate = localIsoDate(new Date());
     this.files.set([]);
     this.formError.set(null);
     this.feedback.set(null);
-    this.formOpen.set(true);
+    this.conflict.set(false);
+  }
+
+  async toggleVersions(entry: ClinicalEntry): Promise<void> {
+    if (this.versionsOf() === entry.id) {
+      this.closeVersions();
+      return;
+    }
+    this.versionsOf.set(entry.id);
+    this.versions.set(null);
+    this.versionsError.set(false);
+    try {
+      const versions = await this.petsService.entryVersions(entry.id);
+      if (this.versionsOf() === entry.id) this.versions.set(versions);
+    } catch {
+      if (this.versionsOf() === entry.id) this.versionsError.set(true);
+    }
+  }
+
+  private closeVersions(): void {
+    this.versionsOf.set(null);
+    this.versions.set(null);
   }
 
   cancelForm(): void {
     if (this.saving()) return;
     this.formOpen.set(false);
+    this.editing.set(null);
   }
 
   onFilesSelected(event: Event): void {
@@ -176,7 +244,7 @@ export class PetPage implements OnInit, OnDestroy {
     }
 
     const next = [...this.files(), ...chosen];
-    if (next.length > MAX_ATTACHMENTS_PER_ENTRY) {
+    if (next.length > this.maxFiles()) {
       this.formError.set(
         this.translate.instant('dashboard.petPage.errorTooManyFiles', { max: MAX_ATTACHMENTS_PER_ENTRY })
       );
@@ -199,49 +267,60 @@ export class PetPage implements OnInit, OnDestroy {
       return;
     }
 
+    const payload = { type, date, title: title.trim(), description: description.trim() };
+    const editing = this.editing();
+
     this.saving.set(true);
     try {
-      const entry = await this.petsService.createEntry(this.petId(), {
-        type,
-        date,
-        title: title.trim(),
-        description: description.trim()
-      });
+      const entry = editing
+        ? await this.petsService.updateEntry(editing.id, { ...payload, updatedAt: editing.updatedAt })
+        : await this.petsService.createEntry(this.petId(), payload);
 
       let failed = 0;
       for (const file of this.files()) {
         try {
-          entry.attachments.push(await this.petsService.uploadAttachment(entry.id, file));
+          await this.petsService.uploadAttachment(entry.id, file);
         } catch {
           failed++;
         }
       }
 
+      const untouched = editing && entry.revisionCount === editing.revisionCount && this.files().length === 0;
       this.formOpen.set(false);
-      await this.loadEntries();
-      this.feedback.set(
-        failed > 0
-          ? {
-              type: 'error',
-              text: this.translate.instant('dashboard.petPage.savedPartially', { count: failed })
-            }
-          : { type: 'success', text: this.translate.instant('dashboard.petPage.saved') }
-      );
+      this.editing.set(null);
+      if (untouched) return;
+
+      await this.loadEntries(editing !== null);
+      const key = failed > 0 ? 'savedPartially' : editing ? 'updated' : 'saved';
+      this.feedback.set({
+        type: failed > 0 ? 'error' : 'success',
+        text: this.translate.instant(`dashboard.petPage.${key}`, { count: failed }),
+        entryId: editing?.id
+      });
     } catch (e) {
-      const offline = e instanceof HttpErrorResponse && e.status === 0;
-      const forbidden = e instanceof HttpErrorResponse && e.status === 403;
-      this.formError.set(
-        this.translate.instant(
-          offline
-            ? 'dashboard.state.offline'
-            : forbidden
-              ? 'dashboard.petPage.errorForbidden'
-              : 'dashboard.petPage.errorSave'
-        )
-      );
+      const status = e instanceof HttpErrorResponse ? e.status : -1;
+      if (editing && status === 409) await this.refreshEditing(editing.id);
+      this.formError.set(this.translate.instant(this.saveErrorKey(status, editing !== null)));
     } finally {
       this.saving.set(false);
     }
+  }
+
+  private async refreshEditing(entryId: string): Promise<void> {
+    await this.loadEntries(true);
+    const current = this.entries().find((e) => e.id === entryId);
+    if (!current) return;
+    this.editing.set(current);
+    this.conflict.set(true);
+  }
+
+  private saveErrorKey(status: number, editing: boolean): string {
+    if (status === 0) return 'dashboard.state.offline';
+    if (status === 409) return 'dashboard.petPage.errorConflict';
+    if (status === 403) {
+      return editing ? 'dashboard.petPage.errorForbiddenEdit' : 'dashboard.petPage.errorForbidden';
+    }
+    return 'dashboard.petPage.errorSave';
   }
 
   async openAttachment(entry: ClinicalEntry, attachment: EntryAttachment): Promise<void> {

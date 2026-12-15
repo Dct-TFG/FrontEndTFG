@@ -355,7 +355,19 @@
       "errorForbidden": "No tens permís d'edició sobre aquesta mascota.",
       "saved": "Entrada afegida a l'historial.",
       "savedPartially": "L'entrada s'ha desat, però {{count}} arxiu(s) no s'han pogut pujar.",
-      "errorAttachment": "No s'ha pogut obrir l'arxiu."
+      "errorAttachment": "No s'ha pogut obrir l'arxiu.",
+      "edit": "Editar",
+      "editEntry": "Editar l'entrada «{{title}}»",
+      "saveChanges": "Desar els canvis",
+      "updated": "Canvis desats. La versió anterior es conserva.",
+      "modifiedBy": "Modificat per",
+      "addedBy": "Afegit per",
+      "showVersions": "Veure versions anteriors ({{count}})",
+      "hideVersions": "Amagar versions anteriors",
+      "versionBy": "Versió de",
+      "versionsError": "No s'han pogut carregar les versions anteriors.",
+      "errorForbiddenEdit": "Només poden modificar aquesta entrada el seu autor o un veterinari de la mateixa clínica, amb permís d'edició.",
+      "errorConflict": "Algú ha modificat aquesta entrada mentre l'editaves. A dalt tens la versió actual; revisa els teus canvis i torna a desar."
     },
     "shared": {
       "title": "Mascotes al teu càrrec",

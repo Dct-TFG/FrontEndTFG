@@ -355,7 +355,19 @@
       "errorForbidden": "No tienes permiso de edición sobre esta mascota.",
       "saved": "Entrada añadida al historial.",
       "savedPartially": "La entrada se ha guardado, pero {{count}} archivo(s) no se han podido subir.",
-      "errorAttachment": "No se ha podido abrir el archivo."
+      "errorAttachment": "No se ha podido abrir el archivo.",
+      "edit": "Editar",
+      "editEntry": "Editar la entrada «{{title}}»",
+      "saveChanges": "Guardar cambios",
+      "updated": "Cambios guardados. La versión anterior se conserva.",
+      "modifiedBy": "Modificado por",
+      "addedBy": "Añadido por",
+      "showVersions": "Ver versiones anteriores ({{count}})",
+      "hideVersions": "Ocultar versiones anteriores",
+      "versionBy": "Versión de",
+      "versionsError": "No se han podido cargar las versiones anteriores.",
+      "errorForbiddenEdit": "Solo pueden modificar esta entrada su autor o un veterinario de la misma clínica, con permiso de edición.",
+      "errorConflict": "Alguien ha modificado esta entrada mientras la editabas. Arriba tienes la versión actual; revisa tus cambios y vuelve a guardar."
     },
     "shared": {
       "title": "Mascotas a tu cargo",

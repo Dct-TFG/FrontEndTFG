@@ -78,7 +78,7 @@
     <section class="pp-card pp-history" aria-labelledby="history-title">
       <div class="pp-history-header">
         <h2 id="history-title" class="pp-title">{{ 'dashboard.petPage.historyTitle' | translate }}</h2>
-        @if (canWrite() && !formOpen()) {
+        @if (canWrite() && !formOpen() && !editing()) {
           <button type="button" class="pp-btn primary" (click)="openForm()">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -90,89 +90,13 @@
       </div>
 
       @if (feedback(); as fb) {
-        <p class="pp-feedback" [class.is-error]="fb.type === 'error'" role="status">{{ fb.text }}</p>
+        @if (!fb.entryId) {
+          <p class="pp-feedback" [class.is-error]="fb.type === 'error'" role="status">{{ fb.text }}</p>
+        }
       }
 
       @if (formOpen()) {
-        <form class="pp-form" (ngSubmit)="submit($event)">
-          <div class="pp-form-row">
-            <div class="pp-field">
-              <label for="entryType">{{ 'dashboard.petPage.type' | translate }}</label>
-              <select id="entryType" name="type" [(ngModel)]="form.type">
-                @for (t of entryTypes; track t) {
-                  <option [value]="t">{{ 'dashboard.entryTypes.' + t | translate }}</option>
-                }
-              </select>
-            </div>
-            <div class="pp-field">
-              <label for="entryDate">{{ 'dashboard.petPage.date' | translate }}</label>
-              <input id="entryDate" name="date" type="date" [(ngModel)]="form.date" [max]="maxDate" required />
-            </div>
-          </div>
-
-          <div class="pp-field">
-            <label for="entryTitle">{{ 'dashboard.petPage.title' | translate }}</label>
-            <input
-              id="entryTitle"
-              name="title"
-              type="text"
-              maxlength="120"
-              [(ngModel)]="form.title"
-              [placeholder]="'dashboard.petPage.titlePlaceholder' | translate"
-              required
-            />
-          </div>
-
-          <div class="pp-field">
-            <label for="entryDescription">{{ 'dashboard.petPage.description' | translate }}</label>
-            <textarea
-              id="entryDescription"
-              name="description"
-              rows="4"
-              maxlength="5000"
-              [(ngModel)]="form.description"
-              [placeholder]="'dashboard.petPage.descriptionPlaceholder' | translate"
-              required
-            ></textarea>
-          </div>
-
-          <div class="pp-field">
-            <span class="pp-label">{{ 'dashboard.petPage.files' | translate }}</span>
-            <span class="pp-hint">{{ 'dashboard.petPage.filesHint' | translate: { max: maxFiles } }}</span>
-            @if (files().length > 0) {
-              <ul class="pp-file-list">
-                @for (f of files(); track $index) {
-                  <li>
-                    <span class="pp-file-name">{{ f.name }}</span>
-                    <span class="pp-file-size">{{ fileSize(f.size) }}</span>
-                    <button type="button" class="pp-link" (click)="removeFile($index)">
-                      {{ 'dashboard.photo.remove' | translate }}
-                    </button>
-                  </li>
-                }
-              </ul>
-            }
-            @if (files().length < maxFiles) {
-              <label class="pp-btn pp-file-pick">
-                <input type="file" class="pp-hidden-input" multiple [accept]="acceptedFiles" (change)="onFilesSelected($event)" />
-                {{ 'dashboard.petPage.addFiles' | translate }}
-              </label>
-            }
-          </div>
-
-          @if (formError()) {
-            <p class="pp-feedback is-error" role="alert">{{ formError() }}</p>
-          }
-
-          <div class="pp-form-actions">
-            <button type="button" class="pp-btn" (click)="cancelForm()" [disabled]="saving()">
-              {{ 'dashboard.petForm.cancel' | translate }}
-            </button>
-            <button type="submit" class="pp-btn primary" [disabled]="saving()">
-              {{ (saving() ? 'dashboard.petForm.saving' : 'dashboard.petPage.save') | translate }}
-            </button>
-          </div>
-        </form>
+        <ng-container [ngTemplateOutlet]="entryForm"></ng-container>
       }
 
       @if (entriesLoading()) {
@@ -192,12 +116,30 @@
             <li class="pp-entry">
               <div class="pp-entry-marker" aria-hidden="true"></div>
               <div class="pp-entry-body">
-                <div class="pp-entry-head">
-                  <time class="pp-entry-date" [attr.datetime]="e.date">{{ date(e.date) }}</time>
-                  <span class="pp-entry-type">{{ 'dashboard.entryTypes.' + e.type | translate }}</span>
-                </div>
-                <h3 class="pp-entry-title">{{ e.title }}</h3>
-                <p class="pp-entry-desc">{{ e.description }}</p>
+                @if (feedback()?.entryId === e.id) {
+                  <p class="pp-feedback" [class.is-error]="feedback()?.type === 'error'" role="status">{{ feedback()?.text }}</p>
+                }
+                @if (editing()?.id !== e.id || conflict()) {
+                  <div class="pp-entry-head">
+                    <time class="pp-entry-date" [attr.datetime]="e.date">{{ date(e.date) }}</time>
+                    <span class="pp-entry-type">{{ 'dashboard.entryTypes.' + e.type | translate }}</span>
+                    @if (e.canEdit && !formOpen() && !editing()) {
+                      <button
+                        type="button"
+                        class="pp-link pp-entry-edit"
+                        (click)="openEdit(e)"
+                        [attr.aria-label]="'dashboard.petPage.editEntry' | translate: { title: e.title }"
+                      >
+                        {{ 'dashboard.petPage.edit' | translate }}
+                      </button>
+                    }
+                  </div>
+                  <h3 class="pp-entry-title">{{ e.title }}</h3>
+                  <p class="pp-entry-desc">{{ e.description }}</p>
+                }
+                @if (editing()?.id === e.id) {
+                  <ng-container [ngTemplateOutlet]="entryForm"></ng-container>
+                }
 
                 @if (e.attachments.length > 0) {
                   <ul class="pp-attachments">
@@ -213,6 +155,9 @@
                           <span class="pp-attachment-name">{{ att.fileName }}</span>
                           <span class="pp-file-size">{{ fileSize(att.size) }}</span>
                         </button>
+                        @if (att.addedByName) {
+                          <span class="pp-attachment-by">{{ 'dashboard.petPage.addedBy' | translate }} {{ att.addedByName }}</span>
+                        }
                       </li>
                     }
                   </ul>
@@ -224,6 +169,43 @@
                     · {{ e.centerName }}
                   }
                 </p>
+                @if (e.modifiedByName && e.modifiedAt) {
+                  <p class="pp-entry-author pp-entry-modified">
+                    {{ 'dashboard.petPage.modifiedBy' | translate }} <strong>{{ e.modifiedByName }}</strong>
+                    · {{ dateTime(e.modifiedAt) }}
+                    <button
+                      type="button"
+                      class="pp-link"
+                      (click)="toggleVersions(e)"
+                      [attr.aria-expanded]="versionsOf() === e.id"
+                    >
+                      {{ (versionsOf() === e.id ? 'dashboard.petPage.hideVersions' : 'dashboard.petPage.showVersions') | translate: { count: e.revisionCount } }}
+                    </button>
+                  </p>
+                }
+                @if (versionsOf() === e.id) {
+                  @if (versionsError()) {
+                    <p class="pp-error" role="alert">{{ 'dashboard.petPage.versionsError' | translate }}</p>
+                  } @else if (versions(); as list) {
+                    <ol class="pp-versions">
+                      @for (v of list; track v.id) {
+                        <li>
+                          <p class="pp-version-by">
+                            {{ 'dashboard.petPage.versionBy' | translate }} <strong>{{ v.writtenByName }}</strong> · {{ dateTime(v.writtenAt) }}
+                          </p>
+                          <div class="pp-entry-head">
+                            <time class="pp-entry-date" [attr.datetime]="v.date">{{ date(v.date) }}</time>
+                            <span class="pp-entry-type">{{ 'dashboard.entryTypes.' + v.type | translate }}</span>
+                          </div>
+                          <p class="pp-entry-title">{{ v.title }}</p>
+                          <p class="pp-entry-desc">{{ v.description }}</p>
+                        </li>
+                      }
+                    </ol>
+                  } @else {
+                    <p class="pp-muted">{{ 'dashboard.state.loading' | translate }}</p>
+                  }
+                }
               </div>
             </li>
           }
@@ -236,3 +218,85 @@
     }
   }
 </section>
+
+<ng-template #entryForm>
+  <form class="pp-form" (ngSubmit)="submit($event)">
+    <div class="pp-form-row">
+      <div class="pp-field">
+        <label for="entryType">{{ 'dashboard.petPage.type' | translate }}</label>
+        <select id="entryType" name="type" [(ngModel)]="form.type">
+          @for (t of entryTypes; track t) {
+            <option [value]="t">{{ 'dashboard.entryTypes.' + t | translate }}</option>
+          }
+        </select>
+      </div>
+      <div class="pp-field">
+        <label for="entryDate">{{ 'dashboard.petPage.date' | translate }}</label>
+        <input id="entryDate" name="date" type="date" [(ngModel)]="form.date" [max]="maxDate" required />
+      </div>
+    </div>
+
+    <div class="pp-field">
+      <label for="entryTitle">{{ 'dashboard.petPage.title' | translate }}</label>
+      <input
+        id="entryTitle"
+        name="title"
+        type="text"
+        maxlength="120"
+        [(ngModel)]="form.title"
+        [placeholder]="'dashboard.petPage.titlePlaceholder' | translate"
+        required
+      />
+    </div>
+
+    <div class="pp-field">
+      <label for="entryDescription">{{ 'dashboard.petPage.description' | translate }}</label>
+      <textarea
+        id="entryDescription"
+        name="description"
+        rows="4"
+        maxlength="5000"
+        [(ngModel)]="form.description"
+        [placeholder]="'dashboard.petPage.descriptionPlaceholder' | translate"
+        required
+      ></textarea>
+    </div>
+
+    <div class="pp-field">
+      <span class="pp-label">{{ 'dashboard.petPage.files' | translate }}</span>
+      <span class="pp-hint">{{ 'dashboard.petPage.filesHint' | translate: { max: maxTotal } }}</span>
+      @if (files().length > 0) {
+        <ul class="pp-file-list">
+          @for (f of files(); track $index) {
+            <li>
+              <span class="pp-file-name">{{ f.name }}</span>
+              <span class="pp-file-size">{{ fileSize(f.size) }}</span>
+              <button type="button" class="pp-link" (click)="removeFile($index)">
+                {{ 'dashboard.photo.remove' | translate }}
+              </button>
+            </li>
+          }
+        </ul>
+      }
+      @if (files().length < maxFiles()) {
+        <label class="pp-btn pp-file-pick">
+          <input type="file" class="pp-hidden-input" multiple [accept]="acceptedFiles" (change)="onFilesSelected($event)" />
+          {{ 'dashboard.petPage.addFiles' | translate }}
+        </label>
+      }
+    </div>
+
+    @if (formError()) {
+      <p class="pp-feedback is-error" role="alert">{{ formError() }}</p>
+    }
+
+    <div class="pp-form-actions">
+      <button type="button" class="pp-btn" (click)="cancelForm()" [disabled]="saving()">
+        {{ 'dashboard.petForm.cancel' | translate }}
+      </button>
+      <button type="submit" class="pp-btn primary" [disabled]="saving()">
+        {{ (saving() ? 'dashboard.petForm.saving' : editing() ? 'dashboard.petPage.saveChanges' : 'dashboard.petPage.save') | translate }}
+      </button>
+    </div>
+  </form>
+</ng-template>

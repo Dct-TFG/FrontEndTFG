@@ -41,6 +41,10 @@ export function localIsoDate(date: Date): string {
   return `${y}-${m}-${d}`;
 }
 
+export function formatDateTime(iso: string, lang: string): string {
+  return new Intl.DateTimeFormat(localeFor(lang), { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso));
+}
+
 export function formatLongDate(iso: string, lang: string): string {
   return new Intl.DateTimeFormat(localeFor(lang), {
     day: 'numeric',

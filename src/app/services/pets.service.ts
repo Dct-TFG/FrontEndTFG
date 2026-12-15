@@ -63,6 +63,7 @@ export interface EntryAttachment {
   fileName: string;
   mimeType: string;
   size: number;
+  addedByName?: string | null;
 }
 
 export interface ClinicalEntry {
@@ -72,9 +73,24 @@ export interface ClinicalEntry {
   title: string;
   description: string;
   createdAt: string;
+  updatedAt: string;
   veterinarianName: string;
   centerName: string | null;
+  modifiedByName: string | null;
+  modifiedAt: string | null;
+  revisionCount: number;
+  canEdit: boolean;
   attachments: EntryAttachment[];
+}
+
+export interface EntryVersion {
+  id: string;
+  type: EntryType;
+  date: string;
+  title: string;
+  description: string;
+  writtenByName: string;
+  writtenAt: string;
 }
 
 export interface CreateEntryPayload {
@@ -82,6 +98,10 @@ export interface CreateEntryPayload {
   date: string;
   title: string;
   description: string;
+}
+
+export interface UpdateEntryPayload extends CreateEntryPayload {
+  updatedAt: string;
 }
 
 export interface CreatePetPayload {
@@ -133,6 +153,14 @@ export class PetsService {
 
   createEntry(petId: string, payload: CreateEntryPayload): Promise<ClinicalEntry> {
     return firstValueFrom(this.http.post<ClinicalEntry>(`${API_URL}/pets/${petId}/entries`, payload));
+  }
+
+  updateEntry(entryId: string, payload: UpdateEntryPayload): Promise<ClinicalEntry> {
+    return firstValueFrom(this.http.patch<ClinicalEntry>(`${API_URL}/entries/${entryId}`, payload));
+  }
+
+  entryVersions(entryId: string): Promise<EntryVersion[]> {
+    return firstValueFrom(this.http.get<EntryVersion[]>(`${API_URL}/entries/${entryId}/revisions`));
   }
 
   uploadAttachment(entryId: string, file: File): Promise<EntryAttachment> {
