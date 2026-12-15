@@ -1,7 +1,10 @@
 import { ChangeDetectorRef, Component, HostListener, effect, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
+import { NavigationEnd, Router } from '@angular/router';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { filter } from 'rxjs';
 import { AuthService, UserRole } from './services/auth.service';
 import { MainPage } from './mainPage/mainPage';
 import { PENDING_INVITE_KEY } from './services/clinics.service';
@@ -19,6 +22,7 @@ export class App {
   readonly authService = inject(AuthService);
   readonly translate = inject(TranslateService);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly router = inject(Router);
 
   currentLang = 'es';
   currentView: 'landing' | 'main' = 'landing';
@@ -53,10 +57,24 @@ export class App {
       } else if (!this.enteredDashboard) {
         this.enteredDashboard = true;
         this.statusMessage = null;
-        this.currentView = 'main';
+        this.currentView = this.isWelcomeUrl() ? 'landing' : 'main';
         this.cdr.markForCheck();
       }
     });
+
+    this.router.events
+      .pipe(
+        filter((event) => event instanceof NavigationEnd),
+        takeUntilDestroyed()
+      )
+      .subscribe(() => {
+        if (this.isWelcomeUrl()) {
+          this.currentView = 'landing';
+        } else if (this.authService.profile()) {
+          this.currentView = 'main';
+        }
+        this.cdr.markForCheck();
+      });
 
     this.translate.addLangs(['es', 'ca', 'en']);
 
@@ -191,6 +209,7 @@ export class App {
         type: 'success',
         text: this.translate.instant('auth.loginSuccess')
       };
+      this.showMainPage();
       this.passwordInput = '';
     } catch (error: any) {
       this.statusMessage = {
@@ -256,6 +275,7 @@ export class App {
         type: 'success',
         text: this.translate.instant('auth.registerSuccess')
       };
+      this.showMainPage();
       this.passwordInput = '';
       this.confirmPasswordInput = '';
     } catch (error: any) {
@@ -304,11 +324,14 @@ export class App {
   }
 
   showMainPage(): void {
+    if (this.isWelcomeUrl()) {
+      void this.router.navigateByUrl('/home');
+    }
     this.currentView = 'main';
   }
 
-  showLandingPage(): void {
-    this.currentView = 'landing';
+  private isWelcomeUrl(): boolean {
+    return this.router.url.split('?')[0] === '/welcome';
   }
 
   async onLogout(): Promise<void> {

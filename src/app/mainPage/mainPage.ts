@@ -29,7 +29,6 @@ export class MainPage implements OnInit, OnDestroy {
   private readonly chatService = inject(ChatService);
 
   @Output() logout = new EventEmitter<void>();
-  @Output() backToLanding = new EventEmitter<void>();
 
   currentLang = 'es';
   isLangPopupOpen = false;
@@ -142,22 +141,13 @@ export class MainPage implements OnInit, OnDestroy {
     this.isUserMenuOpen = false;
   }
 
-  navigate(section: string): void {
-    if (section === 'landing') {
-      this.backToLanding.emit();
-    } else {
-      void this.router.navigateByUrl('/home');
-    }
-  }
-
   async onLogout(): Promise<void> {
     this.isUserMenuOpen = false;
     try {
       await this.authService.logout();
     } finally {
-      void this.router.navigateByUrl('/home');
+      void this.router.navigateByUrl('/welcome');
       this.logout.emit();
-      this.backToLanding.emit();
     }
   }
 }

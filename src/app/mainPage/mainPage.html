@@ -1,12 +1,9 @@
 <div class="dashboard-page">
   <header class="top-nav">
     <div class="nav-container">
-      <div
+      <a
         class="brand-group"
-        (click)="navigate('landing')"
-        (keydown.enter)="navigate('landing')"
-        role="button"
-        tabindex="0"
+        routerLink="/welcome"
         [title]="'dashboard.topbar.backHome' | translate"
       >
         <div class="brand-icon">
@@ -16,7 +13,7 @@
           <span class="brand-name">PetKeepers</span>
           <span class="brand-badge">{{ selectedRole === 'professional' ? ('dashboard.topbar.proSpace' | translate) : ('dashboard.topbar.ownerSpace' | translate) }}</span>
         </div>
-      </div>
+      </a>
 
       <div class="nav-actions">
         <div class="lang-switcher-wrapper">
@@ -98,10 +95,10 @@
                 }
               </div>
               <div class="dropdown-divider"></div>
-              <button type="button" class="user-dropdown-action" (click)="navigate('landing'); isUserMenuOpen = false">
+              <a class="user-dropdown-action" routerLink="/welcome" (click)="isUserMenuOpen = false">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
                 <span>{{ 'dashboard.sidebar.home' | translate }}</span>
-              </button>
+              </a>
               <div class="dropdown-divider"></div>
               <button type="button" class="user-dropdown-action logout-action" (click)="onLogout()">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>

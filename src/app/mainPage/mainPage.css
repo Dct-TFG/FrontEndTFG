@@ -58,6 +58,7 @@
   gap: 12px;
   cursor: pointer;
   user-select: none;
+  text-decoration: none;
 }
 
 .brand-icon {
@@ -328,7 +329,9 @@
   align-items: center;
   gap: 10px;
   width: 100%;
+  box-sizing: border-box;
   padding: 8px 10px;
+  text-decoration: none;
   background: transparent;
   border: 0;
   border-radius: var(--radius-sm);

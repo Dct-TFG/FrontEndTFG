@@ -20,6 +20,7 @@ const platformAdminOnly = profileGuard((profile) => profile.isPlatformAdmin);
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'home' },
+  { path: 'welcome', children: [] },
   {
     path: 'home',
     loadComponent: () => import('./mainPage/sections/home').then((m) => m.HomeSection)
