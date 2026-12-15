@@ -15,6 +15,8 @@
           <strong>{{ 'dashboard.access.levelView' | translate }}:</strong> {{ 'dashboard.access.levelViewHelp' | translate }}
           <br />
           <strong>{{ 'dashboard.access.levelEdit' | translate }}:</strong> {{ 'dashboard.access.levelEditHelp' | translate }}
+          <br />
+          {{ 'dashboard.access.clinicHelp' | translate }}
         </p>
       </div>
       <button type="button" class="access-close" (click)="close()" [attr.aria-label]="'dashboard.access.close' | translate">×</button>
@@ -47,6 +49,9 @@
                 <span class="access-name">{{ p.name }}</span>
                 @if (p.detail) {
                   <span class="access-detail">{{ p.detail }}</span>
+                }
+                @if (p.type === 'CENTER' && p.assignedVets?.length) {
+                  <span class="access-detail is-wrapping">{{ 'dashboard.assign.inCharge' | translate }} {{ p.assignedVets?.join(', ') }}</span>
                 }
               </div>
 

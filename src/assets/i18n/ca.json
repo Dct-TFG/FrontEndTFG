@@ -285,7 +285,7 @@
       "title": "Lloc de treball",
       "atCenter": "Treballes a",
       "independent": "Treballes pel teu compte (independent).",
-      "hint": "Si un propietari comparteix una mascota amb el teu centre, hi podràs accedir.",
+      "hint": "Si un propietari comparteix una mascota amb el teu centre, l'administrador decideix qui l'atén.",
       "change": "Canviar",
       "save": "Desar",
       "selectLabel": "On treballes?",
@@ -324,7 +324,8 @@
       "grantedEdit": "{{name}} ja pot consultar i editar l'historial de {{pet}}.",
       "changedView": "{{name}} ara només pot consultar la informació de {{pet}}.",
       "changedEdit": "{{name}} ara també pot editar l'historial de {{pet}}.",
-      "revoked": "{{name}} ja no té accés a {{pet}}."
+      "revoked": "{{name}} ja no té accés a {{pet}}.",
+      "clinicHelp": "Si dones accés a un centre, el tindran els seus administradors i els veterinaris que assignin."
     },
     "petPage": {
       "back": "Tornar",
@@ -372,9 +373,10 @@
     "shared": {
       "title": "Mascotes al teu càrrec",
       "emptyTitle": "Encara no tens mascotes al teu càrrec",
-      "emptyText": "Quan un propietari comparteixi una mascota amb tu o amb el teu centre, apareixerà aquí.",
+      "emptyText": "Aquí apareixeran les mascotes que un propietari comparteixi amb tu i les que t'assigni la teva clínica. Si l'administres, veuràs totes les que hi comparteixin.",
       "owner": "Propietari/ària:",
-      "open": "Veure fitxa"
+      "open": "Veure fitxa",
+      "clinicTitle": "Pacients de la clínica"
     },
     "clinics": {
       "title": "Les meves clíniques",
@@ -610,6 +612,24 @@
       "reviewError": "No s’ha pogut desar la valoració.",
       "noReviews": "Encara no hi ha valoracions.",
       "forbidden": "No tens permís per fer això."
+    },
+    "assign": {
+      "open": "Assignar",
+      "title": "Qui atén {{pet}}",
+      "help": "Els veterinaris assignats la veuran als seus pacients, amb el nivell d'accés que hagi donat el propietari. Els administradors la veuen sempre.",
+      "loadError": "No s'ha pogut carregar l'equip.",
+      "add": "Assignar",
+      "remove": "Treure",
+      "elsewhere": "No té aquesta clínica com a lloc de treball actual. No veurà la mascota fins que la triï a «La meva clínica».",
+      "inCharge": "L'atén:",
+      "unassigned": "Sense assignar",
+      "filterLabel": "Filtrar pacients",
+      "filter": {
+        "all": "Tots",
+        "unassigned": "Sense assignar",
+        "mine": "Al teu càrrec"
+      },
+      "filterEmpty": "No hi ha mascotes en aquest filtre."
     }
   }
 }

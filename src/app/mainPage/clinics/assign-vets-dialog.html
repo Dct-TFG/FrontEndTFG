@@ -1,0 +1,59 @@
+<div class="cl-backdrop" (click)="close()">
+  <div
+    class="cl-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="assign-title"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="cl-dialog-header">
+      <div>
+        <h2 id="assign-title" class="cl-title">{{ 'dashboard.assign.title' | translate: { pet: petName() } }}</h2>
+        <p class="cl-subtitle">{{ 'dashboard.assign.help' | translate }}</p>
+      </div>
+      <button type="button" class="cl-close" (click)="close()" [attr.aria-label]="'dashboard.access.close' | translate">×</button>
+    </header>
+
+    @if (errorKey(); as key) {
+      <p class="cl-feedback is-error" role="alert">{{ key | translate }}</p>
+    }
+
+    @if (loading()) {
+      <p class="cl-muted">{{ 'dashboard.state.loading' | translate }}</p>
+    } @else if (loadError()) {
+      <p class="cl-error" role="alert">
+        {{ 'dashboard.assign.loadError' | translate }}
+        <button type="button" class="cl-link" (click)="load()">{{ 'dashboard.state.retry' | translate }}</button>
+      </p>
+    } @else {
+      <ul class="cl-list">
+        @for (vet of team(); track vet.id) {
+          <li class="cl-row" [class.is-highlight]="vet.assigned">
+            <div class="cl-who">
+              <span class="cl-name">{{ vet.fullName }}</span>
+              <span class="cl-detail">{{ vet.specialty }}</span>
+              @if (!vet.worksHere) {
+                <span class="cl-help">{{ 'dashboard.assign.elsewhere' | translate }}</span>
+              }
+            </div>
+            @if (vet.role === 'ADMIN') {
+              <span class="cl-badge is-admin">{{ 'dashboard.clinics.roleAdmin' | translate }}</span>
+            }
+            <div class="cl-actions">
+              <button
+                type="button"
+                class="cl-btn"
+                [class.primary]="!vet.assigned"
+                (click)="toggle(vet)"
+                [disabled]="busyId() !== null"
+                [attr.aria-label]="((vet.assigned ? 'dashboard.assign.remove' : 'dashboard.assign.add') | translate) + ': ' + vet.fullName"
+              >
+                {{ (vet.assigned ? 'dashboard.assign.remove' : 'dashboard.assign.add') | translate }}
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</div>

@@ -112,7 +112,7 @@ export class PetAccessDialog implements OnInit, OnDestroy {
     await this.save(permission.entityId, async () => {
       const saved = await this.permissionsService.grant(this.petId(), permission.entityId, level);
       this.permissions.update((list) =>
-        list.map((p) => (p.entityId === saved.entityId ? saved : p))
+        list.map((p) => (p.entityId === saved.entityId ? { ...p, ...saved } : p))
       );
       return this.message(level === 'EDIT' ? 'changedEdit' : 'changedView', permission.name);
     });

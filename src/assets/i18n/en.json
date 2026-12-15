@@ -285,7 +285,7 @@
       "title": "Workplace",
       "atCenter": "You work at",
       "independent": "You work on your own (independent).",
-      "hint": "If an owner shares a pet with your clinic, you will be able to access it.",
+      "hint": "If an owner shares a pet with your clinic, the admin decides who looks after it.",
       "change": "Change",
       "save": "Save",
       "selectLabel": "Where do you work?",
@@ -324,7 +324,8 @@
       "grantedEdit": "{{name}} can now view and edit {{pet}}’s record.",
       "changedView": "{{name}} can now only view {{pet}}’s information.",
       "changedEdit": "{{name}} can now also edit {{pet}}’s record.",
-      "revoked": "{{name}} no longer has access to {{pet}}."
+      "revoked": "{{name}} no longer has access to {{pet}}.",
+      "clinicHelp": "If you give access to a clinic, its admins and the vets they assign will have it."
     },
     "petPage": {
       "back": "Back",
@@ -372,9 +373,10 @@
     "shared": {
       "title": "Pets in your care",
       "emptyTitle": "No pets in your care yet",
-      "emptyText": "When an owner shares a pet with you or your clinic, it will appear here.",
+      "emptyText": "Pets that an owner shares with you, and those your clinic assigns to you, will appear here. If you manage the clinic, you will see every pet shared with it.",
       "owner": "Owner:",
-      "open": "View profile"
+      "open": "View profile",
+      "clinicTitle": "Clinic patients"
     },
     "clinics": {
       "title": "My clinics",
@@ -610,6 +612,24 @@
       "reviewError": "The review could not be saved.",
       "noReviews": "No reviews yet.",
       "forbidden": "You are not allowed to do this."
+    },
+    "assign": {
+      "open": "Assign",
+      "title": "Who looks after {{pet}}",
+      "help": "Assigned vets will see this pet among their patients, with the access level the owner has given. Admins always see it.",
+      "loadError": "The team could not be loaded.",
+      "add": "Assign",
+      "remove": "Remove",
+      "elsewhere": "This clinic isn't their current workplace. They won't see the pet until they choose it under \"My clinic\".",
+      "inCharge": "In charge:",
+      "unassigned": "Unassigned",
+      "filterLabel": "Filter patients",
+      "filter": {
+        "all": "All",
+        "unassigned": "Unassigned",
+        "mine": "In your care"
+      },
+      "filterEmpty": "No pets match this filter."
     }
   }
 }

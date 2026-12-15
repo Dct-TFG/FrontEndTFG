@@ -12,6 +12,8 @@ import { routes } from './app.routes';
 import { authInterceptor } from './services/auth.interceptor';
 import { reloadOnStaleBuild } from './shared/stale-build';
 
+declare const BUILD_ID: string;
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
@@ -26,7 +28,7 @@ export const appConfig: ApplicationConfig = {
       lang: 'es',
       loader: provideTranslateHttpLoader({
         prefix: './i18n/',
-        suffix: '.json'
+        suffix: `.json?v=${BUILD_ID}`
       })
     })
   ]

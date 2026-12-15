@@ -35,7 +35,7 @@ jobs:
           sed -i "s#apiUrl: '.*'#apiUrl: '${API_URL%/}'#" src/environments/environment.prod.ts
           grep apiUrl src/environments/environment.prod.ts
 
-      - run: npm run build:pages
+      - run: npm run build:pages -- --define "BUILD_ID='${GITHUB_SHA::8}'"
 
       - run: cp dist/FrontEndTFG/browser/index.html dist/FrontEndTFG/browser/404.html
 

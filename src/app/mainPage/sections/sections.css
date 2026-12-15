@@ -1006,3 +1006,48 @@
   flex-wrap: wrap;
   justify-content: flex-end;
 }
+
+.patient-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.patient-filter {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.patient-filter:hover {
+  background: var(--green-soft);
+}
+
+.patient-filter.is-active {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+.patient-empty {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.patient-unassigned {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 100px;
+  background: #fef6e4;
+  color: #8a5a00;
+  font-size: 12px;
+  font-weight: 700;
+}

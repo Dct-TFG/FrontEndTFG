@@ -220,7 +220,7 @@
   <section class="pets-section" aria-labelledby="shared-section-title">
     <div class="section-header">
       <div class="header-title-wrap">
-        <h2 id="shared-section-title" class="section-title">{{ 'dashboard.shared.title' | translate }}</h2>
+        <h2 id="shared-section-title" class="section-title">{{ (managesClinic() ? 'dashboard.shared.clinicTitle' : 'dashboard.shared.title') | translate }}</h2>
         @if (sharedPets().length > 0) {
           <span class="count-badge">{{ sharedPets().length }}</span>
         }
@@ -248,8 +248,26 @@
         <p class="empty-pets-desc">{{ 'dashboard.shared.emptyText' | translate }}</p>
       </div>
     } @else {
+      @if (managesClinic()) {
+        <div class="patient-filters" role="group" [attr.aria-label]="'dashboard.assign.filterLabel' | translate">
+          @for (filter of patientFilters; track filter) {
+            <button
+              type="button"
+              class="patient-filter"
+              [class.is-active]="patientFilter() === filter"
+              [attr.aria-pressed]="patientFilter() === filter"
+              (click)="patientFilter.set(filter)"
+            >
+              {{ 'dashboard.assign.filter.' + filter | translate }} ({{ patientGroups()[filter].length }})
+            </button>
+          }
+        </div>
+        @if (visiblePatients().length === 0) {
+          <p class="patient-empty">{{ 'dashboard.assign.filterEmpty' | translate }}</p>
+        }
+      }
       <div class="pets-grid">
-        @for (pet of sharedPets(); track pet.id) {
+        @for (pet of visiblePatients(); track pet.id) {
           @let age = ageOf(pet);
           <article class="pet-card">
             <div class="pet-card-top">
@@ -274,6 +292,15 @@
                   {{ 'dashboard.shared.owner' | translate }} {{ pet.ownerName }} ·
                   <strong>{{ (pet.accessLevel === 'EDIT' ? 'dashboard.access.levelEdit' : 'dashboard.access.levelView') | translate }}</strong>
                 </p>
+                @if (pet.assignedVets; as vets) {
+                  <p class="pet-species-age">
+                    @if (vets.length > 0) {
+                      {{ 'dashboard.assign.inCharge' | translate }} {{ vets.join(', ') }}
+                    } @else {
+                      <span class="patient-unassigned">{{ 'dashboard.assign.unassigned' | translate }}</span>
+                    }
+                  </p>
+                }
               </div>
             </div>
 
@@ -291,12 +318,19 @@
                   <span class="text-muted">{{ 'dashboard.pets.noEntries' | translate }}</span>
                 }
               </div>
-              <button class="pet-action-btn" type="button" (click)="viewHistory(pet)">
-                <span>{{ 'dashboard.shared.open' | translate }}</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </button>
+              <div class="pet-card-actions">
+                @if (pet.assignedVets) {
+                  <button class="pet-action-btn" type="button" (click)="assigningPet.set(pet)">
+                    <span>{{ 'dashboard.assign.open' | translate }}</span>
+                  </button>
+                }
+                <button class="pet-action-btn" type="button" (click)="viewHistory(pet)">
+                  <span>{{ 'dashboard.shared.open' | translate }}</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
             </div>
           </article>
         }
@@ -441,6 +475,15 @@
       </form>
     </div>
   </div>
+}
+
+@if (assigningPet(); as pet) {
+  <app-assign-vets-dialog
+    [petId]="pet.id"
+    [petName]="pet.name"
+    (closed)="assigningPet.set(null)"
+    (changed)="refreshAssignments()"
+  ></app-assign-vets-dialog>
 }
 
 @if (accessPet(); as pet) {

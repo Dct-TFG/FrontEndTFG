@@ -285,7 +285,7 @@
       "title": "Lugar de trabajo",
       "atCenter": "Trabajas en",
       "independent": "Trabajas por tu cuenta (independiente).",
-      "hint": "Si un propietario comparte una mascota con tu centro, podrás acceder a ella.",
+      "hint": "Si un propietario comparte una mascota con tu centro, el administrador decide quién la atiende.",
       "change": "Cambiar",
       "save": "Guardar",
       "selectLabel": "¿Dónde trabajas?",
@@ -324,7 +324,8 @@
       "grantedEdit": "{{name}} ya puede consultar y editar el historial de {{pet}}.",
       "changedView": "{{name}} ahora solo puede consultar la información de {{pet}}.",
       "changedEdit": "{{name}} ahora también puede editar el historial de {{pet}}.",
-      "revoked": "{{name}} ya no tiene acceso a {{pet}}."
+      "revoked": "{{name}} ya no tiene acceso a {{pet}}.",
+      "clinicHelp": "Si das acceso a un centro, lo tendrán sus administradores y los veterinarios que asignen."
     },
     "petPage": {
       "back": "Volver",
@@ -372,9 +373,10 @@
     "shared": {
       "title": "Mascotas a tu cargo",
       "emptyTitle": "Todavía no tienes mascotas a tu cargo",
-      "emptyText": "Cuando un propietario comparta una mascota contigo o con tu centro, aparecerá aquí.",
+      "emptyText": "Aquí aparecerán las mascotas que un propietario comparta contigo y las que te asigne tu clínica. Si la administras, verás todas las que compartan con ella.",
       "owner": "Propietario/a:",
-      "open": "Ver ficha"
+      "open": "Ver ficha",
+      "clinicTitle": "Pacientes de la clínica"
     },
     "clinics": {
       "title": "Mis clínicas",
@@ -610,6 +612,24 @@
       "reviewError": "No se ha podido guardar la valoración.",
       "noReviews": "Todavía no hay valoraciones.",
       "forbidden": "No tienes permiso para hacer esto."
+    },
+    "assign": {
+      "open": "Asignar",
+      "title": "Quién atiende a {{pet}}",
+      "help": "Los veterinarios asignados la verán en sus pacientes, con el nivel de acceso que haya dado el propietario. Los administradores la ven siempre.",
+      "loadError": "No se ha podido cargar el equipo.",
+      "add": "Asignar",
+      "remove": "Quitar",
+      "elsewhere": "No tiene esta clínica como lugar de trabajo actual. No verá la mascota hasta que la elija en «Mi clínica».",
+      "inCharge": "Atiende:",
+      "unassigned": "Sin asignar",
+      "filterLabel": "Filtrar pacientes",
+      "filter": {
+        "all": "Todos",
+        "unassigned": "Sin asignar",
+        "mine": "A tu cargo"
+      },
+      "filterEmpty": "No hay mascotas en este filtro."
     }
   }
 }

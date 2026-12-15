@@ -15,6 +15,16 @@ export interface VeterinaryService {
 export interface PetPermission extends VeterinaryService {
   level: PermissionLevel;
   grantedAt: string;
+  assignedVets?: string[];
+}
+
+export interface TeamVet {
+  id: string;
+  fullName: string;
+  specialty: string;
+  role: 'ADMIN' | 'MEMBER';
+  worksHere: boolean;
+  assigned: boolean;
 }
 
 @Injectable({
@@ -38,6 +48,18 @@ export class PermissionsService {
     return firstValueFrom(
       this.http.put<PetPermission>(`${API_URL}/pets/${petId}/permissions/${entityId}`, { level })
     );
+  }
+
+  team(petId: string): Promise<TeamVet[]> {
+    return firstValueFrom(this.http.get<TeamVet[]>(`${API_URL}/pets/${petId}/assignments`));
+  }
+
+  assign(petId: string, veterinarianId: string): Promise<unknown> {
+    return firstValueFrom(this.http.put(`${API_URL}/pets/${petId}/assignments/${veterinarianId}`, {}));
+  }
+
+  unassign(petId: string, veterinarianId: string): Promise<unknown> {
+    return firstValueFrom(this.http.delete(`${API_URL}/pets/${petId}/assignments/${veterinarianId}`));
   }
 
   revoke(petId: string, entityId: string): Promise<{ revoked: boolean }> {

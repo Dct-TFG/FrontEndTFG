@@ -32,6 +32,8 @@ export interface Pet {
 export interface SharedPet extends Pet {
   accessLevel: 'EDIT' | 'VIEW';
   ownerName: string;
+  mine: boolean;
+  assignedVets: string[] | null;
 }
 
 export interface PetDetail extends Omit<Pet, 'lastEntryDate'> {

@@ -140,6 +140,10 @@
   white-space: nowrap;
 }
 
+.access-detail.is-wrapping {
+  white-space: normal;
+}
+
 .access-actions,
 .access-confirm {
   display: flex;

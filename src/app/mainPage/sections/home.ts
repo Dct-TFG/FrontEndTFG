@@ -15,12 +15,15 @@ import {
   Species
 } from '../../services/pets.service';
 import { formatLongDate, localIsoDate, localeFor, petAge, speciesIcon } from '../../shared/pet-utils';
+import { AssignVetsDialog } from '../clinics/assign-vets-dialog';
 import { PetAccessDialog } from '../pet-access/pet-access-dialog';
+
+type PatientFilter = 'all' | 'unassigned' | 'mine';
 
 @Component({
   selector: 'app-home-section',
   standalone: true,
-  imports: [FormsModule, TranslatePipe, PetAccessDialog],
+  imports: [FormsModule, TranslatePipe, PetAccessDialog, AssignVetsDialog],
   templateUrl: './home.html',
   styleUrl: './sections.css'
 })
@@ -57,6 +60,18 @@ export class HomeSection implements OnInit, OnDestroy {
 
   readonly accessPet = signal<Pet | null>(null);
   readonly sharedPets = signal<SharedPet[]>([]);
+  readonly assigningPet = signal<SharedPet | null>(null);
+  readonly patientFilter = signal<PatientFilter>('all');
+  readonly managesClinic = computed(() => this.sharedPets().some((p) => p.assignedVets !== null));
+  readonly patientGroups = computed<Record<PatientFilter, SharedPet[]>>(() => ({
+    all: this.sharedPets(),
+    unassigned: this.sharedPets().filter((p) => p.assignedVets?.length === 0),
+    mine: this.sharedPets().filter((p) => p.mine)
+  }));
+  readonly patientFilters: PatientFilter[] = ['all', 'unassigned', 'mine'];
+  readonly visiblePatients = computed(() =>
+    this.managesClinic() ? this.patientGroups()[this.patientFilter()] : this.sharedPets()
+  );
 
   private readonly langSub = this.translate.onLangChange.subscribe((event) => {
     this.currentLang = event.lang;
@@ -126,6 +141,14 @@ export class HomeSection implements OnInit, OnDestroy {
       this.loadError.set(true);
     } finally {
       this.loading.set(false);
+    }
+  }
+
+  async refreshAssignments(): Promise<void> {
+    try {
+      this.sharedPets.set(await this.petsService.sharedWithMe());
+    } catch {
+      this.loadError.set(true);
     }
   }
 
