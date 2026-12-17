@@ -1,0 +1,36 @@
+<div class="cm">
+  <div
+    #canvas
+    class="cm-canvas"
+    role="region"
+    [attr.aria-label]="'dashboard.directory.map.label' | translate"
+    (keydown.escape)="closePopup()"
+  ></div>
+
+  <ul class="cm-legend">
+    <li><span class="cm-dot cm-dot-member"></span>{{ 'dashboard.directory.onPetKeepers' | translate }}</li>
+    <li><span class="cm-dot"></span>{{ 'dashboard.directory.map.notOnPetKeepers' | translate }}</li>
+    @if (origin()) {
+      <li><span class="cm-dot cm-dot-here"></span>{{ 'dashboard.directory.map.you' | translate }}</li>
+    }
+  </ul>
+
+  <div hidden>
+    <div #popupContent class="cm-card">
+      @if (selected(); as c) {
+        <h2 class="cm-card-name">{{ c.name }}</h2>
+        <p class="cm-card-address">{{ c.address }}</p>
+        <div class="cm-card-meta">
+          <app-rating-stars [average]="c.rating.average" [count]="c.rating.count" [compact]="true"></app-rating-stars>
+          @if (c.distanceKm !== null) {
+            <span class="cm-card-distance">{{ distance(c.distanceKm) }}</span>
+          }
+        </div>
+        @if (c.claimed) {
+          <span class="cm-card-badge">{{ 'dashboard.directory.onPetKeepers' | translate }}</span>
+        }
+        <a class="cm-card-link" [routerLink]="['/directory', c.id]">{{ 'dashboard.directory.map.viewClinic' | translate }}</a>
+      }
+    </div>
+  </div>
+</div>

@@ -561,7 +561,20 @@
       "reviewsCount": "{{count}} valoraciones",
       "reviewsCountOne": "1 valoración",
       "noReviews": "Sin valoraciones",
-      "dataSource": "Datos de clínicas:"
+      "dataSource": "Datos de clínicas:",
+      "view": "Vista",
+      "viewList": "Lista",
+      "viewMap": "Mapa",
+      "map": {
+        "label": "Mapa de clínicas",
+        "notOnPetKeepers": "Otras clínicas",
+        "you": "Tú",
+        "viewClinic": "Ver clínica",
+        "zoomIn": "Acercar",
+        "zoomOut": "Alejar",
+        "close": "Cerrar",
+        "loadError": "No se ha podido cargar el mapa."
+      }
     },
     "clinicDetail": {
       "back": "Volver al directorio",

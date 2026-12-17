@@ -1,0 +1,192 @@
+@import "leaflet/dist/leaflet.css";
+
+.cm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cm-canvas {
+  height: clamp(360px, 62vh, 620px);
+  isolation: isolate;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  background: var(--surface-soft);
+}
+
+.cm-canvas.leaflet-container {
+  font: inherit;
+}
+
+.cm-canvas .leaflet-control-attribution {
+  font-size: 11px;
+}
+
+.cm-canvas .leaflet-control-attribution a {
+  color: var(--green);
+}
+
+.cm-canvas .leaflet-bar a {
+  color: var(--green-dark);
+}
+
+.cm-canvas:focus-visible,
+.cm-canvas .leaflet-bar a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.cm-pin {
+  filter: drop-shadow(0 2px 2px rgba(32, 62, 52, 0.3));
+}
+
+.cm-pin svg {
+  display: block;
+  transform-origin: 50% 100%;
+  transition: transform 0.15s ease;
+}
+
+.cm-pin:hover svg,
+.cm-pin:focus-visible svg {
+  transform: scale(1.15);
+}
+
+.cm-pin:focus-visible {
+  outline: 2px solid var(--green-dark);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.cm-pin-shape {
+  fill: #fff;
+  stroke: var(--green);
+  stroke-width: 2;
+}
+
+.cm-pin-cross {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.cm-pin-member .cm-pin-shape {
+  fill: var(--green);
+  stroke: #fff;
+}
+
+.cm-pin-member .cm-pin-cross {
+  stroke: #fff;
+}
+
+.cm-radius {
+  fill: var(--green);
+  fill-opacity: 0.07;
+  stroke: var(--green);
+  stroke-opacity: 0.6;
+  stroke-width: 1.5;
+}
+
+.cm-here {
+  fill: #1d6fd8;
+  fill-opacity: 1;
+  stroke: #fff;
+  stroke-opacity: 1;
+  stroke-width: 3;
+}
+
+.cm-popup .leaflet-popup-content-wrapper {
+  border-radius: var(--radius-md);
+}
+
+.cm-popup .leaflet-popup-content {
+  margin: 16px 18px;
+  line-height: 1.4;
+}
+
+.cm-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.cm-card .cm-card-name {
+  margin: 0;
+  padding-right: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--green-dark);
+}
+
+.cm-card .cm-card-address {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.cm-card-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.cm-card-distance {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cm-card-badge {
+  padding: 2px 9px;
+  border-radius: 100px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cm-canvas .cm-card a.cm-card-link {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cm-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.cm-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.cm-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--green);
+  background: #fff;
+}
+
+.cm-dot-member {
+  background: var(--green);
+}
+
+.cm-dot-here {
+  border-color: #1d6fd8;
+  background: #1d6fd8;
+}

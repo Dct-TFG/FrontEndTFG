@@ -11,6 +11,8 @@ import {
   RADIUS_OPTIONS_KM,
   SPECIALTIES
 } from '../../services/centers.service';
+import { ClinicsMap } from './clinics-map';
+import { formatDistance } from './format-distance';
 import { RatingStars } from './rating-stars';
 
 type GeoError = 'denied' | 'unavailable' | 'unsupported';
@@ -20,7 +22,7 @@ const SEARCH_DEBOUNCE_MS = 300;
 @Component({
   selector: 'app-directory-section',
   standalone: true,
-  imports: [RouterLink, TranslatePipe, RatingStars],
+  imports: [RouterLink, TranslatePipe, RatingStars, ClinicsMap],
   templateUrl: './directory.html',
   styleUrls: ['../sections/sections.css', './directory.css']
 })
@@ -33,6 +35,7 @@ export class DirectorySection implements OnInit, OnDestroy {
   readonly ratingOptions = [3, 4] as const;
 
   readonly filters = this.centersService.directoryFilters;
+  readonly view = this.centersService.directoryView;
   readonly results = signal<DirectoryCenter[]>([]);
   readonly loading = signal(true);
   readonly loadError = signal<'offline' | 'generic' | null>(null);
@@ -139,10 +142,6 @@ export class DirectorySection implements OnInit, OnDestroy {
   }
 
   formatDistance(km: number): string {
-    const locale = this.translate.getCurrentLang() || 'es';
-    if (km < 1) {
-      return `${Math.round(km * 1000)} m`;
-    }
-    return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(km)} km`;
+    return formatDistance(km, this.translate.getCurrentLang() || 'es');
   }
 }

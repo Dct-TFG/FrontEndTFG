@@ -561,7 +561,20 @@
       "reviewsCount": "{{count}} valoracions",
       "reviewsCountOne": "1 valoració",
       "noReviews": "Sense valoracions",
-      "dataSource": "Dades de clíniques:"
+      "dataSource": "Dades de clíniques:",
+      "view": "Vista",
+      "viewList": "Llista",
+      "viewMap": "Mapa",
+      "map": {
+        "label": "Mapa de clíniques",
+        "notOnPetKeepers": "Altres clíniques",
+        "you": "Tu",
+        "viewClinic": "Veure clínica",
+        "zoomIn": "Apropar",
+        "zoomOut": "Allunyar",
+        "close": "Tancar",
+        "loadError": "No s’ha pogut carregar el mapa."
+      }
     },
     "clinicDetail": {
       "back": "Tornar al directori",

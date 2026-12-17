@@ -43,16 +43,18 @@
         </select>
       </label>
 
-      <label class="dir-field">
-        <span>{{ 'dashboard.directory.sortBy' | translate }}</span>
-        <select (change)="onSort($event)">
-          <option value="name" [selected]="f.sort === 'name'">{{ 'dashboard.directory.sortName' | translate }}</option>
-          <option value="rating" [selected]="f.sort === 'rating'">{{ 'dashboard.directory.sortRating' | translate }}</option>
-          @if (f.origin) {
-            <option value="distance" [selected]="f.sort === 'distance'">{{ 'dashboard.directory.sortDistance' | translate }}</option>
-          }
-        </select>
-      </label>
+      @if (view() === 'list') {
+        <label class="dir-field">
+          <span>{{ 'dashboard.directory.sortBy' | translate }}</span>
+          <select (change)="onSort($event)">
+            <option value="name" [selected]="f.sort === 'name'">{{ 'dashboard.directory.sortName' | translate }}</option>
+            <option value="rating" [selected]="f.sort === 'rating'">{{ 'dashboard.directory.sortRating' | translate }}</option>
+            @if (f.origin) {
+              <option value="distance" [selected]="f.sort === 'distance'">{{ 'dashboard.directory.sortDistance' | translate }}</option>
+            }
+          </select>
+        </label>
+      }
 
       <label class="dir-check">
         <input type="checkbox" [checked]="f.onlyMembers" (change)="onOnlyMembers($event)" />
@@ -105,13 +107,36 @@
       <button class="btn btn-secondary" type="button" (click)="load()">{{ 'dashboard.state.retry' | translate }}</button>
     </div>
   } @else {
-    <p class="dir-count" aria-live="polite">
-      @if (loading()) {
-        {{ 'dashboard.state.loading' | translate }}
-      } @else {
-        {{ 'dashboard.directory.resultsCount' | translate: { count: results().length } }}
-      }
-    </p>
+    <div class="dir-toolbar">
+      <p class="dir-count" aria-live="polite">
+        @if (loading()) {
+          {{ 'dashboard.state.loading' | translate }}
+        } @else {
+          {{ 'dashboard.directory.resultsCount' | translate: { count: results().length } }}
+        }
+      </p>
+      <div class="dir-view" role="group" [attr.aria-label]="'dashboard.directory.view' | translate">
+        <button type="button" [attr.aria-pressed]="view() === 'list'" (click)="view.set('list')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          {{ 'dashboard.directory.viewList' | translate }}
+        </button>
+        <button type="button" [attr.aria-pressed]="view() === 'map'" (click)="view.set('map')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+            <line x1="8" y1="2" x2="8" y2="18"></line>
+            <line x1="16" y1="6" x2="16" y2="22"></line>
+          </svg>
+          {{ 'dashboard.directory.viewMap' | translate }}
+        </button>
+      </div>
+    </div>
 
     @if (!loading() && results().length === 0) {
       <div class="empty-pets-card">
@@ -121,6 +146,22 @@
           <button class="btn btn-secondary" type="button" (click)="resetFilters()">{{ 'dashboard.directory.resetFilters' | translate }}</button>
         }
       </div>
+    } @else if (view() === 'map') {
+      @defer (on immediate) {
+        <app-clinics-map
+          [class.is-stale]="loading()"
+          [centers]="results()"
+          [origin]="f.origin"
+          [radiusKm]="f.radiusKm"
+        ></app-clinics-map>
+      } @placeholder {
+        <div class="dir-map-placeholder"></div>
+      } @error {
+        <div class="state-card error-state" role="alert">
+          <span>{{ 'dashboard.directory.map.loadError' | translate }}</span>
+          <button class="btn btn-secondary" type="button" (click)="view.set('list')">{{ 'dashboard.directory.viewList' | translate }}</button>
+        </div>
+      }
     } @else {
       <ul class="dir-results" [class.is-stale]="loading()">
         @for (c of results(); track c.id) {

@@ -561,7 +561,20 @@
       "reviewsCount": "{{count}} reviews",
       "reviewsCountOne": "1 review",
       "noReviews": "No reviews yet",
-      "dataSource": "Clinic data:"
+      "dataSource": "Clinic data:",
+      "view": "View",
+      "viewList": "List",
+      "viewMap": "Map",
+      "map": {
+        "label": "Clinic map",
+        "notOnPetKeepers": "Other clinics",
+        "you": "You",
+        "viewClinic": "View clinic",
+        "zoomIn": "Zoom in",
+        "zoomOut": "Zoom out",
+        "close": "Close",
+        "loadError": "The map could not be loaded."
+      }
     },
     "clinicDetail": {
       "back": "Back to directory",

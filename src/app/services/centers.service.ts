@@ -23,6 +23,8 @@ export const RADIUS_OPTIONS_KM = [1, 2, 5, 10, 25] as const;
 
 export type CenterSort = 'name' | 'distance' | 'rating';
 
+export type DirectoryView = 'list' | 'map';
+
 export interface CenterSummary {
   id: string;
   name: string;
@@ -105,6 +107,7 @@ export class CentersService {
   private cache: Promise<CenterSummary[]> | null = null;
 
   readonly directoryFilters = signal<DirectoryFilters>(DEFAULT_FILTERS);
+  readonly directoryView = signal<DirectoryView>('list');
 
   invalidate(): void {
     this.cache = null;
