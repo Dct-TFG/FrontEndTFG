@@ -368,7 +368,9 @@
       "versionBy": "Versió de",
       "versionsError": "No s'han pogut carregar les versions anteriors.",
       "errorForbiddenEdit": "Només poden modificar aquesta entrada el seu autor o un veterinari de la mateixa clínica, amb permís d'edició.",
-      "errorConflict": "Algú ha modificat aquesta entrada mentre l'editaves. A dalt tens la versió actual; revisa els teus canvis i torna a desar."
+      "errorConflict": "Algú ha modificat aquesta entrada mentre l'editaves. A dalt tens la versió actual; revisa els teus canvis i torna a desar.",
+      "filterLabel": "Filtrar l'historial per tipus",
+      "filterAll": "Totes"
     },
     "shared": {
       "title": "Mascotes al teu càrrec",
@@ -643,6 +645,62 @@
         "mine": "Al teu càrrec"
       },
       "filterEmpty": "No hi ha mascotes en aquest filtre."
+    },
+    "profile": {
+      "title": "Dades de la mascota",
+      "edit": "Editar dades",
+      "save": "Desar dades",
+      "saved": "Dades actualitzades.",
+      "sex": "Sexe",
+      "sexes": {
+        "MALE": "Mascle",
+        "FEMALE": "Femella"
+      },
+      "neutered": "Castrat/da",
+      "yes": "Sí",
+      "no": "No",
+      "unknown": "Sense indicar",
+      "microchip": "Microxip",
+      "microchipHint": "Els 15 dígits del microxip, tal com apareixen al passaport o la cartilla.",
+      "speciesTitle": {
+        "DOG": "Dades de gos",
+        "CAT": "Dades de gat"
+      },
+      "size": "Mida",
+      "sizes": {
+        "TOY": "Toy",
+        "SMALL": "Petit",
+        "MEDIUM": "Mitjà",
+        "LARGE": "Gran",
+        "GIANT": "Gegant"
+      },
+      "dangerous": "Gos potencialment perillós (GPP)",
+      "dangerousShort": "GPP",
+      "lifestyle": "Manera de viure",
+      "lifestyles": {
+        "INDOOR": "Interior",
+        "OUTDOOR": "Exterior",
+        "MIXED": "Mixt"
+      },
+      "tests": {
+        "leishmania": "Leishmaniosi",
+        "felv": "Leucèmia felina (FeLV)",
+        "fiv": "Immunodeficiència felina (FIV)"
+      },
+      "result": "Resultat",
+      "results": {
+        "NOT_TESTED": "Sense prova",
+        "NEGATIVE": "Negatiu",
+        "POSITIVE": "Positiu"
+      },
+      "testDate": "Data de la prova",
+      "testedOn": "Prova del {{date}}",
+      "testsVetOnly": "Els resultats de les proves només els pot registrar un veterinari amb permís d'edició.",
+      "errorMicrochip": "El microxip ha de tenir 15 dígits.",
+      "errorMicrochipTaken": "Aquest microxip ja està registrat en una altra mascota.",
+      "errorTestDate": "La data de la prova no pot ser futura ni anterior al naixement.",
+      "errorForbidden": "No tens permís per modificar aquestes dades.",
+      "errorSave": "No s'han pogut desar les dades. Torna-ho a provar."
     }
   }
 }

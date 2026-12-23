@@ -75,6 +75,8 @@
       }
     </header>
 
+    <app-pet-profile [pet]="p" (updated)="pet.set($event)"></app-pet-profile>
+
     <section class="pp-card pp-history" aria-labelledby="history-title">
       <div class="pp-history-header">
         <h2 id="history-title" class="pp-title">{{ 'dashboard.petPage.historyTitle' | translate }}</h2>
@@ -99,6 +101,31 @@
         <ng-container [ngTemplateOutlet]="entryForm"></ng-container>
       }
 
+      @if (typeCounts().length > 1) {
+        <div class="pp-filters" role="group" [attr.aria-label]="'dashboard.petPage.filterLabel' | translate">
+          <button
+            type="button"
+            class="pp-chip"
+            [attr.aria-pressed]="activeFilter() === null"
+            (click)="typeFilter.set(null)"
+          >
+            {{ 'dashboard.petPage.filterAll' | translate }}
+            <span class="pp-chip-count">{{ entries().length }}</span>
+          </button>
+          @for (c of typeCounts(); track c.type) {
+            <button
+              type="button"
+              class="pp-chip"
+              [attr.aria-pressed]="activeFilter() === c.type"
+              (click)="typeFilter.set(c.type)"
+            >
+              {{ 'dashboard.entryTypes.' + c.type | translate }}
+              <span class="pp-chip-count">{{ c.count }}</span>
+            </button>
+          }
+        </div>
+      }
+
       @if (entriesLoading()) {
         <p class="pp-muted">{{ 'dashboard.state.loading' | translate }}</p>
       } @else if (entriesError()) {
@@ -112,7 +139,7 @@
         </p>
       } @else {
         <ol class="pp-timeline">
-          @for (e of entries(); track e.id) {
+          @for (e of visibleEntries(); track e.id) {
             <li class="pp-entry">
               <div class="pp-entry-marker" aria-hidden="true"></div>
               <div class="pp-entry-body">

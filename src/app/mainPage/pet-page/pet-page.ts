@@ -30,13 +30,16 @@ import {
 import { ChatService } from '../../services/chat.service';
 import { formatDateTime, formatLongDate, localIsoDate, petAge, speciesIcon } from '../../shared/pet-utils';
 import { PetAccessDialog } from '../pet-access/pet-access-dialog';
+import { PetProfileCard } from './pet-profile';
 
 type Feedback = { type: 'success' | 'error'; text: string; entryId?: string };
+
+const FILTER_ORDER: EntryType[] = ['VACCINATION', ...ENTRY_TYPES.filter((t) => t !== 'VACCINATION')];
 
 @Component({
   selector: 'app-pet-page',
   standalone: true,
-  imports: [FormsModule, NgTemplateOutlet, RouterLink, TranslatePipe, PetAccessDialog],
+  imports: [FormsModule, NgTemplateOutlet, RouterLink, TranslatePipe, PetAccessDialog, PetProfileCard],
   templateUrl: './pet-page.html',
   styleUrl: './pet-page.css'
 })
@@ -58,6 +61,21 @@ export class PetPage implements OnInit, OnDestroy {
   readonly entries = signal<ClinicalEntry[]>([]);
   readonly entriesLoading = signal(true);
   readonly entriesError = signal(false);
+
+  readonly typeFilter = signal<EntryType | null>(null);
+  readonly typeCounts = computed(() => {
+    const counts = new Map<EntryType, number>();
+    for (const e of this.entries()) counts.set(e.type, (counts.get(e.type) ?? 0) + 1);
+    return FILTER_ORDER.filter((t) => counts.has(t)).map((type) => ({ type, count: counts.get(type)! }));
+  });
+  readonly activeFilter = computed(() => {
+    const type = this.typeFilter();
+    return type && this.typeCounts().some((c) => c.type === type) ? type : null;
+  });
+  readonly visibleEntries = computed(() => {
+    const type = this.activeFilter();
+    return type ? this.entries().filter((e) => e.type === type) : this.entries();
+  });
 
   readonly isOwner = computed(() => this.pet()?.accessLevel === 'OWNER');
   readonly canWrite = computed(() => this.pet()?.accessLevel === 'EDIT');
@@ -289,6 +307,9 @@ export class PetPage implements OnInit, OnDestroy {
       this.formOpen.set(false);
       this.editing.set(null);
       if (untouched) return;
+
+      const filter = this.activeFilter();
+      if (filter && entry.type !== filter) this.typeFilter.set(null);
 
       await this.loadEntries(editing !== null);
       const key = failed > 0 ? 'savedPartially' : editing ? 'updated' : 'saved';

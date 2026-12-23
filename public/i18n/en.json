@@ -368,7 +368,9 @@
       "versionBy": "Version by",
       "versionsError": "The previous versions could not be loaded.",
       "errorForbiddenEdit": "Only its author or a vet from the same clinic, with edit permission, can modify this entry.",
-      "errorConflict": "Someone modified this entry while you were editing it. The current version is shown above; check your changes and save again."
+      "errorConflict": "Someone modified this entry while you were editing it. The current version is shown above; check your changes and save again.",
+      "filterLabel": "Filter the history by type",
+      "filterAll": "All"
     },
     "shared": {
       "title": "Pets in your care",
@@ -643,6 +645,62 @@
         "mine": "In your care"
       },
       "filterEmpty": "No pets match this filter."
+    },
+    "profile": {
+      "title": "Pet details",
+      "edit": "Edit details",
+      "save": "Save details",
+      "saved": "Details updated.",
+      "sex": "Sex",
+      "sexes": {
+        "MALE": "Male",
+        "FEMALE": "Female"
+      },
+      "neutered": "Neutered",
+      "yes": "Yes",
+      "no": "No",
+      "unknown": "Not specified",
+      "microchip": "Microchip",
+      "microchipHint": "The 15 digits of the microchip, as shown on the passport or vaccination card.",
+      "speciesTitle": {
+        "DOG": "Dog details",
+        "CAT": "Cat details"
+      },
+      "size": "Size",
+      "sizes": {
+        "TOY": "Toy",
+        "SMALL": "Small",
+        "MEDIUM": "Medium",
+        "LARGE": "Large",
+        "GIANT": "Giant"
+      },
+      "dangerous": "Potentially dangerous dog (PPP)",
+      "dangerousShort": "PPP",
+      "lifestyle": "Lifestyle",
+      "lifestyles": {
+        "INDOOR": "Indoor",
+        "OUTDOOR": "Outdoor",
+        "MIXED": "Mixed"
+      },
+      "tests": {
+        "leishmania": "Leishmaniosis",
+        "felv": "Feline leukaemia (FeLV)",
+        "fiv": "Feline immunodeficiency (FIV)"
+      },
+      "result": "Result",
+      "results": {
+        "NOT_TESTED": "Not tested",
+        "NEGATIVE": "Negative",
+        "POSITIVE": "Positive"
+      },
+      "testDate": "Test date",
+      "testedOn": "Tested on {{date}}",
+      "testsVetOnly": "Only a veterinarian with edit access can record test results.",
+      "errorMicrochip": "The microchip must have 15 digits.",
+      "errorMicrochipTaken": "This microchip is already registered to another pet.",
+      "errorTestDate": "The test date cannot be in the future or before the birth.",
+      "errorForbidden": "You don't have permission to change these details.",
+      "errorSave": "The details couldn't be saved. Please try again."
     }
   }
 }

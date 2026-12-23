@@ -1,0 +1,231 @@
+<section class="pp-card" aria-labelledby="profile-title">
+  <div class="pp-history-header">
+    <h2 id="profile-title" class="pp-title">{{ 'dashboard.profile.title' | translate }}</h2>
+    @if (canEdit() && !editing()) {
+      <button type="button" class="pp-btn" (click)="open()">
+        {{ 'dashboard.profile.edit' | translate }}
+      </button>
+    }
+  </div>
+
+  @if (saved()) {
+    <p class="pp-feedback" role="status">{{ 'dashboard.profile.saved' | translate }}</p>
+  }
+  @if (error() && !editing()) {
+    <p class="pp-feedback is-error" role="alert">{{ error() }}</p>
+  }
+
+  @if (editing()) {
+    <form class="pp-form pf-form" (ngSubmit)="save($event)">
+      <div class="pp-form-row">
+        <div class="pp-field">
+          <label for="pfSex">{{ 'dashboard.profile.sex' | translate }}</label>
+          <select id="pfSex" name="sex" [(ngModel)]="form.sex">
+            <option value="">{{ 'dashboard.profile.unknown' | translate }}</option>
+            @for (s of sexes; track s) {
+              <option [value]="s">{{ 'dashboard.profile.sexes.' + s | translate }}</option>
+            }
+          </select>
+        </div>
+        <div class="pp-field">
+          <label for="pfNeutered">{{ 'dashboard.profile.neutered' | translate }}</label>
+          <select id="pfNeutered" name="neutered" [(ngModel)]="form.neutered">
+            <option value="">{{ 'dashboard.profile.unknown' | translate }}</option>
+            <option value="yes">{{ 'dashboard.profile.yes' | translate }}</option>
+            <option value="no">{{ 'dashboard.profile.no' | translate }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pp-field">
+        <label for="pfMicrochip">{{ 'dashboard.profile.microchip' | translate }}</label>
+        <input
+          id="pfMicrochip"
+          name="microchip"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          maxlength="19"
+          aria-describedby="pfMicrochipHint"
+          [(ngModel)]="form.microchip"
+        />
+        <span id="pfMicrochipHint" class="pp-hint">{{
+          'dashboard.profile.microchipHint' | translate
+        }}</span>
+      </div>
+
+      @if (pet().speciesProfile; as profile) {
+        <h3 class="pf-subtitle">
+          {{ 'dashboard.profile.speciesTitle.' + profile.species | translate }}
+        </h3>
+
+        @if (profile.species === 'DOG') {
+          <div class="pp-form-row">
+            <div class="pp-field">
+              <label for="pfSize">{{ 'dashboard.profile.size' | translate }}</label>
+              <select id="pfSize" name="size" [(ngModel)]="form.size">
+                <option value="">{{ 'dashboard.profile.unknown' | translate }}</option>
+                @for (s of sizes; track s) {
+                  <option [value]="s">{{ 'dashboard.profile.sizes.' + s | translate }}</option>
+                }
+              </select>
+            </div>
+            <label class="pf-check">
+              <input
+                type="checkbox"
+                name="potentiallyDangerous"
+                [(ngModel)]="form.potentiallyDangerous"
+              />
+              {{ 'dashboard.profile.dangerous' | translate }}
+            </label>
+          </div>
+        } @else {
+          <div class="pp-field">
+            <label for="pfLifestyle">{{ 'dashboard.profile.lifestyle' | translate }}</label>
+            <select id="pfLifestyle" name="lifestyle" [(ngModel)]="form.lifestyle">
+              <option value="">{{ 'dashboard.profile.unknown' | translate }}</option>
+              @for (l of lifestyles; track l) {
+                <option [value]="l">{{ 'dashboard.profile.lifestyles.' + l | translate }}</option>
+              }
+            </select>
+          </div>
+        }
+
+        @if (!canRecordTests()) {
+          <p class="pp-hint">{{ 'dashboard.profile.testsVetOnly' | translate }}</p>
+        }
+        @for (t of form.tests; track t.key) {
+          <fieldset class="pf-test" [disabled]="!canRecordTests()">
+            <legend class="pp-label">{{ 'dashboard.profile.tests.' + t.key | translate }}</legend>
+            <div class="pp-form-row">
+              <div class="pp-field">
+                <label [for]="'pfStatus-' + t.key">{{
+                  'dashboard.profile.result' | translate
+                }}</label>
+                <select
+                  [id]="'pfStatus-' + t.key"
+                  [name]="'status-' + t.key"
+                  [(ngModel)]="t.status"
+                >
+                  @for (r of results; track r) {
+                    <option [value]="r">{{ 'dashboard.profile.results.' + r | translate }}</option>
+                  }
+                </select>
+              </div>
+              <div class="pp-field">
+                <label [for]="'pfDate-' + t.key">{{
+                  'dashboard.profile.testDate' | translate
+                }}</label>
+                <input
+                  [id]="'pfDate-' + t.key"
+                  [name]="'date-' + t.key"
+                  type="date"
+                  [min]="pet().birthDate.slice(0, 10)"
+                  [max]="maxDate"
+                  [disabled]="!canRecordTests() || t.status === 'NOT_TESTED'"
+                  [(ngModel)]="t.date"
+                />
+              </div>
+            </div>
+          </fieldset>
+        }
+      }
+
+      @if (error()) {
+        <p class="pp-feedback is-error" role="alert">{{ error() }}</p>
+      }
+
+      <div class="pp-form-actions">
+        <button type="button" class="pp-btn" (click)="cancel()" [disabled]="saving()">
+          {{ 'dashboard.petForm.cancel' | translate }}
+        </button>
+        <button type="submit" class="pp-btn primary" [disabled]="saving()">
+          {{ (saving() ? 'dashboard.petForm.saving' : 'dashboard.profile.save') | translate }}
+        </button>
+      </div>
+    </form>
+  } @else {
+    @let p = pet();
+    <dl class="pp-facts">
+      <div>
+        <dt>{{ 'dashboard.profile.sex' | translate }}</dt>
+        <dd>
+          {{
+            (p.sex ? 'dashboard.profile.sexes.' + p.sex : 'dashboard.profile.unknown') | translate
+          }}
+        </dd>
+      </div>
+      <div>
+        <dt>{{ 'dashboard.profile.neutered' | translate }}</dt>
+        <dd>{{ neutered(p.neutered) | translate }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'dashboard.profile.microchip' | translate }}</dt>
+        <dd [class.pf-mono]="p.microchip">
+          {{ p.microchip ?? ('dashboard.profile.unknown' | translate) }}
+        </dd>
+      </div>
+    </dl>
+
+    @if (p.speciesProfile; as profile) {
+      <h3 class="pf-subtitle">
+        {{ 'dashboard.profile.speciesTitle.' + profile.species | translate }}
+      </h3>
+      <dl class="pp-facts">
+        @if (profile.species === 'DOG') {
+          <div>
+            <dt>{{ 'dashboard.profile.size' | translate }}</dt>
+            <dd>
+              {{
+                (profile.size
+                  ? 'dashboard.profile.sizes.' + profile.size
+                  : 'dashboard.profile.unknown'
+                ) | translate
+              }}
+            </dd>
+          </div>
+          <div>
+            <dt>{{ 'dashboard.profile.dangerousShort' | translate }}</dt>
+            <dd>
+              {{
+                (profile.potentiallyDangerous ? 'dashboard.profile.yes' : 'dashboard.profile.no')
+                  | translate
+              }}
+            </dd>
+          </div>
+        } @else {
+          <div>
+            <dt>{{ 'dashboard.profile.lifestyle' | translate }}</dt>
+            <dd>
+              {{
+                (profile.lifestyle
+                  ? 'dashboard.profile.lifestyles.' + profile.lifestyle
+                  : 'dashboard.profile.unknown'
+                ) | translate
+              }}
+            </dd>
+          </div>
+        }
+        @for (t of tests(); track t.key) {
+          <div>
+            <dt>{{ 'dashboard.profile.tests.' + t.key | translate }}</dt>
+            <dd>
+              <span
+                class="pf-result"
+                [class.is-negative]="t.status === 'NEGATIVE'"
+                [class.is-positive]="t.status === 'POSITIVE'"
+              >
+                {{ 'dashboard.profile.results.' + t.status | translate }}
+              </span>
+              @if (t.date) {
+                <span class="pf-date">{{
+                  'dashboard.profile.testedOn' | translate: { date: date(t.date) }
+                }}</span>
+              }
+            </dd>
+          </div>
+        }
+      </dl>
+    }
+  }
+</section>

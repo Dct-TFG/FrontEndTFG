@@ -18,6 +18,37 @@ export const ENTRY_TYPES: EntryType[] = [
 
 export type AccessLevel = 'OWNER' | 'EDIT' | 'VIEW';
 
+export type Sex = 'MALE' | 'FEMALE';
+export const SEXES: Sex[] = ['MALE', 'FEMALE'];
+
+export type TestResult = 'NOT_TESTED' | 'NEGATIVE' | 'POSITIVE';
+export const TEST_RESULTS: TestResult[] = ['NOT_TESTED', 'NEGATIVE', 'POSITIVE'];
+
+export type DogSize = 'TOY' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'GIANT';
+export const DOG_SIZES: DogSize[] = ['TOY', 'SMALL', 'MEDIUM', 'LARGE', 'GIANT'];
+
+export type CatLifestyle = 'INDOOR' | 'OUTDOOR' | 'MIXED';
+export const CAT_LIFESTYLES: CatLifestyle[] = ['INDOOR', 'OUTDOOR', 'MIXED'];
+
+export interface DogProfile {
+  species: 'DOG';
+  size: DogSize | null;
+  potentiallyDangerous: boolean;
+  leishmaniaStatus: TestResult;
+  leishmaniaTestDate: string | null;
+}
+
+export interface CatProfile {
+  species: 'CAT';
+  lifestyle: CatLifestyle | null;
+  felvStatus: TestResult;
+  felvTestDate: string | null;
+  fivStatus: TestResult;
+  fivTestDate: string | null;
+}
+
+export type SpeciesProfile = DogProfile | CatProfile;
+
 export interface Pet {
   id: string;
   ownerId: string;
@@ -25,6 +56,9 @@ export interface Pet {
   species: Species;
   breed: string;
   birthDate: string;
+  sex: Sex | null;
+  neutered: boolean | null;
+  microchip: string | null;
   lastEntryDate: string | null;
   hasPhoto: boolean;
 }
@@ -39,7 +73,17 @@ export interface SharedPet extends Pet {
 export interface PetDetail extends Omit<Pet, 'lastEntryDate'> {
   accessLevel: AccessLevel;
   ownerName: string | null;
+  speciesProfile: SpeciesProfile | null;
 }
+
+export interface PetBasicsPayload {
+  sex?: Sex | null;
+  neutered?: boolean | null;
+  microchip?: string | null;
+}
+
+export type DogProfilePayload = Partial<Omit<DogProfile, 'species'>>;
+export type CatProfilePayload = Partial<Omit<CatProfile, 'species'>>;
 
 export const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 export const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
@@ -129,6 +173,18 @@ export class PetsService {
 
   get(petId: string): Promise<PetDetail> {
     return firstValueFrom(this.http.get<PetDetail>(`${API_URL}/pets/${petId}`));
+  }
+
+  updateBasics(petId: string, payload: PetBasicsPayload): Promise<PetDetail> {
+    return firstValueFrom(this.http.patch<PetDetail>(`${API_URL}/pets/${petId}`, payload));
+  }
+
+  updateDogProfile(petId: string, payload: DogProfilePayload): Promise<PetDetail> {
+    return firstValueFrom(this.http.patch<PetDetail>(`${API_URL}/pets/${petId}/dog-profile`, payload));
+  }
+
+  updateCatProfile(petId: string, payload: CatProfilePayload): Promise<PetDetail> {
+    return firstValueFrom(this.http.patch<PetDetail>(`${API_URL}/pets/${petId}/cat-profile`, payload));
   }
 
   recentEntries(): Promise<RecentEntry[]> {

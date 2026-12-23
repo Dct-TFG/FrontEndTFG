@@ -368,7 +368,9 @@
       "versionBy": "Versión de",
       "versionsError": "No se han podido cargar las versiones anteriores.",
       "errorForbiddenEdit": "Solo pueden modificar esta entrada su autor o un veterinario de la misma clínica, con permiso de edición.",
-      "errorConflict": "Alguien ha modificado esta entrada mientras la editabas. Arriba tienes la versión actual; revisa tus cambios y vuelve a guardar."
+      "errorConflict": "Alguien ha modificado esta entrada mientras la editabas. Arriba tienes la versión actual; revisa tus cambios y vuelve a guardar.",
+      "filterLabel": "Filtrar el historial por tipo",
+      "filterAll": "Todas"
     },
     "shared": {
       "title": "Mascotas a tu cargo",
@@ -643,6 +645,62 @@
         "mine": "A tu cargo"
       },
       "filterEmpty": "No hay mascotas en este filtro."
+    },
+    "profile": {
+      "title": "Datos de la mascota",
+      "edit": "Editar datos",
+      "save": "Guardar datos",
+      "saved": "Datos actualizados.",
+      "sex": "Sexo",
+      "sexes": {
+        "MALE": "Macho",
+        "FEMALE": "Hembra"
+      },
+      "neutered": "Castrado/a",
+      "yes": "Sí",
+      "no": "No",
+      "unknown": "Sin indicar",
+      "microchip": "Microchip",
+      "microchipHint": "Los 15 dígitos del microchip, tal como aparecen en el pasaporte o la cartilla.",
+      "speciesTitle": {
+        "DOG": "Datos de perro",
+        "CAT": "Datos de gato"
+      },
+      "size": "Tamaño",
+      "sizes": {
+        "TOY": "Toy",
+        "SMALL": "Pequeño",
+        "MEDIUM": "Mediano",
+        "LARGE": "Grande",
+        "GIANT": "Gigante"
+      },
+      "dangerous": "Perro potencialmente peligroso (PPP)",
+      "dangerousShort": "PPP",
+      "lifestyle": "Modo de vida",
+      "lifestyles": {
+        "INDOOR": "Interior",
+        "OUTDOOR": "Exterior",
+        "MIXED": "Mixto"
+      },
+      "tests": {
+        "leishmania": "Leishmaniosis",
+        "felv": "Leucemia felina (FeLV)",
+        "fiv": "Inmunodeficiencia felina (FIV)"
+      },
+      "result": "Resultado",
+      "results": {
+        "NOT_TESTED": "Sin prueba",
+        "NEGATIVE": "Negativo",
+        "POSITIVE": "Positivo"
+      },
+      "testDate": "Fecha de la prueba",
+      "testedOn": "Prueba del {{date}}",
+      "testsVetOnly": "Los resultados de las pruebas solo los puede registrar un veterinario con permiso de edición.",
+      "errorMicrochip": "El microchip ha de tener 15 dígitos.",
+      "errorMicrochipTaken": "Este microchip ya está registrado en otra mascota.",
+      "errorTestDate": "La fecha de la prueba no puede ser futura ni anterior al nacimiento.",
+      "errorForbidden": "No tienes permiso para modificar estos datos.",
+      "errorSave": "No se han podido guardar los datos. Inténtalo de nuevo."
     }
   }
 }

@@ -349,6 +349,48 @@
   gap: 10px;
 }
 
+.pp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.pp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.pp-chip:hover {
+  background: var(--surface-soft);
+}
+
+.pp-chip[aria-pressed='true'] {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+.pp-chip:focus-visible {
+  outline: 3px solid rgba(36, 91, 70, 0.35);
+  outline-offset: 2px;
+}
+
+.pp-chip-count {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
 .pp-timeline {
   list-style: none;
   margin: 0;
