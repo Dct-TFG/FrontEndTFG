@@ -107,7 +107,7 @@
             type="button"
             class="pp-chip"
             [attr.aria-pressed]="activeFilter() === null"
-            (click)="typeFilter.set(null)"
+            (click)="setFilter(null)"
           >
             {{ 'dashboard.petPage.filterAll' | translate }}
             <span class="pp-chip-count">{{ entries().length }}</span>
@@ -117,7 +117,7 @@
               type="button"
               class="pp-chip"
               [attr.aria-pressed]="activeFilter() === c.type"
-              (click)="typeFilter.set(c.type)"
+              (click)="setFilter(c.type)"
             >
               {{ 'dashboard.entryTypes.' + c.type | translate }}
               <span class="pp-chip-count">{{ c.count }}</span>
@@ -138,9 +138,10 @@
           {{ (canWrite() ? 'dashboard.petPage.emptyHistoryVet' : 'dashboard.petPage.emptyHistory') | translate: { pet: p.name } }}
         </p>
       } @else {
+        <div class="pp-timeline-wrap" [style.min-height.px]="historyMinHeight()">
         <ol class="pp-timeline">
           @for (e of visibleEntries(); track e.id) {
-            <li class="pp-entry">
+            <li class="pp-entry" animate.enter="pp-entry-in">
               <div class="pp-entry-marker" aria-hidden="true"></div>
               <div class="pp-entry-body">
                 @if (feedback()?.entryId === e.id) {
@@ -237,6 +238,7 @@
             </li>
           }
         </ol>
+        </div>
       }
     </section>
 

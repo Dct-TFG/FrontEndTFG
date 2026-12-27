@@ -698,7 +698,8 @@
       "testsVetOnly": "Los resultados de las pruebas solo los puede registrar un veterinario con permiso de edición.",
       "errorMicrochip": "El microchip ha de tener 15 dígitos.",
       "errorMicrochipTaken": "Este microchip ya está registrado en otra mascota.",
-      "errorTestDate": "La fecha de la prueba no puede ser futura ni anterior al nacimiento.",
+      "errorTestFuture": "La fecha de la prueba no puede ser posterior a hoy.",
+      "errorTestBeforeBirth": "La fecha de la prueba no puede ser anterior a la fecha de nacimiento.",
       "errorForbidden": "No tienes permiso para modificar estos datos.",
       "errorSave": "No se han podido guardar los datos. Inténtalo de nuevo."
     }

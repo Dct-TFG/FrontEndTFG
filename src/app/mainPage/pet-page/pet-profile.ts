@@ -139,11 +139,15 @@ export class PetProfileCard {
       return;
     }
     const birth = pet.birthDate.slice(0, 10);
-    const badDate = this.form.tests.some(
-      (t) => t.status !== 'NOT_TESTED' && t.date && (t.date > this.maxDate || t.date < birth),
-    );
-    if (this.canRecordTests() && badDate) {
-      this.error.set(this.translate.instant('dashboard.profile.errorTestDate'));
+    const dated = this.canRecordTests()
+      ? this.form.tests.filter((t) => t.status !== 'NOT_TESTED' && t.date)
+      : [];
+    if (dated.some((t) => t.date > this.maxDate)) {
+      this.error.set(this.translate.instant('dashboard.profile.errorTestFuture'));
+      return;
+    }
+    if (dated.some((t) => t.date < birth)) {
+      this.error.set(this.translate.instant('dashboard.profile.errorTestBeforeBirth'));
       return;
     }
 

@@ -72,6 +72,7 @@ export class PetPage implements OnInit, OnDestroy {
     const type = this.typeFilter();
     return type && this.typeCounts().some((c) => c.type === type) ? type : null;
   });
+  readonly historyMinHeight = signal<number | null>(null);
   readonly visibleEntries = computed(() => {
     const type = this.activeFilter();
     return type ? this.entries().filter((e) => e.type === type) : this.entries();
@@ -124,6 +125,17 @@ export class PetPage implements OnInit, OnDestroy {
     } finally {
       this.openingChat.set(false);
     }
+  }
+
+  setFilter(type: EntryType | null): void {
+    if (type === this.activeFilter()) return;
+    const list = this.host.nativeElement.querySelector<HTMLElement>('.pp-timeline-wrap');
+    if (type === null || !list) {
+      this.historyMinHeight.set(null);
+    } else {
+      this.historyMinHeight.set(Math.max(this.historyMinHeight() ?? 0, list.offsetHeight));
+    }
+    this.typeFilter.set(type);
   }
 
   async load(): Promise<void> {
@@ -309,7 +321,7 @@ export class PetPage implements OnInit, OnDestroy {
       if (untouched) return;
 
       const filter = this.activeFilter();
-      if (filter && entry.type !== filter) this.typeFilter.set(null);
+      if (filter && entry.type !== filter) this.setFilter(null);
 
       await this.loadEntries(editing !== null);
       const key = failed > 0 ? 'savedPartially' : editing ? 'updated' : 'saved';

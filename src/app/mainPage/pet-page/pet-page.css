@@ -419,6 +419,23 @@
   padding-bottom: 0;
 }
 
+.pp-entry-in {
+  animation: pp-entry-in 180ms ease-out;
+}
+
+@keyframes pp-entry-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-entry-in {
+    animation: none;
+  }
+}
+
 .pp-entry-marker {
   position: relative;
   z-index: 1;

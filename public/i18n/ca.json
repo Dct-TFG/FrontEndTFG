@@ -698,7 +698,8 @@
       "testsVetOnly": "Els resultats de les proves només els pot registrar un veterinari amb permís d'edició.",
       "errorMicrochip": "El microxip ha de tenir 15 dígits.",
       "errorMicrochipTaken": "Aquest microxip ja està registrat en una altra mascota.",
-      "errorTestDate": "La data de la prova no pot ser futura ni anterior al naixement.",
+      "errorTestFuture": "La data de la prova no pot ser posterior a avui.",
+      "errorTestBeforeBirth": "La data de la prova no pot ser anterior a la data de naixement.",
       "errorForbidden": "No tens permís per modificar aquestes dades.",
       "errorSave": "No s'han pogut desar les dades. Torna-ho a provar."
     }
