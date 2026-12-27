@@ -2,6 +2,7 @@ import {
   QueryDocumentSnapshot,
   Timestamp,
   collection,
+  connectFirestoreEmulator,
   doc,
   getFirestore,
   limitToLast,
@@ -14,9 +15,15 @@ import {
   writeBatch
 } from 'firebase/firestore';
 import { app } from '../firebase.config';
+import { environment } from '../../environments/environment';
 import type { Chat, ChatMessage } from './chat.service';
 
 const db = getFirestore(app);
+
+if (environment.firebaseEmulators) {
+  const { host, port } = environment.firebaseEmulators.firestore;
+  connectFirestoreEmulator(db, host, port);
+}
 
 const millis = (value: unknown): number | null => (value instanceof Timestamp ? value.toMillis() : null);
 

@@ -42,3 +42,10 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Playwright and Firebase emulators
+/playwright-report
+/test-results
+/e2e/*.log
+firebase-debug.log
+firestore-debug.log

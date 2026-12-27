@@ -1,6 +1,7 @@
 import { initializeApp } from 'firebase/app';
 import { getAnalytics, isSupported } from 'firebase/analytics';
-import { getAuth } from 'firebase/auth';
+import { connectAuthEmulator, getAuth } from 'firebase/auth';
+import { environment } from '../environments/environment';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyDovqoo_3R-3HkseN_JeiWguo-zBhYFxMA',
@@ -15,7 +16,11 @@ const firebaseConfig = {
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 
-if (typeof window !== 'undefined') {
+if (environment.firebaseEmulators) {
+  connectAuthEmulator(auth, environment.firebaseEmulators.auth, { disableWarnings: true });
+}
+
+if (typeof window !== 'undefined' && !environment.firebaseEmulators) {
   isSupported()
     .then(supported => {
       if (supported) {
