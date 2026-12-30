@@ -207,7 +207,7 @@
                 </div>
                 <p class="entry-desc">{{ entry.title }}</p>
                 <p class="entry-vet-meta">
-                  {{ entry.veterinarianName }}@if (entry.centerName) { · {{ entry.centerName }} }
+                  {{ entry.veterinarianName ?? ('dashboard.petPage.deletedVet' | translate) }}@if (entry.centerName) { · {{ entry.centerName }} }
                 </p>
               </div>
             </li>

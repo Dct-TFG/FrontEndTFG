@@ -100,7 +100,7 @@ export interface RecentEntry {
   description: string;
   petId: string;
   petName: string;
-  veterinarianName: string;
+  veterinarianName: string | null;
   centerName: string | null;
 }
 
@@ -120,7 +120,7 @@ export interface ClinicalEntry {
   description: string;
   createdAt: string;
   updatedAt: string;
-  veterinarianName: string;
+  veterinarianName: string | null;
   centerName: string | null;
   modifiedByName: string | null;
   modifiedAt: string | null;
@@ -135,7 +135,7 @@ export interface EntryVersion {
   date: string;
   title: string;
   description: string;
-  writtenByName: string;
+  writtenByName: string | null;
   writtenAt: string;
 }
 

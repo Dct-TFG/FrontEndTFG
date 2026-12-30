@@ -1,0 +1,53 @@
+<div class="cl-backdrop" (click)="close()">
+  <div
+    class="cl-dialog da-dialog"
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="delete-account-title"
+    aria-describedby="delete-account-help"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="cl-dialog-header">
+      <div>
+        <h2 id="delete-account-title" class="cl-title">{{ 'dashboard.account.title' | translate }}</h2>
+        <p id="delete-account-help" class="cl-subtitle">{{ 'dashboard.account.irreversible' | translate }}</p>
+      </div>
+      <button type="button" class="cl-close" (click)="close()" [disabled]="busy()" [attr.aria-label]="'dashboard.access.close' | translate">×</button>
+    </header>
+
+    <ul class="da-consequences">
+      @for (key of consequences(); track key) {
+        <li>{{ 'dashboard.account.' + key | translate }}</li>
+      }
+    </ul>
+
+    <form class="cl-form" (ngSubmit)="confirm()">
+      <div class="cl-field">
+        <label class="cl-label" for="deleteAccountPassword">{{ 'dashboard.account.passwordLabel' | translate }}</label>
+        <input
+          id="deleteAccountPassword"
+          name="password"
+          type="password"
+          class="cl-input"
+          [(ngModel)]="password"
+          autocomplete="current-password"
+          required
+        />
+        <p class="cl-help">{{ 'dashboard.account.passwordHelp' | translate }}</p>
+      </div>
+
+      @if (errorKey(); as key) {
+        <p class="cl-feedback is-error" role="alert">{{ key | translate }}</p>
+      }
+
+      <div class="cl-form-actions">
+        <button type="button" class="cl-btn" (click)="close()" [disabled]="busy()">
+          {{ 'dashboard.account.cancel' | translate }}
+        </button>
+        <button type="submit" class="cl-btn danger" [disabled]="busy() || !password">
+          {{ (busy() ? 'dashboard.account.deleting' : 'dashboard.account.confirm') | translate }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

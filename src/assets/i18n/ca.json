@@ -85,7 +85,8 @@
       "licenseInUse": "Ja existeix un compte amb aquest número de col·legiat.",
       "userDisabled": "Aquest compte està desactivat."
     },
-    "invitePending": "T'han convidat a una clínica. Inicia sessió o crea el teu compte de veterinari per acceptar la invitació."
+    "invitePending": "T'han convidat a una clínica. Inicia sessió o crea el teu compte de veterinari per acceptar la invitació.",
+    "accountDeleted": "S'ha esborrat el teu compte. Gràcies per haver fet servir PetKeepers."
   },
   "pets": {
     "title": "Diferents mascotes. La mateixa cura.",
@@ -183,7 +184,8 @@
     },
     "user": {
       "logout": "Tancar sessió",
-      "profile": "El meu perfil"
+      "profile": "El meu perfil",
+      "deleteAccount": "Esborrar el compte"
     },
     "welcome": {
       "greeting": "Que bé veure't, {{name}}.",
@@ -370,7 +372,8 @@
       "errorForbiddenEdit": "Només poden modificar aquesta entrada el seu autor o un veterinari de la mateixa clínica, amb permís d'edició.",
       "errorConflict": "Algú ha modificat aquesta entrada mentre l'editaves. A dalt tens la versió actual; revisa els teus canvis i torna a desar.",
       "filterLabel": "Filtrar l'historial per tipus",
-      "filterAll": "Totes"
+      "filterAll": "Totes",
+      "deletedVet": "Veterinari eliminat"
     },
     "shared": {
       "title": "Mascotes al teu càrrec",
@@ -702,6 +705,27 @@
       "errorTestBeforeBirth": "La data de la prova no pot ser anterior a la data de naixement.",
       "errorForbidden": "No tens permís per modificar aquestes dades.",
       "errorSave": "No s'han pogut desar les dades. Torna-ho a provar."
+    },
+    "account": {
+      "title": "Esborrar el teu compte",
+      "irreversible": "No es pot desfer. Abans de continuar, llegeix què passarà:",
+      "ownerPets": "S'esborraran les teves mascotes i tot el seu historial clínic, incloses les entrades i els fitxers dels veterinaris.",
+      "ownerAccess": "Els veterinaris i les clíniques que hi tenien accés deixaran de veure-les.",
+      "ownerReviews": "S'esborraran les teves valoracions de clíniques i les teves converses.",
+      "vetEntries": "Les teves entrades es quedaran a l'historial de cada mascota, signades com a «Veterinari eliminat».",
+      "vetClinics": "Sortiràs de les teves clíniques i deixaràs de veure les mascotes que t'han compartit.",
+      "vetChats": "S'esborraran les teves converses amb els propietaris.",
+      "vetAdmin": "Si ets l'únic administrador d'una clínica amb més membres, abans hauràs de nomenar-ne un altre.",
+      "passwordLabel": "Contrasenya",
+      "passwordHelp": "Torna-la a escriure per confirmar que ets tu.",
+      "cancel": "Cancel·lar",
+      "confirm": "Esborrar el meu compte",
+      "deleting": "Esborrant...",
+      "errorPassword": "La contrasenya no és correcta.",
+      "errorTooMany": "Massa intents. Espera un moment i torna-ho a provar.",
+      "errorLastAdmin": "Ets l'únic administrador d'una clínica amb més membres. Nomena un altre administrador des de «La meva clínica» i torna-ho a provar.",
+      "errorRecentLogin": "Per seguretat, torna a escriure la contrasenya.",
+      "errorGeneric": "No s'ha pogut esborrar el compte. Torna-ho a provar."
     }
   }
 }

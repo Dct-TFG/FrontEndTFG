@@ -338,9 +338,7 @@ export class App {
     try {
       await this.authService.logout();
       this.statusMessage = null;
-      this.emailInput = '';
-      this.passwordInput = '';
-      this.confirmPasswordInput = '';
+      this.resetAuthForm();
       this.authMode = 'login';
       this.currentView = 'landing';
     } catch (error: any) {
@@ -351,6 +349,27 @@ export class App {
     } finally {
       this.cdr.markForCheck();
     }
+  }
+
+  async onAccountDeleted(): Promise<void> {
+    await this.onLogout();
+    this.statusMessage = {
+      type: 'success',
+      text: this.translate.instant('auth.accountDeleted')
+    };
+    this.cdr.markForCheck();
+  }
+
+  private resetAuthForm(): void {
+    this.emailInput = '';
+    this.passwordInput = '';
+    this.confirmPasswordInput = '';
+    this.nameInput = '';
+    this.licenseInput = '';
+    this.specialtyInput = '';
+    this.showPassword = false;
+    this.showConfirmPassword = false;
+    this.emailTaken = false;
   }
 
   private formatErrorMessage(error: any): string {

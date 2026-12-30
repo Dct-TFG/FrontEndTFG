@@ -9,6 +9,8 @@ import {
   onAuthStateChanged,
   updateProfile,
   deleteUser,
+  reauthenticateWithCredential,
+  EmailAuthProvider,
   User,
   UserCredential
 } from 'firebase/auth';
@@ -114,6 +116,16 @@ export class AuthService {
     );
     this.applyProfile(profile);
     return profile;
+  }
+
+  async deleteAccount(password: string): Promise<void> {
+    const user = this.auth.currentUser;
+    if (!user?.email) throw Object.assign(new Error('Sin sesión'), { code: 'auth/generic-error' });
+    await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password));
+    await user.getIdToken(true);
+    await firstValueFrom(this.http.delete<void>(`${API_URL}/auth/me`));
+    this.profile.set(null);
+    await signOut(this.auth);
   }
 
   async resetPassword(email: string): Promise<void> {

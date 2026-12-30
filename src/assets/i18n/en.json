@@ -85,7 +85,8 @@
       "licenseInUse": "An account with this licence number already exists.",
       "userDisabled": "This account has been disabled."
     },
-    "invitePending": "You've been invited to a clinic. Log in or create your veterinarian account to accept the invitation."
+    "invitePending": "You've been invited to a clinic. Log in or create your veterinarian account to accept the invitation.",
+    "accountDeleted": "Your account has been deleted. Thank you for using PetKeepers."
   },
   "pets": {
     "title": "Different pets. The same care.",
@@ -183,7 +184,8 @@
     },
     "user": {
       "logout": "Log out",
-      "profile": "My profile"
+      "profile": "My profile",
+      "deleteAccount": "Delete account"
     },
     "welcome": {
       "greeting": "Great to see you, {{name}}.",
@@ -370,7 +372,8 @@
       "errorForbiddenEdit": "Only its author or a vet from the same clinic, with edit permission, can modify this entry.",
       "errorConflict": "Someone modified this entry while you were editing it. The current version is shown above; check your changes and save again.",
       "filterLabel": "Filter the history by type",
-      "filterAll": "All"
+      "filterAll": "All",
+      "deletedVet": "Deleted veterinarian"
     },
     "shared": {
       "title": "Pets in your care",
@@ -702,6 +705,27 @@
       "errorTestBeforeBirth": "The test date cannot be earlier than the date of birth.",
       "errorForbidden": "You don't have permission to change these details.",
       "errorSave": "The details couldn't be saved. Please try again."
+    },
+    "account": {
+      "title": "Delete your account",
+      "irreversible": "This cannot be undone. Before you go on, read what will happen:",
+      "ownerPets": "Your pets and all their clinical history will be deleted, including the entries and files of the veterinarians.",
+      "ownerAccess": "The veterinarians and clinics that had access will no longer see them.",
+      "ownerReviews": "Your clinic reviews and your conversations will be deleted.",
+      "vetEntries": "Your entries will stay in the history of each pet, signed as “Deleted veterinarian”.",
+      "vetClinics": "You will leave your clinics and no longer see the pets shared with you.",
+      "vetChats": "Your conversations with owners will be deleted.",
+      "vetAdmin": "If you are the only administrator of a clinic with more members, you must name another one first.",
+      "passwordLabel": "Password",
+      "passwordHelp": "Type it again to confirm it is you.",
+      "cancel": "Cancel",
+      "confirm": "Delete my account",
+      "deleting": "Deleting...",
+      "errorPassword": "The password is not correct.",
+      "errorTooMany": "Too many attempts. Wait a moment and try again.",
+      "errorLastAdmin": "You are the only administrator of a clinic with more members. Name another administrator from “My clinic” and try again.",
+      "errorRecentLogin": "For security, type your password again.",
+      "errorGeneric": "The account could not be deleted. Please try again."
     }
   }
 }

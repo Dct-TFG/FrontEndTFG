@@ -1,9 +1,10 @@
-import { Component, inject, OnInit, OnDestroy, HostListener, Output, EventEmitter, ElementRef, computed } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy, HostListener, Output, EventEmitter, ElementRef, computed, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { AuthService, UserRole } from '../services/auth.service';
 import { ChatService } from '../services/chat.service';
+import { DeleteAccountDialog } from './account/delete-account-dialog';
 
 type NavIcon = 'home' | 'patients' | 'clinic' | 'directory' | 'messages' | 'admin';
 
@@ -17,7 +18,7 @@ interface NavItem {
 @Component({
   selector: 'app-main-page',
   standalone: true,
-  imports: [TranslatePipe, NgTemplateOutlet, RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [TranslatePipe, NgTemplateOutlet, RouterOutlet, RouterLink, RouterLinkActive, DeleteAccountDialog],
   templateUrl: './mainPage.html',
   styleUrl: './mainPage.css'
 })
@@ -29,10 +30,12 @@ export class MainPage implements OnInit, OnDestroy {
   private readonly chatService = inject(ChatService);
 
   @Output() logout = new EventEmitter<void>();
+  @Output() accountDeleted = new EventEmitter<void>();
 
   currentLang = 'es';
   isLangPopupOpen = false;
   isUserMenuOpen = false;
+  readonly isDeletingAccount = signal(false);
 
   readonly isOwner = computed(() => this.authService.selectedRole() === 'owner');
   readonly workplace = computed(() => this.authService.profile()?.centers?.[0] ?? null);
@@ -139,6 +142,17 @@ export class MainPage implements OnInit, OnDestroy {
   onEscape(): void {
     this.isLangPopupOpen = false;
     this.isUserMenuOpen = false;
+  }
+
+  openDeleteAccount(): void {
+    this.isUserMenuOpen = false;
+    this.isDeletingAccount.set(true);
+  }
+
+  onAccountDeleted(): void {
+    this.isDeletingAccount.set(false);
+    void this.router.navigateByUrl('/welcome');
+    this.accountDeleted.emit();
   }
 
   async onLogout(): Promise<void> {

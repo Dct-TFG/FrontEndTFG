@@ -192,14 +192,14 @@
                 }
 
                 <p class="pp-entry-author">
-                  {{ 'dashboard.petPage.by' | translate }} <strong>{{ e.veterinarianName }}</strong>
+                  {{ 'dashboard.petPage.by' | translate }} <strong>{{ e.veterinarianName ?? ('dashboard.petPage.deletedVet' | translate) }}</strong>
                   @if (e.centerName) {
                     · {{ e.centerName }}
                   }
                 </p>
-                @if (e.modifiedByName && e.modifiedAt) {
+                @if (e.modifiedAt) {
                   <p class="pp-entry-author pp-entry-modified">
-                    {{ 'dashboard.petPage.modifiedBy' | translate }} <strong>{{ e.modifiedByName }}</strong>
+                    {{ 'dashboard.petPage.modifiedBy' | translate }} <strong>{{ e.modifiedByName ?? ('dashboard.petPage.deletedVet' | translate) }}</strong>
                     · {{ dateTime(e.modifiedAt) }}
                     <button
                       type="button"
@@ -219,7 +219,7 @@
                       @for (v of list; track v.id) {
                         <li>
                           <p class="pp-version-by">
-                            {{ 'dashboard.petPage.versionBy' | translate }} <strong>{{ v.writtenByName }}</strong> · {{ dateTime(v.writtenAt) }}
+                            {{ 'dashboard.petPage.versionBy' | translate }} <strong>{{ v.writtenByName ?? ('dashboard.petPage.deletedVet' | translate) }}</strong> · {{ dateTime(v.writtenAt) }}
                           </p>
                           <div class="pp-entry-head">
                             <time class="pp-entry-date" [attr.datetime]="v.date">{{ date(v.date) }}</time>

@@ -85,7 +85,8 @@
       "licenseInUse": "Ya existe una cuenta con este número de colegiado.",
       "userDisabled": "Esta cuenta está desactivada."
     },
-    "invitePending": "Te han invitado a una clínica. Inicia sesión o crea tu cuenta de veterinario para aceptar la invitación."
+    "invitePending": "Te han invitado a una clínica. Inicia sesión o crea tu cuenta de veterinario para aceptar la invitación.",
+    "accountDeleted": "Tu cuenta se ha borrado. Gracias por haber usado PetKeepers."
   },
   "pets": {
     "title": "Distintas mascotas. El mismo cuidado.",
@@ -183,7 +184,8 @@
     },
     "user": {
       "logout": "Cerrar sesión",
-      "profile": "Mi perfil"
+      "profile": "Mi perfil",
+      "deleteAccount": "Borrar cuenta"
     },
     "welcome": {
       "greeting": "Qué bien verte, {{name}}.",
@@ -370,7 +372,8 @@
       "errorForbiddenEdit": "Solo pueden modificar esta entrada su autor o un veterinario de la misma clínica, con permiso de edición.",
       "errorConflict": "Alguien ha modificado esta entrada mientras la editabas. Arriba tienes la versión actual; revisa tus cambios y vuelve a guardar.",
       "filterLabel": "Filtrar el historial por tipo",
-      "filterAll": "Todas"
+      "filterAll": "Todas",
+      "deletedVet": "Veterinario eliminado"
     },
     "shared": {
       "title": "Mascotas a tu cargo",
@@ -702,6 +705,27 @@
       "errorTestBeforeBirth": "La fecha de la prueba no puede ser anterior a la fecha de nacimiento.",
       "errorForbidden": "No tienes permiso para modificar estos datos.",
       "errorSave": "No se han podido guardar los datos. Inténtalo de nuevo."
+    },
+    "account": {
+      "title": "Borrar tu cuenta",
+      "irreversible": "No se puede deshacer. Antes de seguir, lee qué pasará:",
+      "ownerPets": "Se borrarán tus mascotas y todo su historial clínico, incluidas las entradas y los archivos de los veterinarios.",
+      "ownerAccess": "Los veterinarios y las clínicas que tenían acceso dejarán de verlas.",
+      "ownerReviews": "Se borrarán tus valoraciones de clínicas y tus conversaciones.",
+      "vetEntries": "Tus entradas se quedarán en el historial de cada mascota, firmadas como «Veterinario eliminado».",
+      "vetClinics": "Saldrás de tus clínicas y dejarás de ver las mascotas que te han compartido.",
+      "vetChats": "Se borrarán tus conversaciones con los propietarios.",
+      "vetAdmin": "Si eres el único administrador de una clínica con más miembros, antes tendrás que nombrar a otro.",
+      "passwordLabel": "Contraseña",
+      "passwordHelp": "Escríbela otra vez para confirmar que eres tú.",
+      "cancel": "Cancelar",
+      "confirm": "Borrar mi cuenta",
+      "deleting": "Borrando...",
+      "errorPassword": "La contraseña no es correcta.",
+      "errorTooMany": "Demasiados intentos. Espera un momento y vuelve a probar.",
+      "errorLastAdmin": "Eres el único administrador de una clínica con más miembros. Nombra a otro administrador desde «Mi clínica» y vuelve a intentarlo.",
+      "errorRecentLogin": "Por seguridad, vuelve a escribir la contraseña.",
+      "errorGeneric": "No se ha podido borrar la cuenta. Vuelve a intentarlo."
     }
   }
 }

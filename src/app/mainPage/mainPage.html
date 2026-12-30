@@ -104,6 +104,10 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
                 <span>{{ 'dashboard.user.logout' | translate }}</span>
               </button>
+              <button type="button" class="user-dropdown-action logout-action" (click)="openDeleteAccount()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>
+                <span>{{ 'dashboard.user.deleteAccount' | translate }}</span>
+              </button>
             </div>
           }
         </div>
@@ -139,6 +143,10 @@
       </div>
     </div>
   </footer>
+
+  @if (isDeletingAccount()) {
+    <app-delete-account-dialog (closed)="isDeletingAccount.set(false)" (deleted)="onAccountDeleted()" />
+  }
 </div>
 
 <ng-template #navLink let-item>
