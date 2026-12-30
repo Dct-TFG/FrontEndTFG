@@ -4,10 +4,10 @@
   <div class="node-1">
   <div class="bienvenida-y-acceso-2">
     <div class="navegaci-n-3">
-      <div class="marca-provisional-4" (click)="scrollTo('hero-section')" style="cursor: pointer;">
+      <div appKeyboardLink class="marca-provisional-4" (click)="scrollTo('hero-section')" style="cursor: pointer;">
         <div class="s-mbolo-5">
           <div class="paw-print-6">
-            <img src="images/vector-7.svg" class="vector-7" alt="vector" />
+            <img src="images/vector-7.svg" class="vector-7" alt="" />
           </div>
         </div>
         <p class="text-8"><span class="text-rgb-32-62-52">PetKeepers</span></p>
@@ -15,10 +15,10 @@
 
       <div class="header-tools">
         <div class="enlaces-9">
-          <p class="text-10 nav-anchor-link" (click)="scrollTo('como-funciona')"><span class="text-rgb-78-96-88">{{ 'nav.howItWorks' | translate }}</span></p>
-          <p class="text-11 nav-anchor-link" (click)="scrollTo('quienes-somos')"><span class="text-rgb-78-96-88">{{ 'nav.aboutUs' | translate }}</span></p>
-          <p class="text-12 nav-anchor-link" (click)="scrollTo('faq-section')"><span class="text-rgb-78-96-88">{{ 'nav.faq' | translate }}</span></p>
-          <div class="crear-cuenta-13" (click)="goToAuth('register')">
+          <p appKeyboardLink class="text-10 nav-anchor-link" (click)="scrollTo('como-funciona')"><span class="text-rgb-78-96-88">{{ 'nav.howItWorks' | translate }}</span></p>
+          <p appKeyboardLink class="text-11 nav-anchor-link" (click)="scrollTo('quienes-somos')"><span class="text-rgb-78-96-88">{{ 'nav.aboutUs' | translate }}</span></p>
+          <p appKeyboardLink class="text-12 nav-anchor-link" (click)="scrollTo('faq-section')"><span class="text-rgb-78-96-88">{{ 'nav.faq' | translate }}</span></p>
+          <div appKeyboardLink class="crear-cuenta-13" (click)="goToAuth('register')">
             <p class="text-14"><span class="text-rgb-36-91-70">{{ 'nav.createAccount' | translate }}</span></p>
           </div>
         </div>
@@ -77,10 +77,10 @@
         <p class="text-18"><span class="text-rgb-32-62-52">{{ 'hero.title' | translate }}</span></p>
         <p class="text-19"><span class="text-rgb-78-96-88">{{ 'hero.subtitle' | translate }}</span></p>
         <div class="node-20">
-          <img src="images/compa-a-cotidiana-21.png" class="compa-a-cotidiana-21" alt="compa-a-cotidiana" />
+          <img src="images/compa-a-cotidiana-21.png" class="compa-a-cotidiana-21" [alt]="'hero.imageAlt' | translate" />
           <div class="pie-de-imagen-22">
             <div class="heart-23">
-              <img src="images/vector-24.svg" class="vector-24" alt="vector" />
+              <img src="images/vector-24.svg" class="vector-24" alt="" />
             </div>
             <p class="text-25"><span class="text-rgb-32-62-52">{{ 'hero.footer' | translate }}</span></p>
           </div>
@@ -153,7 +153,7 @@
                   (click)="selectRole('owner')"
                 >
                   <div class="paw-print-34">
-                    <img src="images/vector-35.svg" class="vector-35" alt="paw" />
+                    <img src="images/vector-35.svg" class="vector-35" alt="" />
                   </div>
                   <span class="role-label">{{ 'login.owner' | translate }}</span>
                 </button>
@@ -242,7 +242,7 @@
                 }
                 <span class="text-white">{{ 'login.submit' | translate }}</span>
                 <div class="arrow-right-53">
-                  <img src="images/vector-54.svg" class="vector-54" alt="vector" />
+                  <img src="images/vector-54.svg" class="vector-54" alt="" />
                 </div>
               </button>
 
@@ -417,7 +417,7 @@
                 }
                 <span class="text-white">{{ 'register.submit' | translate }}</span>
                 <div class="arrow-right-53">
-                  <img src="images/vector-54.svg" class="vector-54" alt="vector" />
+                  <img src="images/vector-54.svg" class="vector-54" alt="" />
                 </div>
               </button>
 
@@ -471,7 +471,7 @@
 
           <div class="privacidad-56">
             <div class="lock-keyhole-57">
-              <img src="images/vector-58.svg" class="vector-58" alt="vector" />
+              <img src="images/vector-58.svg" class="vector-58" alt="" />
             </div>
             <p class="text-59"><span class="text-rgb-113-128-120">{{ 'login.privacy' | translate }}</span></p>
           </div>
@@ -484,25 +484,25 @@
       <div class="especies-62">
         <div class="especie-63">
           <div class="dog-64">
-            <img src="images/vector-65.svg" class="vector-65" alt="vector" />
+            <img src="images/vector-65.svg" class="vector-65" alt="" />
           </div>
           <p class="text-66"><span class="text-rgb-32-62-52">{{ 'pets.dogs' | translate }}</span></p>
         </div>
         <div class="especie-67">
           <div class="cat-68">
-            <img src="images/vector-69.svg" class="vector-69" alt="vector" />
+            <img src="images/vector-69.svg" class="vector-69" alt="" />
           </div>
           <p class="text-70"><span class="text-rgb-32-62-52">{{ 'pets.cats' | translate }}</span></p>
         </div>
         <div class="especie-71">
           <div class="bird-72">
-            <img src="images/vector-73.svg" class="vector-73" alt="vector" />
+            <img src="images/vector-73.svg" class="vector-73" alt="" />
           </div>
           <p class="text-74"><span class="text-rgb-32-62-52">{{ 'pets.birds' | translate }}</span></p>
         </div>
         <div class="especie-75">
           <div class="rabbit-76">
-            <img src="images/vector-77.svg" class="vector-77" alt="vector" />
+            <img src="images/vector-77.svg" class="vector-77" alt="" />
           </div>
           <p class="text-78"><span class="text-rgb-32-62-52">{{ 'pets.mammals' | translate }}</span></p>
         </div>
@@ -521,7 +521,7 @@
       <div class="node-86">
         <div class="s-mbolo-87">
           <div class="clipboard-plus-88">
-            <img src="images/vector-89.svg" class="vector-89" alt="vector" />
+            <img src="images/vector-89.svg" class="vector-89" alt="" />
           </div>
         </div>
         <div class="contenido-90">
@@ -533,7 +533,7 @@
       <div class="node-94">
         <div class="s-mbolo-95">
           <div class="shield-check-96">
-            <img src="images/vector-97.svg" class="vector-97" alt="vector" />
+            <img src="images/vector-97.svg" class="vector-97" alt="" />
           </div>
         </div>
         <div class="contenido-98">
@@ -545,7 +545,7 @@
       <div class="node-102">
         <div class="s-mbolo-103">
           <div class="map-pin-104">
-            <img src="images/vector-105.svg" class="vector-105" alt="vector" />
+            <img src="images/vector-105.svg" class="vector-105" alt="" />
           </div>
         </div>
         <div class="contenido-106">
@@ -563,7 +563,7 @@
       <p class="text-114"><span class="text-rgb-78-96-88">{{ 'how.subtitle' | translate }}</span></p>
       <div class="node-115">
         <div class="stethoscope-116">
-          <img src="images/vector-117.svg" class="vector-117" alt="vector" />
+          <img src="images/vector-117.svg" class="vector-117" alt="" />
         </div>
         <div class="contenido-118">
           <p class="text-119"><span class="text-rgb-32-62-52">{{ 'how.vetTitle' | translate }}</span></p>
@@ -598,7 +598,7 @@
 
   <div class="qui-nes-somos-137" id="quienes-somos">
     <div class="cuidado-compartido-138">
-      <img src="images/una-consulta-cercana-139.png" class="una-consulta-cercana-139" alt="una-consulta-cercana" />
+      <img src="images/una-consulta-cercana-139.png" class="una-consulta-cercana-139" [alt]="'about.imageAlt' | translate" />
       <p class="text-140"><span class="text-rgb-113-128-120">{{ 'about.quote' | translate }}</span></p>
     </div>
     <div class="nuestra-raz-n-de-ser-141">
@@ -607,7 +607,7 @@
       <p class="text-145"><span class="text-rgb-78-96-88">{{ 'about.p2' | translate }}</span></p>
       <div class="principio-146">
         <div class="heart-handshake-147">
-          <img src="images/vector-148.svg" class="vector-148" alt="vector" />
+          <img src="images/vector-148.svg" class="vector-148" alt="" />
         </div>
         <p class="text-149"><span class="text-rgb-36-91-70">{{ 'about.banner' | translate }}</span></p>
       </div>
@@ -620,7 +620,7 @@
       <p class="text-154"><span class="text-rgb-78-96-88">{{ 'faq.subtitle' | translate }}</span></p>
       <div class="nota-de-cuidado-155">
         <div class="info-156">
-          <img src="images/vector-157.svg" class="vector-157" alt="vector" />
+          <img src="images/vector-157.svg" class="vector-157" alt="" />
         </div>
         <p class="text-158"><span class="text-rgb-78-96-88">{{ 'faq.disclaimer' | translate }}</span></p>
       </div>
@@ -656,15 +656,15 @@
         <p class="text-190"><span class="text-white">{{ 'footer.ctaTitle' | translate }}</span></p>
       </div>
       <div class="acciones-191">
-        <div class="acci-n-principal-192" (click)="goToAuth('login')">
+        <div appKeyboardLink class="acci-n-principal-192" (click)="goToAuth('login')">
           <p class="text-193"><span class="text-rgb-36-91-70">{{ 'footer.btn' | translate }}</span></p>
           <div class="arrow-right-194">
-            <img src="images/vector-195.svg" class="vector-195" alt="vector" />
+            <img src="images/vector-195.svg" class="vector-195" alt="" />
           </div>
         </div>
         <p class="text-196">
           <span class="text-rgb-225-234-223">{{ 'footer.signupText' | translate }} </span>
-          <span class="text-white" style="cursor: pointer; text-decoration: underline;" (click)="goToAuth('register')">{{ 'footer.signupLink' | translate }}</span>
+          <span appKeyboardLink class="text-white" style="cursor: pointer; text-decoration: underline;" (click)="goToAuth('register')">{{ 'footer.signupLink' | translate }}</span>
         </p>
       </div>
     </div>
@@ -673,10 +673,10 @@
   <div class="pie-de-p-gina-197">
     <div class="identidad-y-enlaces-198">
       <div class="identidad-199">
-        <div class="marca-provisional-200" (click)="scrollTo('hero-section')" style="cursor: pointer;">
+        <div appKeyboardLink class="marca-provisional-200" (click)="scrollTo('hero-section')" style="cursor: pointer;">
           <div class="s-mbolo-201">
             <div class="paw-print-202">
-              <img src="images/vector-203.svg" class="vector-203" alt="vector" />
+              <img src="images/vector-203.svg" class="vector-203" alt="" />
             </div>
           </div>
           <p class="text-204"><span class="text-rgb-32-62-52">PetKeepers</span></p>
@@ -685,15 +685,15 @@
       </div>
       <div class="plataforma-206">
         <p class="text-207"><span class="text-rgb-32-62-52">{{ 'footer.col1Title' | translate }}</span></p>
-        <p class="text-208 nav-anchor-link" (click)="scrollTo('como-funciona')"><span class="text-rgb-78-96-88">{{ 'nav.howItWorks' | translate }}</span></p>
-        <p class="text-209 nav-anchor-link" (click)="scrollTo('quienes-somos')"><span class="text-rgb-78-96-88">{{ 'nav.aboutUs' | translate }}</span></p>
-        <p class="text-210 nav-anchor-link" (click)="scrollTo('faq-section')"><span class="text-rgb-78-96-88">{{ 'nav.faq' | translate }}</span></p>
+        <p appKeyboardLink class="text-208 nav-anchor-link" (click)="scrollTo('como-funciona')"><span class="text-rgb-78-96-88">{{ 'nav.howItWorks' | translate }}</span></p>
+        <p appKeyboardLink class="text-209 nav-anchor-link" (click)="scrollTo('quienes-somos')"><span class="text-rgb-78-96-88">{{ 'nav.aboutUs' | translate }}</span></p>
+        <p appKeyboardLink class="text-210 nav-anchor-link" (click)="scrollTo('faq-section')"><span class="text-rgb-78-96-88">{{ 'nav.faq' | translate }}</span></p>
       </div>
       <div class="acceso-211">
         <p class="text-212"><span class="text-rgb-32-62-52">{{ 'footer.col2Title' | translate }}</span></p>
-        <p class="text-213 nav-anchor-link" (click)="selectRole('owner'); goToAuth('login')"><span class="text-rgb-78-96-88">{{ 'login.owner' | translate }}</span></p>
-        <p class="text-214 nav-anchor-link" (click)="selectRole('professional'); goToAuth('login')"><span class="text-rgb-78-96-88">{{ 'login.professional' | translate }}</span></p>
-        <p class="text-215 nav-anchor-link" (click)="goToAuth('register')"><span class="text-rgb-78-96-88">{{ 'nav.createAccount' | translate }}</span></p>
+        <p appKeyboardLink class="text-213 nav-anchor-link" (click)="selectRole('owner'); goToAuth('login')"><span class="text-rgb-78-96-88">{{ 'login.owner' | translate }}</span></p>
+        <p appKeyboardLink class="text-214 nav-anchor-link" (click)="selectRole('professional'); goToAuth('login')"><span class="text-rgb-78-96-88">{{ 'login.professional' | translate }}</span></p>
+        <p appKeyboardLink class="text-215 nav-anchor-link" (click)="goToAuth('register')"><span class="text-rgb-78-96-88">{{ 'nav.createAccount' | translate }}</span></p>
       </div>
       <div class="legal-216">
         <p class="text-217"><span class="text-rgb-32-62-52">{{ 'footer.col3Title' | translate }}</span></p>

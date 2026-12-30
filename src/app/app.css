@@ -837,6 +837,16 @@ html {
   outline-offset: 2px;
 }
 
+.keyboard-link {
+  cursor: pointer;
+}
+
+.keyboard-link:focus-visible {
+  outline: 2px solid var(--pk-green);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
 .lang-globe {
   width: 17px;
   height: 17px;

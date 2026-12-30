@@ -407,27 +407,6 @@
   margin: 0;
 }
 
-.footer-links {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.footer-links a {
-  color: var(--text);
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-.footer-links a:hover {
-  color: var(--green);
-  text-decoration: underline;
-}
-
-.dot-separator {
-  color: var(--border);
-}
-
 @media (max-width: 768px) {
   .nav-container {
     padding: 14px 18px;

@@ -11,7 +11,8 @@
   "hero": {
     "title": "Toda una vida juntos.\nSu salud, en un\nmismo lugar.",
     "subtitle": "El historial de tu mascota, contigo. Organiza sus cuidados y comparte su información con quienes la cuidan.",
-    "footer": "Para todo lo que os queda por vivir."
+    "footer": "Para todo lo que os queda por vivir.",
+    "imageAlt": "Una mujer acaricia a su perro, que duerme a su lado en el sofá."
   },
   "login": {
     "welcome": "Qué bien tenerte aquí.",
@@ -125,7 +126,8 @@
     "title": "La tecnología al servicio de un vínculo muy real.",
     "p1": "PetKeepers nace como un proyecto académico con una idea sencilla: que la información de salud acompañe a cada mascota, y no se quede dispersa entre papeles y centros.",
     "p2": "Diseñamos un punto de encuentro entre familias y profesionales. Un lugar para entender mejor su historia, compartirla con criterio y dar continuidad a sus cuidados.",
-    "banner": "Más contexto para cuidar. Más claridad para acompañar."
+    "banner": "Más contexto para cuidar. Más claridad para acompañar.",
+    "imageAlt": "Una veterinaria sonriente explora a un gato junto a su propietaria."
   },
   "faq": {
     "title": "Las cosas claras,\ndesde el principio.",
@@ -154,7 +156,7 @@
     "privacy": "Privacidad",
     "terms": "Condiciones de uso",
     "cookies": "Cookies",
-    "copy": "© 2026 PetKeepers · Proyecto académico · Nombre provisional",
+    "copy": "© 2026 PetKeepers · Trabajo de Fin de Grado · FIB, UPC",
     "design": "Diseñado para cuidar lo que os une."
   },
   "dashboard": {
@@ -234,9 +236,7 @@
       "text": "Consulta las entradas de los profesionales autorizados, aunque cambies de centro. Tú controlas con quién se comparten."
     },
     "footer": {
-      "tagline": "PetKeepers · Cuidamos lo que os une.",
-      "help": "Ayuda",
-      "privacy": "Privacidad"
+      "tagline": "PetKeepers · Cuidamos lo que os une."
     },
     "entryTypes": {
       "DIAGNOSIS": "Diagnóstico",

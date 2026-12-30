@@ -8,13 +8,14 @@ import { filter } from 'rxjs';
 import { AuthService, UserRole } from './services/auth.service';
 import { MainPage } from './mainPage/mainPage';
 import { PENDING_INVITE_KEY } from './services/clinics.service';
+import { KeyboardLink } from './shared/keyboard-link';
 
 export type AuthMode = 'login' | 'register' | 'forgot';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe, MainPage],
+  imports: [CommonModule, FormsModule, TranslatePipe, MainPage, KeyboardLink],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -82,16 +83,22 @@ export class App {
     const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('app_lang') : null;
     const initial = saved && this.languages.some((l) => l.code === saved) ? saved : 'es';
     this.currentLang = initial;
+    this.setDocumentLang(initial);
     this.translate.use(initial);
     this.capturePendingInvite();
 
     // Mantiene el selector sincronizado (también si se cambia desde el panel) y recuerda la elección
     this.translate.onLangChange.subscribe((event) => {
       this.currentLang = event.lang;
+      this.setDocumentLang(event.lang);
       if (typeof localStorage !== 'undefined') {
         localStorage.setItem('app_lang', event.lang);
       }
     });
+  }
+
+  private setDocumentLang(lang: string): void {
+    if (typeof document !== 'undefined') document.documentElement.lang = lang;
   }
 
   private capturePendingInvite(): void {

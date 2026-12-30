@@ -185,6 +185,10 @@
   border-color: rgba(36, 91, 70, 0.35);
 }
 
+.pet-card.is-clickable {
+  cursor: pointer;
+}
+
 .pet-card-top {
   display: flex;
   align-items: center;

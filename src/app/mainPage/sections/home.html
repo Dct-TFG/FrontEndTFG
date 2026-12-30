@@ -85,7 +85,7 @@
       <div class="pets-grid">
         @for (pet of pets(); track pet.id) {
           @let age = ageOf(pet);
-          <article class="pet-card">
+          <article class="pet-card is-clickable" (click)="openFromCard(pet, $event)">
             <div class="pet-card-top">
               <label
                 class="pet-avatar-wrap pet-avatar-upload"
@@ -269,7 +269,7 @@
       <div class="pets-grid">
         @for (pet of visiblePatients(); track pet.id) {
           @let age = ageOf(pet);
-          <article class="pet-card">
+          <article class="pet-card is-clickable" (click)="openFromCard(pet, $event)">
             <div class="pet-card-top">
               <div class="pet-avatar-wrap">
                 @if (photoUrls()[pet.id]; as url) {

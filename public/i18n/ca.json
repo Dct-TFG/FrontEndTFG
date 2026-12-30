@@ -11,7 +11,8 @@
   "hero": {
     "title": "Tota una vida junts.\nLa seva salut, en un\nmateix lloc.",
     "subtitle": "L'historial de la teva mascota, amb tu. Organitza les seves cures i comparteix la seva informació amb qui la cuida.",
-    "footer": "Per tot el que us queda per viure."
+    "footer": "Per tot el que us queda per viure.",
+    "imageAlt": "Una dona acaricia el seu gos, que dorm al seu costat al sofà."
   },
   "login": {
     "welcome": "Que bé tenir-te aquí.",
@@ -125,7 +126,8 @@
     "title": "La tecnologia al servei d'un vincle molt real.",
     "p1": "[Títol del projecte] neix com un projecte acadèmic amb una idea senzilla: que la informació de salut acompanyi a cada mascota, i no es quedi dispersa entre papers i centres.",
     "p2": "Dissenyem un punt de trobada entre famílies i professionals. Un lloc per entendre millor la seva història, compartir-la amb criteri i donar continuïtat a les seves cures.",
-    "banner": "Més context per cuidar. Més claredat per acompanyar."
+    "banner": "Més context per cuidar. Més claredat per acompanyar.",
+    "imageAlt": "Una veterinària somrient explora un gat al costat de la seva propietària."
   },
   "faq": {
     "title": "Les coses clares,\ndes del principi.",
@@ -154,7 +156,7 @@
     "privacy": "Privacitat",
     "terms": "Condicions d'ús",
     "cookies": "Galetes",
-    "copy": "© 2026 PetKeepers · Projecte acadèmic · Nom provisional",
+    "copy": "© 2026 PetKeepers · Treball de Fi de Grau · FIB, UPC",
     "design": "Dissenyat per cuidar allò que us uneix."
   },
   "dashboard": {
@@ -234,9 +236,7 @@
       "text": "Consulta les entrades dels professionals autoritzats, encara que canviïs de centre. Tu controles amb qui es comparteixen."
     },
     "footer": {
-      "tagline": "PetKeepers · Cuidem el que us uneix.",
-      "help": "Ajuda",
-      "privacy": "Privacitat"
+      "tagline": "PetKeepers · Cuidem el que us uneix."
     },
     "entryTypes": {
       "DIAGNOSIS": "Diagnòstic",

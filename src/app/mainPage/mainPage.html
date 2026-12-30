@@ -70,7 +70,9 @@
             class="user-menu-btn" 
             type="button" 
             (click)="toggleUserMenu($event)"
-            [attr.aria-expanded]="isUserMenuOpen" 
+            [attr.aria-expanded]="isUserMenuOpen"
+            [attr.aria-label]="userName"
+            aria-haspopup="menu"
             id="user-menu-button"
           >
             <span class="avatar-circle" aria-hidden="true">{{ userInitials }}</span>
@@ -136,11 +138,6 @@
   <footer class="main-footer">
     <div class="footer-container">
       <p class="footer-tagline">{{ 'dashboard.footer.tagline' | translate }}</p>
-      <div class="footer-links">
-        <a href="javascript:void(0)">{{ 'dashboard.footer.help' | translate }}</a>
-        <span class="dot-separator">·</span>
-        <a href="javascript:void(0)">{{ 'dashboard.footer.privacy' | translate }}</a>
-      </div>
     </div>
   </footer>
 

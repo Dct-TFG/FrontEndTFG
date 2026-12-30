@@ -317,6 +317,13 @@ export class HomeSection implements OnInit, OnDestroy {
     void this.router.navigate(['/pets', pet.id]);
   }
 
+  openFromCard(pet: Pet, event: MouseEvent): void {
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('button, a, label, input, select, textarea')) return;
+    if (window.getSelection()?.toString()) return;
+    this.viewHistory(pet);
+  }
+
   getPetImage(pet: Pet): string {
     return speciesIcon(pet.species);
   }

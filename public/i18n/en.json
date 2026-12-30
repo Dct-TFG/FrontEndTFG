@@ -11,7 +11,8 @@
   "hero": {
     "title": "A lifetime together.\nTheir health, all in\none place.",
     "subtitle": "Your pet's medical history, with you. Organize their care and share their information with caregivers.",
-    "footer": "For everything you have left to live."
+    "footer": "For everything you have left to live.",
+    "imageAlt": "A woman strokes her dog as it sleeps beside her on the sofa."
   },
   "login": {
     "welcome": "Great to have you here.",
@@ -125,7 +126,8 @@
     "title": "Technology serving a genuine bond.",
     "p1": "[Project Title] was born as an academic project with a simple premise: medical records should follow the pet, not remain scattered across papers and clinics.",
     "p2": "We provide a meeting place between families and veterinarians—a place to understand their health story, share it thoughtfully, and ensure continuous care.",
-    "banner": "More context to care. More clarity to accompany."
+    "banner": "More context to care. More clarity to accompany.",
+    "imageAlt": "A smiling veterinarian examines a cat next to its owner."
   },
   "faq": {
     "title": "Clear answers,\nright from the start.",
@@ -154,7 +156,7 @@
     "privacy": "Privacy policy",
     "terms": "Terms of service",
     "cookies": "Cookie policy",
-    "copy": "© 2026 PetKeepers · Academic Project · Working Title",
+    "copy": "© 2026 PetKeepers · Bachelor's Thesis · FIB, UPC",
     "design": "Designed to care for what unites you."
   },
   "dashboard": {
@@ -234,9 +236,7 @@
       "text": "Access entries from authorized professionals, even if you switch clinics. You control who they are shared with."
     },
     "footer": {
-      "tagline": "PetKeepers · Caring for what unites you.",
-      "help": "Help",
-      "privacy": "Privacy"
+      "tagline": "PetKeepers · Caring for what unites you."
     },
     "entryTypes": {
       "DIAGNOSIS": "Diagnosis",
