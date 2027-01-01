@@ -189,3 +189,67 @@ test('las dos partes borran su cuenta', async ({ browser }) => {
     );
   });
 });
+
+test('la propietaria borra una mascota con su historial', async ({ browser }) => {
+  const carer = {
+    name: 'Pau Vidal',
+    email: `pau.${run}@petkeepers.test`,
+    license: `08/p${run}`,
+    specialty: 'Medicina general',
+  };
+  const keeper = { name: 'Marta Puig', email: `marta.${run}@petkeepers.test` };
+  const vetPage = await openSession(browser);
+  const ownerPage = await openSession(browser);
+
+  await register(vetPage, 'vet', carer);
+  await register(ownerPage, 'owner', keeper);
+  await addPet(ownerPage, 'Kira');
+  await giveEditAccess(ownerPage, 'Kira', carer.name);
+  await writeEntry(vetPage, 'Kira');
+  await addPet(ownerPage, 'Nala');
+
+  await test.step('el veterinario no puede borrar la mascota', async () => {
+    await expect(vetPage.getByRole('heading', { level: 1, name: 'Kira' })).toBeVisible();
+    await expect(vetPage.getByRole('button', { name: 'Borrar a Kira' })).toHaveCount(0);
+  });
+
+  const dialog = ownerPage.getByRole('alertdialog', { name: '¿Borrar a Kira?' });
+
+  await test.step('al cancelar no se borra nada', async () => {
+    await ownerPage.getByRole('heading', { level: 3, name: 'Kira' }).click();
+    await expect(ownerPage.getByRole('heading', { level: 1, name: 'Kira' })).toBeVisible();
+    await ownerPage.getByRole('button', { name: 'Borrar a Kira' }).click();
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole('button', { name: 'Cancelar' }).click();
+    await expect(dialog).toHaveCount(0);
+
+    await ownerPage.getByRole('button', { name: 'Borrar a Kira' }).click();
+    await expect(dialog).toBeVisible();
+    await ownerPage.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    const history = ownerPage.getByRole('region', { name: 'Historial clínico' });
+    await expect(history.getByText(entry.title)).toBeVisible();
+  });
+
+  await test.step('la propietaria borra la mascota y conserva las demás', async () => {
+    await ownerPage.getByRole('button', { name: 'Borrar a Kira' }).click();
+    await dialog.getByRole('button', { name: 'Sí, borrar' }).click();
+    await expect(ownerPage).toHaveURL(/\/home$/);
+    await expect(ownerPage.getByRole('status')).toContainText(
+      'Se ha borrado a Kira y todo su historial.',
+    );
+    await expect(ownerPage.getByRole('heading', { level: 3, name: 'Kira' })).toHaveCount(0);
+    await expect(ownerPage.getByRole('heading', { level: 3, name: 'Nala' })).toBeVisible();
+
+    await ownerPage.reload();
+    await expect(ownerPage.getByRole('heading', { level: 3, name: 'Nala' })).toBeVisible();
+    await expect(ownerPage.getByRole('heading', { level: 3, name: 'Kira' })).toHaveCount(0);
+  });
+
+  await test.step('el veterinario deja de tenerla entre sus pacientes', async () => {
+    await vetPage.goto('/');
+    await expect(
+      vetPage.getByRole('heading', { name: 'Todavía no tienes mascotas a tu cargo' }),
+    ).toBeVisible();
+  });
+});
