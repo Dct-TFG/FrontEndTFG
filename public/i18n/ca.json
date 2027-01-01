@@ -236,7 +236,8 @@
       "text": "Consulta les entrades dels professionals autoritzats, encara que canviïs de centre. Tu controles amb qui es comparteixen."
     },
     "footer": {
-      "tagline": "PetKeepers · Cuidem el que us uneix."
+      "tagline": "PetKeepers · Cuidem el que us uneix.",
+      "legal": "Informació legal"
     },
     "entryTypes": {
       "DIAGNOSIS": "Diagnòstic",
@@ -726,6 +727,50 @@
       "errorLastAdmin": "Ets l'únic administrador d'una clínica amb més membres. Nomena un altre administrador des de «La meva clínica» i torna-ho a provar.",
       "errorRecentLogin": "Per seguretat, torna a escriure la contrasenya.",
       "errorGeneric": "No s'ha pogut esborrar el compte. Torna-ho a provar."
+    },
+    "deletePet": {
+      "sectionTitle": "Esborrar la mascota",
+      "sectionText": "Esborra la mascota i tot el seu historial. No es pot desfer.",
+      "open": "Esborrar {{name}}",
+      "title": "Vols esborrar {{name}}?",
+      "irreversible": "No es pot desfer. Abans de continuar, llegeix què passarà:",
+      "history": "S'esborrarà el seu historial clínic, incloses les entrades i els fitxers dels veterinaris.",
+      "access": "Els veterinaris i les clíniques que hi tenien accés deixaran de veure-la.",
+      "kept": "Les teves converses i les teves valoracions de clíniques es mantenen.",
+      "cancel": "Cancel·lar",
+      "confirm": "Sí, esborrar",
+      "deleting": "Esborrant...",
+      "error": "No s'ha pogut esborrar la mascota. Torna-ho a provar.",
+      "done": "S'ha esborrat {{name}} i tot el seu historial."
+    }
+  },
+  "legal": {
+    "title": "Informació legal",
+    "close": "Tancar",
+    "intro": "PetKeepers és un Treball de Fi de Grau de la Facultat d'Informàtica de Barcelona (UPC). És un prototip acadèmic, no un servei comercial: et recomanem fer servir dades de prova.",
+    "privacy": {
+      "title": "Privacitat",
+      "p1": "Guardem el teu nom i el teu correu i, si ets veterinari, el teu número de col·legiat i la teva especialitat. També les dades de les teves mascotes, el seu historial clínic amb fotos i fitxers adjunts, les teves valoracions de clíniques i els teus missatges.",
+      "p2": "La base de dades i els fitxers són a Supabase i els missatges a Cloud Firestore, tots dos a Frankfurt (Unió Europea). L'inici de sessió el gestiona Firebase Authentication, que tracta les dades d'accés als Estats Units: és una transferència internacional de dades.",
+      "p3": "No guardem la teva contrasenya: la gestiona Firebase Authentication.",
+      "p4": "Tu decideixes qui veu l'historial de cada mascota. Un veterinari o una clínica només veu les mascotes a què li dones accés, i el pots retirar en qualsevol moment. Si dones accés a una clínica, el tenen els seus administradors i els veterinaris que ells assignin.",
+      "p5": "Les valoracions públiques mostren només el teu nom i la inicial del teu cognom.",
+      "p6": "Pots esborrar una mascota des de la seva fitxa i el teu compte des del menú d'usuari. Si ets propietari, s'esborren les teves mascotes amb el seu historial, les teves valoracions i les teves converses. Si ets veterinari, les teves entrades es queden a l'historial de cada mascota sense el teu nom.",
+      "p7": "Com que és un prototip, per a un ús real caldria una política de privacitat completa: la base legal del tractament, els contractes amb els proveïdors i la revisió de la transferència als Estats Units."
+    },
+    "terms": {
+      "title": "Condicions d'ús",
+      "p1": "PetKeepers organitza informació, però no substitueix la valoració ni l'atenció d'un veterinari.",
+      "p2": "L'historial de PetKeepers complementa el registre clínic de cada clínica, no el substitueix: la clínica conserva els seus propis registres.",
+      "p3": "Els veterinaris indiquen el seu número de col·legiat en registrar-se, però la plataforma encara no el comprova amb el registre oficial del col·legi.",
+      "p4": "Les valoracions són verificades: només pot valorar una clínica qui té una mascota atesa en ella o li ha donat accés a una, i cada propietari deixa com a màxim una valoració per clínica.",
+      "p5": "Les dades de les clíniques provenen d'OpenStreetMap (© col·laboradors d'OpenStreetMap, llicència ODbL) i poden no estar actualitzades."
+    },
+    "cookies": {
+      "title": "Galetes",
+      "p1": "PetKeepers no fa servir galetes de publicitat ni d'anàlisi.",
+      "p2": "El teu navegador només guarda el necessari perquè el web funcioni: la teva sessió, l'idioma que tries, si entres com a propietari o com a professional i, durant la visita, una invitació pendent.",
+      "p3": "El mapa del directori descarrega les seves imatges dels servidors d'OpenStreetMap, que reben la teva adreça IP."
     }
   }
 }

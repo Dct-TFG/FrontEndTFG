@@ -54,6 +54,7 @@ export class HomeSection implements OnInit, OnDestroy {
   readonly photoUrls = signal<Record<string, string>>({});
   readonly uploadingPhotoFor = signal<string | null>(null);
   readonly photoNotice = signal<string | null>(null);
+  readonly deletedPet = signal<string | null>(null);
   readonly acceptedPhotoTypes = PHOTO_TYPES.join(',');
   newPetPhoto: File | null = null;
   readonly newPetPhotoPreview = signal<string | null>(null);
@@ -81,6 +82,8 @@ export class HomeSection implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.currentLang = this.translate.getCurrentLang() || 'es';
     this.updateFormattedDate();
+    this.deletedPet.set(this.petsService.deletedPetName());
+    this.petsService.deletedPetName.set(null);
 
     if (this.isOwner()) {
       void this.loadData();

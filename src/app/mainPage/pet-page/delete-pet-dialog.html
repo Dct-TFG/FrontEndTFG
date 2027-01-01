@@ -1,0 +1,37 @@
+<div class="cl-backdrop" (click)="close()">
+  <div
+    class="cl-dialog da-dialog"
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="delete-pet-title"
+    aria-describedby="delete-pet-help"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="cl-dialog-header">
+      <div>
+        <h2 id="delete-pet-title" class="cl-title">{{ 'dashboard.deletePet.title' | translate: { name: petName() } }}</h2>
+        <p id="delete-pet-help" class="cl-subtitle">{{ 'dashboard.deletePet.irreversible' | translate }}</p>
+      </div>
+      <button type="button" class="cl-close" (click)="close()" [disabled]="busy()" [attr.aria-label]="'dashboard.access.close' | translate">×</button>
+    </header>
+
+    <ul class="da-consequences">
+      <li>{{ 'dashboard.deletePet.history' | translate }}</li>
+      <li>{{ 'dashboard.deletePet.access' | translate }}</li>
+      <li>{{ 'dashboard.deletePet.kept' | translate }}</li>
+    </ul>
+
+    @if (errorKey(); as key) {
+      <p class="cl-feedback is-error" role="alert">{{ key | translate }}</p>
+    }
+
+    <div class="cl-form-actions">
+      <button type="button" class="cl-btn" (click)="close()" [disabled]="busy()">
+        {{ 'dashboard.deletePet.cancel' | translate }}
+      </button>
+      <button type="button" class="cl-btn danger" (click)="confirm()" [disabled]="busy()">
+        {{ (busy() ? 'dashboard.deletePet.deleting' : 'dashboard.deletePet.confirm') | translate }}
+      </button>
+    </div>
+  </div>
+</div>

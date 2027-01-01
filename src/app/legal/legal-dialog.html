@@ -1,0 +1,28 @@
+<div class="legal-backdrop" (click)="close()">
+  <div
+    class="legal-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="legal-title"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="legal-header">
+      <h2 id="legal-title" class="legal-title">{{ 'legal.title' | translate }}</h2>
+      <button type="button" class="legal-close" (click)="close()" [attr.aria-label]="'legal.close' | translate">×</button>
+    </header>
+
+    <div class="legal-body">
+      <p class="legal-intro">{{ 'legal.intro' | translate }}</p>
+      @for (s of sections; track s.id) {
+        <section class="legal-section" [attr.aria-labelledby]="'legal-' + s.id">
+          <h3 class="legal-section-title" [id]="'legal-' + s.id" tabindex="-1">{{ 'legal.' + s.id + '.title' | translate }}</h3>
+          <ul class="legal-list">
+            @for (n of s.items; track n) {
+              <li>{{ 'legal.' + s.id + '.p' + n | translate }}</li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+  </div>
+</div>

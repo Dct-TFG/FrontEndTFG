@@ -236,7 +236,8 @@
       "text": "Access entries from authorized professionals, even if you switch clinics. You control who they are shared with."
     },
     "footer": {
-      "tagline": "PetKeepers · Caring for what unites you."
+      "tagline": "PetKeepers · Caring for what unites you.",
+      "legal": "Legal information"
     },
     "entryTypes": {
       "DIAGNOSIS": "Diagnosis",
@@ -726,6 +727,50 @@
       "errorLastAdmin": "You are the only administrator of a clinic with more members. Name another administrator from “My clinic” and try again.",
       "errorRecentLogin": "For security, type your password again.",
       "errorGeneric": "The account could not be deleted. Please try again."
+    },
+    "deletePet": {
+      "sectionTitle": "Delete the pet",
+      "sectionText": "Deletes the pet and all its history. This cannot be undone.",
+      "open": "Delete {{name}}",
+      "title": "Delete {{name}}?",
+      "irreversible": "This cannot be undone. Before you go on, read what will happen:",
+      "history": "Its clinical history will be deleted, including the entries and files of the veterinarians.",
+      "access": "The veterinarians and clinics that had access will no longer see it.",
+      "kept": "Your conversations and your clinic reviews are kept.",
+      "cancel": "Cancel",
+      "confirm": "Yes, delete",
+      "deleting": "Deleting...",
+      "error": "The pet could not be deleted. Please try again.",
+      "done": "{{name}} and all its history have been deleted."
+    }
+  },
+  "legal": {
+    "title": "Legal information",
+    "close": "Close",
+    "intro": "PetKeepers is a Bachelor’s thesis of the Barcelona School of Informatics (UPC). It is an academic prototype, not a commercial service: we recommend using test data.",
+    "privacy": {
+      "title": "Privacy",
+      "p1": "We store your name and your email and, if you are a veterinarian, your license number and your specialty. Also the data of your pets, their clinical history with photos and attached files, your clinic reviews and your messages.",
+      "p2": "The database and the files are in Supabase and the messages in Cloud Firestore, both in Frankfurt (European Union). Sign-in is handled by Firebase Authentication, which processes the sign-in data in the United States: this is an international data transfer.",
+      "p3": "We do not store your password: Firebase Authentication handles it.",
+      "p4": "You decide who sees the history of each pet. A veterinarian or a clinic only sees the pets you give them access to, and you can revoke it at any moment. If you give access to a clinic, its administrators and the veterinarians they assign have it.",
+      "p5": "Public reviews only show your first name and the initial of your surname.",
+      "p6": "You can delete a pet from its page and your account from the user menu. If you are an owner, your pets with their history, your reviews and your conversations are deleted. If you are a veterinarian, your entries stay in the history of each pet without your name.",
+      "p7": "As a prototype, a real deployment would still need a complete privacy policy: the legal basis of the processing, the agreements with the providers and a review of the transfer to the United States."
+    },
+    "terms": {
+      "title": "Terms of use",
+      "p1": "PetKeepers organizes information, but it does not replace the judgement or the care of a veterinarian.",
+      "p2": "The PetKeepers history complements the clinical record of each clinic and does not replace it: the clinic keeps its own records.",
+      "p3": "Veterinarians give their license number when they register, but the platform does not check it against the official register of the veterinary college yet.",
+      "p4": "Reviews are verified: only someone whose pet was attended at a clinic, or who gave it access to a pet, can review it, and each owner leaves at most one review per clinic.",
+      "p5": "Clinic data comes from OpenStreetMap (© OpenStreetMap contributors, ODbL license) and may be out of date."
+    },
+    "cookies": {
+      "title": "Cookies",
+      "p1": "PetKeepers does not use advertising or analytics cookies.",
+      "p2": "Your browser only keeps what the site needs to work: your session, the language you choose, whether you sign in as an owner or a professional and, during the visit, a pending invitation.",
+      "p3": "The directory map downloads its images from the OpenStreetMap servers, which receive your IP address."
     }
   }
 }

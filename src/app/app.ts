@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, HostListener, effect, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, HostListener, effect, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
@@ -9,13 +9,14 @@ import { AuthService, UserRole } from './services/auth.service';
 import { MainPage } from './mainPage/mainPage';
 import { PENDING_INVITE_KEY } from './services/clinics.service';
 import { KeyboardLink } from './shared/keyboard-link';
+import { LegalDialog, LegalSection } from './legal/legal-dialog';
 
 export type AuthMode = 'login' | 'register' | 'forgot';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslatePipe, MainPage, KeyboardLink],
+  imports: [CommonModule, FormsModule, TranslatePipe, MainPage, KeyboardLink, LegalDialog],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -28,6 +29,7 @@ export class App {
   currentLang = 'es';
   currentView: 'landing' | 'main' = 'landing';
   authMode: AuthMode = 'login';
+  readonly legalSection = signal<LegalSection | null>(null);
 
   emailInput = '';
   passwordInput = '';

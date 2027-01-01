@@ -12,7 +12,7 @@ The API runs on Render's free plan, so the first request after a while without t
 ## Features
 
 - Landing page with sign-in and registration as an owner or a veterinarian, and password recovery.
-- **Owner dashboard**: pets with photo, recent entries, access management (view-only or edit, per veterinarian or clinic) and account deletion.
+- **Owner dashboard**: pets with photo, recent entries, access management (view-only or edit, per veterinarian or clinic), deletion of a pet and account deletion.
 - **Veterinarian dashboard**: pets shared with them, assignment of pets to the clinic team, and the "My clinic" section (claims, invitations, members and roles).
 - **Pet page**, shared by both roles: profile with dog and cat data, clinical history with attachments, filter by entry type, edit history and access to the chat.
 - **Clinic directory** with search, filters, list and map views (Leaflet with OpenStreetMap tiles) and verified reviews.
@@ -27,6 +27,7 @@ The API runs on Render's free plan, so the first request after a while without t
 | Framework | Angular 22 (standalone components, signals) |
 | Translations | ngx-translate, files in [`public/i18n`](public/i18n) |
 | Styles | Bootstrap 5 and component CSS |
+| Font | Lato, served by the app itself from [`public/fonts`](public/fonts) (SIL Open Font License) |
 | Authentication and chat | Firebase JS SDK (Authentication and Firestore) |
 | Maps | Leaflet with OpenStreetMap tiles |
 | Unit tests | Vitest |
@@ -87,7 +88,7 @@ Every push to `master` publishes the app on GitHub Pages with the workflow in [`
 
 - The repository variable `API_URL` sets the backend URL of the production build.
 - The app is built with the base path `/FrontEndTFG/` (`npm run build:pages`).
-- `index.html` is copied to `404.html`, so direct links to any page of the app work.
+- The app uses hash-based routes (for example `#/home`), so direct links to any page work on GitHub Pages without any server configuration.
 
 The domain of the published app must be among the *Authorized domains* of Firebase Authentication.
 

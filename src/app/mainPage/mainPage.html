@@ -138,8 +138,13 @@
   <footer class="main-footer">
     <div class="footer-container">
       <p class="footer-tagline">{{ 'dashboard.footer.tagline' | translate }}</p>
+      <button type="button" class="footer-link" (click)="isLegalOpen.set(true)">{{ 'dashboard.footer.legal' | translate }}</button>
     </div>
   </footer>
+
+  @if (isLegalOpen()) {
+    <app-legal-dialog (closed)="isLegalOpen.set(false)" />
+  }
 
   @if (isDeletingAccount()) {
     <app-delete-account-dialog (closed)="isDeletingAccount.set(false)" (deleted)="onAccountDeleted()" />

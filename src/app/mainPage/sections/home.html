@@ -40,6 +40,13 @@
       </button>
     </div>
 
+    @if (deletedPet(); as name) {
+      <div class="pet-deleted-notice" role="status">
+        <span>{{ 'dashboard.deletePet.done' | translate: { name: name } }}</span>
+        <button type="button" class="photo-notice-close" (click)="deletedPet.set(null)" [attr.aria-label]="'dashboard.photo.dismiss' | translate">×</button>
+      </div>
+    }
+
     @if (loading()) {
       <div class="state-card loading-state">
         <div class="spinner"></div>

@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { API_URL } from '../api.config';
@@ -6,14 +6,15 @@ import { API_URL } from '../api.config';
 export type Species = 'DOG' | 'CAT' | 'BIRD' | 'SMALL_MAMMAL' | 'OTHER';
 export const SPECIES: Species[] = ['DOG', 'CAT', 'BIRD', 'SMALL_MAMMAL', 'OTHER'];
 
-export type EntryType = 'DIAGNOSIS' | 'TREATMENT' | 'VACCINATION' | 'VISIT' | 'LAB_RESULT' | 'IMAGING';
+export type EntryType =
+  'DIAGNOSIS' | 'TREATMENT' | 'VACCINATION' | 'VISIT' | 'LAB_RESULT' | 'IMAGING';
 export const ENTRY_TYPES: EntryType[] = [
   'VISIT',
   'DIAGNOSIS',
   'TREATMENT',
   'VACCINATION',
   'LAB_RESULT',
-  'IMAGING'
+  'IMAGING',
 ];
 
 export type AccessLevel = 'OWNER' | 'EDIT' | 'VIEW';
@@ -158,10 +159,12 @@ export interface CreatePetPayload {
 }
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class PetsService {
   private readonly http = inject(HttpClient);
+
+  readonly deletedPetName = signal<string | null>(null);
 
   list(): Promise<Pet[]> {
     return firstValueFrom(this.http.get<Pet[]>(`${API_URL}/pets`));
@@ -180,15 +183,23 @@ export class PetsService {
   }
 
   updateDogProfile(petId: string, payload: DogProfilePayload): Promise<PetDetail> {
-    return firstValueFrom(this.http.patch<PetDetail>(`${API_URL}/pets/${petId}/dog-profile`, payload));
+    return firstValueFrom(
+      this.http.patch<PetDetail>(`${API_URL}/pets/${petId}/dog-profile`, payload),
+    );
   }
 
   updateCatProfile(petId: string, payload: CatProfilePayload): Promise<PetDetail> {
-    return firstValueFrom(this.http.patch<PetDetail>(`${API_URL}/pets/${petId}/cat-profile`, payload));
+    return firstValueFrom(
+      this.http.patch<PetDetail>(`${API_URL}/pets/${petId}/cat-profile`, payload),
+    );
   }
 
   recentEntries(): Promise<RecentEntry[]> {
     return firstValueFrom(this.http.get<RecentEntry[]>(`${API_URL}/pets/recent-entries`));
+  }
+
+  remove(petId: string): Promise<void> {
+    return firstValueFrom(this.http.delete<void>(`${API_URL}/pets/${petId}`));
   }
 
   create(payload: CreatePetPayload): Promise<Pet> {
@@ -198,11 +209,15 @@ export class PetsService {
   uploadPhoto(petId: string, file: File): Promise<{ hasPhoto: boolean }> {
     const body = new FormData();
     body.append('photo', file);
-    return firstValueFrom(this.http.put<{ hasPhoto: boolean }>(`${API_URL}/pets/${petId}/photo`, body));
+    return firstValueFrom(
+      this.http.put<{ hasPhoto: boolean }>(`${API_URL}/pets/${petId}/photo`, body),
+    );
   }
 
   photo(petId: string): Promise<Blob> {
-    return firstValueFrom(this.http.get(`${API_URL}/pets/${petId}/photo`, { responseType: 'blob' }));
+    return firstValueFrom(
+      this.http.get(`${API_URL}/pets/${petId}/photo`, { responseType: 'blob' }),
+    );
   }
 
   entries(petId: string): Promise<ClinicalEntry[]> {
@@ -210,7 +225,9 @@ export class PetsService {
   }
 
   createEntry(petId: string, payload: CreateEntryPayload): Promise<ClinicalEntry> {
-    return firstValueFrom(this.http.post<ClinicalEntry>(`${API_URL}/pets/${petId}/entries`, payload));
+    return firstValueFrom(
+      this.http.post<ClinicalEntry>(`${API_URL}/pets/${petId}/entries`, payload),
+    );
   }
 
   updateEntry(entryId: string, payload: UpdateEntryPayload): Promise<ClinicalEntry> {
@@ -225,13 +242,15 @@ export class PetsService {
     const body = new FormData();
     body.append('file', file);
     return firstValueFrom(
-      this.http.post<EntryAttachment>(`${API_URL}/entries/${entryId}/attachments`, body)
+      this.http.post<EntryAttachment>(`${API_URL}/entries/${entryId}/attachments`, body),
     );
   }
 
   attachment(entryId: string, attachmentId: string): Promise<Blob> {
     return firstValueFrom(
-      this.http.get(`${API_URL}/entries/${entryId}/attachments/${attachmentId}`, { responseType: 'blob' })
+      this.http.get(`${API_URL}/entries/${entryId}/attachments/${attachmentId}`, {
+        responseType: 'blob',
+      }),
     );
   }
 }

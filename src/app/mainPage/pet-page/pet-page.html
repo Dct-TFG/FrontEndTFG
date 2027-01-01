@@ -242,8 +242,29 @@
       }
     </section>
 
+    @if (isOwner()) {
+      <section class="pp-card pp-danger" aria-labelledby="delete-pet-section-title">
+        <div>
+          <h2 id="delete-pet-section-title" class="pp-title">{{ 'dashboard.deletePet.sectionTitle' | translate }}</h2>
+          <p class="pp-danger-text">{{ 'dashboard.deletePet.sectionText' | translate }}</p>
+        </div>
+        <button type="button" class="pp-btn danger" (click)="deleteOpen.set(true)">
+          {{ 'dashboard.deletePet.open' | translate: { name: p.name } }}
+        </button>
+      </section>
+    }
+
     @if (accessOpen()) {
       <app-pet-access-dialog [petId]="p.id" [petName]="p.name" (closed)="accessOpen.set(false)"></app-pet-access-dialog>
+    }
+
+    @if (deleteOpen()) {
+      <app-delete-pet-dialog
+        [petId]="p.id"
+        [petName]="p.name"
+        (closed)="deleteOpen.set(false)"
+        (deleted)="onPetDeleted(p.name)"
+      ></app-delete-pet-dialog>
     }
   }
 </section>

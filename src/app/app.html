@@ -697,9 +697,9 @@
       </div>
       <div class="legal-216">
         <p class="text-217"><span class="text-rgb-32-62-52">{{ 'footer.col3Title' | translate }}</span></p>
-        <p class="text-218"><span class="text-rgb-78-96-88">{{ 'footer.privacy' | translate }}</span></p>
-        <p class="text-219"><span class="text-rgb-78-96-88">{{ 'footer.terms' | translate }}</span></p>
-        <p class="text-220"><span class="text-rgb-78-96-88">{{ 'footer.cookies' | translate }}</span></p>
+        <p appKeyboardLink class="text-218 nav-anchor-link" (click)="legalSection.set('privacy')"><span class="text-rgb-78-96-88">{{ 'footer.privacy' | translate }}</span></p>
+        <p appKeyboardLink class="text-219 nav-anchor-link" (click)="legalSection.set('terms')"><span class="text-rgb-78-96-88">{{ 'footer.terms' | translate }}</span></p>
+        <p appKeyboardLink class="text-220 nav-anchor-link" (click)="legalSection.set('cookies')"><span class="text-rgb-78-96-88">{{ 'footer.cookies' | translate }}</span></p>
       </div>
     </div>
     <div class="nota-de-proyecto-221">
@@ -709,3 +709,7 @@
   </div>
 }
 
+
+@if (legalSection(); as section) {
+  <app-legal-dialog [section]="section" (closed)="legalSection.set(null)" />
+}

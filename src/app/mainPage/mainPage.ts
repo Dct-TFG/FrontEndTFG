@@ -5,6 +5,7 @@ import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { AuthService, UserRole } from '../services/auth.service';
 import { ChatService } from '../services/chat.service';
 import { DeleteAccountDialog } from './account/delete-account-dialog';
+import { LegalDialog } from '../legal/legal-dialog';
 
 type NavIcon = 'home' | 'patients' | 'clinic' | 'directory' | 'messages' | 'admin';
 
@@ -18,7 +19,7 @@ interface NavItem {
 @Component({
   selector: 'app-main-page',
   standalone: true,
-  imports: [TranslatePipe, NgTemplateOutlet, RouterOutlet, RouterLink, RouterLinkActive, DeleteAccountDialog],
+  imports: [TranslatePipe, NgTemplateOutlet, RouterOutlet, RouterLink, RouterLinkActive, DeleteAccountDialog, LegalDialog],
   templateUrl: './mainPage.html',
   styleUrl: './mainPage.css'
 })
@@ -36,6 +37,7 @@ export class MainPage implements OnInit, OnDestroy {
   isLangPopupOpen = false;
   isUserMenuOpen = false;
   readonly isDeletingAccount = signal(false);
+  readonly isLegalOpen = signal(false);
 
   readonly isOwner = computed(() => this.authService.selectedRole() === 'owner');
   readonly workplace = computed(() => this.authService.profile()?.centers?.[0] ?? null);

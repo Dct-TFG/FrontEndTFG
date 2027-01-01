@@ -30,6 +30,7 @@ import {
 import { ChatService } from '../../services/chat.service';
 import { formatDateTime, formatLongDate, localIsoDate, petAge, speciesIcon } from '../../shared/pet-utils';
 import { PetAccessDialog } from '../pet-access/pet-access-dialog';
+import { DeletePetDialog } from './delete-pet-dialog';
 import { PetProfileCard } from './pet-profile';
 
 type Feedback = { type: 'success' | 'error'; text: string; entryId?: string };
@@ -39,7 +40,7 @@ const FILTER_ORDER: EntryType[] = ['VACCINATION', ...ENTRY_TYPES.filter((t) => t
 @Component({
   selector: 'app-pet-page',
   standalone: true,
-  imports: [FormsModule, NgTemplateOutlet, RouterLink, TranslatePipe, PetAccessDialog, PetProfileCard],
+  imports: [FormsModule, NgTemplateOutlet, RouterLink, TranslatePipe, PetAccessDialog, PetProfileCard, DeletePetDialog],
   templateUrl: './pet-page.html',
   styleUrl: './pet-page.css'
 })
@@ -81,6 +82,7 @@ export class PetPage implements OnInit, OnDestroy {
   readonly isOwner = computed(() => this.pet()?.accessLevel === 'OWNER');
   readonly canWrite = computed(() => this.pet()?.accessLevel === 'EDIT');
   readonly accessOpen = signal(false);
+  readonly deleteOpen = signal(false);
   readonly openingChat = signal(false);
 
   readonly entryTypes = ENTRY_TYPES;
@@ -380,5 +382,11 @@ export class PetPage implements OnInit, OnDestroy {
     } finally {
       this.openingAttachment.set(null);
     }
+  }
+
+  onPetDeleted(name: string): void {
+    this.deleteOpen.set(false);
+    this.petsService.deletedPetName.set(name);
+    void this.router.navigate(['/home']);
   }
 }
